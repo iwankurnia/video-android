@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -88,7 +90,8 @@ internal fun CastScreen(item: PlayItem, positionMs: Long, onClose: () -> Unit, o
         val message by Cast.message.collectAsState()
 
         BackHandler(onBack = onClose)
-        LaunchedEffect(Unit) { if (Cast.session.value == null) Cast.search(context) }
+        // A session for another video (the player moved on) is not this page's: pick a TV again.
+        LaunchedEffect(item.key) { if (Cast.session.value?.item?.key != item.key) Cast.search(context) }
         // The TV went away: hand the video back to the phone where the TV had it.
         LaunchedEffect(Unit) {
             Cast.lostAt.collect { at ->
@@ -99,7 +102,7 @@ internal fun CastScreen(item: PlayItem, positionMs: Long, onClose: () -> Unit, o
             }
         }
 
-        val s = session
+        val s = session?.takeIf { it.item.key == item.key }
         val title = if (s != null) "Casting" else "Play on"
         val sub = when {
             s != null -> "On ${s.renderer.name} · control it from here"
@@ -111,7 +114,7 @@ internal fun CastScreen(item: PlayItem, positionMs: Long, onClose: () -> Unit, o
             Column(
                 Modifier
                     .fillMaxSize()
-                    .systemBarsPadding()
+                    .windowInsetsPadding(WindowInsets.safeDrawing)
                     .verticalScroll(rememberScrollState())
                     .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 60.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -274,7 +277,7 @@ private fun Remote(s: DlnaSession, onStop: (Long) -> Unit) {
     }
 
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        PillButton("Stop casting", onClick = { onStop(Cast.stop()) })
+        PillButton("Stop casting", onClick = { onStop(Cast.stopAt()) })
     }
 }
 

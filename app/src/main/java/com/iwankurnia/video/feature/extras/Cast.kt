@@ -146,31 +146,47 @@ object Cast : CastProvider {
         connecting.value = renderer.id
         message.value = null
         lostAt.value = null
+        val generation = ++startGeneration
         scope.launch {
             try {
                 val host = localAddressFor(renderer.host) ?: error("not on the same network")
                 val server = CastServer(app, host).apply { start(NanoHTTPD.SOCKET_READ_TIMEOUT, true) }
+                if (generation != startGeneration) {
+                    // Stopped (the player closed) while connecting.
+                    runCatching { server.stop() }
+                    return@launch
+                }
                 val s = DlnaSession(app, renderer, item, server) { lost, reason -> lost(lost, reason) }
                 val old = session.value
                 old?.close(leavePlaying = old.renderer.id == renderer.id)
                 s.start(positionMs)
                 session.value = s
+                // Keeps the process alive (and the TV fed) while the phone is put away.
+                CastService.start(app)
             } catch (e: Exception) {
-                message.value = "Couldn't connect to ${renderer.name}: ${e.message ?: "no answer"}"
+                if (generation == startGeneration) message.value = "Couldn't connect to ${renderer.name}: ${e.message ?: "no answer"}"
             } finally {
-                connecting.value = null
+                if (generation == startGeneration) connecting.value = null
             }
         }
     }
 
+    @Volatile private var startGeneration = 0
+
     /** Ends the session (the TV stops) and returns where the video stood on the TV. */
-    fun stop(): Long {
+    fun stopAt(): Long {
+        // A connection still being made is dropped too.
+        startGeneration++
+        connecting.value = null
         val s = session.value ?: return 0
         session.value = null
         val pos = if (s.ended.value) 0L else s.positionMs.value
         s.close(leavePlaying = false)
         return pos
     }
+
+    /** The player closed: the TV stops, the server and the locks are let go. */
+    override fun stop() { stopAt() }
 
     private fun lost(s: DlnaSession, reason: String) {
         if (session.value !== s) return

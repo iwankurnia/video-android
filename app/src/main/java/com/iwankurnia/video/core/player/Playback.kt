@@ -80,6 +80,9 @@ interface CastProvider {
     val casting: StateFlow<Boolean>
     @Composable
     fun screen(item: PlayItem, positionMs: Long, onClose: () -> Unit, onStop: (positionMs: Long) -> Unit)
+
+    /** Ends any cast session: the TV stops, the phone frees its server and locks. The player calls it on close. */
+    fun stop()
 }
 
 object Hooks {
