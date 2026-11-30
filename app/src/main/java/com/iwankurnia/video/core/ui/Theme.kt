@@ -3,6 +3,7 @@ package com.iwankurnia.video.core.ui
 import android.content.res.Resources
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -130,7 +131,12 @@ fun VideoTheme(mode: ThemeMode, content: @Composable () -> Unit) {
         if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     }.getOrElse { if (dark) ApricotDark else ApricotLight }
     CompositionLocalProvider(LocalIsDark provides dark) {
-        MaterialTheme(colorScheme = scheme, typography = VideoTypography, content = content)
+        MaterialTheme(colorScheme = scheme, typography = VideoTypography) {
+            // MaterialTheme alone leaves the content colour black: anything drawn straight on the
+            // page (not inside a Surface) would be black on a dark page. Pages are cs.surface, so
+            // their default content colour is onSurface; containers still set their own.
+            CompositionLocalProvider(LocalContentColor provides scheme.onSurface, content = content)
+        }
     }
 }
 
