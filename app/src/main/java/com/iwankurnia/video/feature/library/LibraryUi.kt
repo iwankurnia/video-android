@@ -238,20 +238,20 @@ fun Caption(text: String, modifier: Modifier = Modifier) {
 fun BoxScope.DurationBadge(text: String) {
     if (text.isBlank()) return
     Box(
-        Modifier.align(Alignment.BottomEnd).padding(8.dp).height(22.dp).clip(CircleShape)
-            .background(Color.Black.copy(alpha = 0.66f)).padding(horizontal = 8.dp),
+        Modifier.align(Alignment.BottomEnd).padding(8.dp).heightIn(min = 22.dp).clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.66f)).padding(horizontal = 8.dp, vertical = 2.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) }
+    ) { Text(text, color = Color.White, fontSize = com.iwankurnia.video.core.ui.badgeTextSize(12f), lineHeight = com.iwankurnia.video.core.ui.badgeTextSize(14f), fontWeight = FontWeight.SemiBold, maxLines = 1) }
 }
 
 /** The dark badge top left of a frame ("Home NAS"). */
 @Composable
 fun BoxScope.CornerBadge(text: String) {
     Box(
-        Modifier.align(Alignment.TopStart).padding(8.dp).height(22.dp).clip(CircleShape)
-            .background(Color.Black.copy(alpha = 0.66f)).padding(horizontal = 8.dp),
+        Modifier.align(Alignment.TopStart).padding(8.dp).heightIn(min = 22.dp).clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.66f)).padding(horizontal = 8.dp, vertical = 2.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1) }
+    ) { Text(text, color = Color.White, fontSize = com.iwankurnia.video.core.ui.badgeTextSize(11f), lineHeight = com.iwankurnia.video.core.ui.badgeTextSize(13f), fontWeight = FontWeight.Bold, maxLines = 1) }
 }
 
 /** The watched bar along the bottom of a frame. */
@@ -295,14 +295,16 @@ fun VideoRow(
     onMore: (() -> Unit)? = null,
 ) {
     val cs = MaterialTheme.colorScheme
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
+    val frameWidth = com.iwankurnia.video.core.ui.thumbWidthFor(maxWidth, thumbWidth)
     Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongClick, role = Role.Button)
             .padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        VideoFrame(item, Modifier.width(thumbWidth), corner = if (thumbWidth < 140.dp) 14.dp else 16.dp, duration = duration, progress = progress)
+        VideoFrame(item, Modifier.width(frameWidth), corner = if (frameWidth < 140.dp) 14.dp else 16.dp, duration = duration, progress = progress)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(item.title, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = cs.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Row {
@@ -316,6 +318,7 @@ fun VideoRow(
                 colors = IconButtonDefaults.iconButtonColors(contentColor = cs.onSurfaceVariant),
             ) { Icon(Icons.Rounded.MoreVert, "More for ${item.title}") }
         }
+    }
     }
 }
 

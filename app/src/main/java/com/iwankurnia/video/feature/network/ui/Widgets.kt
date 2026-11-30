@@ -1,5 +1,6 @@
 package com.iwankurnia.video.feature.network.ui
 
+import androidx.compose.foundation.layout.heightIn
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -79,9 +80,9 @@ fun RowIcon(icon: ImageVector) {
 fun BoxScope.DurationBadge(ms: Long) {
     if (ms <= 0) return
     Box(
-        Modifier.align(Alignment.BottomEnd).padding(8.dp).height(22.dp).clip(CircleShape).background(Color(0xA8000000)).padding(horizontal = 8.dp),
+        Modifier.align(Alignment.BottomEnd).padding(8.dp).heightIn(min = 22.dp).clip(CircleShape).background(Color(0xA8000000)).padding(horizontal = 8.dp, vertical = 2.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(formatDuration(ms), color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+    ) { Text(formatDuration(ms), color = Color.White, fontSize = com.iwankurnia.video.core.ui.badgeTextSize(12f), lineHeight = com.iwankurnia.video.core.ui.badgeTextSize(14f), fontWeight = FontWeight.SemiBold, maxLines = 1) }
 }
 
 /** The thin bar along a thumbnail's bottom showing where the video was left. */
@@ -112,8 +113,10 @@ fun VideoRow(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val cs = MaterialTheme.colorScheme
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
+    val rowWidth = maxWidth
     Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
             .background(if (selected == true) cs.primaryContainer else Color.Transparent)
             .padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -125,7 +128,7 @@ fun VideoRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            VideoThumb(thumbUri, item.key, Modifier.width(thumbWidth).aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp)) {
+            VideoThumb(thumbUri, item.key, Modifier.width(com.iwankurnia.video.core.ui.thumbWidthFor(rowWidth, thumbWidth)).aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp)) {
                 DurationBadge(durationMs)
                 ResumeBar(resume)
             }
@@ -143,6 +146,7 @@ fun VideoRow(
             }
         }
         if (selected != null) RoundCheck(selected, Modifier.padding(end = 8.dp)) else trailing?.invoke()
+    }
     }
 }
 

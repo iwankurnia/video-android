@@ -321,7 +321,11 @@ fun ScreenTitle(
     val after = if (large) (TitleSpace.AFTER + TitleSpace.GAP - gapBelow).coerceAtLeast(0.dp) else 0.dp
     // Measured once per window size; a reading above the status bar means the page was already
     // scrolled (a restored list), so the typical value stays.
-    var measuredTop by remember(windowPx) { mutableStateOf<Dp?>(null) }
+    // Kept per title | window height | status bar (in memory and on disk), so a page opened by an
+    // instant tab switch draws its first frame at the measured place instead of jumping from a guess.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val topKey = "$title|$windowPx|${with(density) { statusBar.roundToPx() }}"
+    var measuredTop by remember(topKey) { mutableStateOf(TitleTops.get(context, topKey)) }
     val minHeight = if (!large) 0.dp else with(density) {
         TitleSpace.blockHeight(windowPx.toDp(), measuredTop ?: (statusBar + TitleSpace.TYPICAL_TOP))
     }
@@ -334,7 +338,7 @@ fun ScreenTitle(
         val mid = windowPx / 2f
         val restingY = if (scale in 0.5f..1.5f) mid + (y0 - mid) / scale else y0
         val top = with(density) { restingY.toDp() }
-        if (top >= statusBar) measuredTop = top
+        if (top >= statusBar) { measuredTop = top; TitleTops.put(context, topKey, top) }
     }
     // The title stays left-aligned at the bottom of the space (Iwan: "no need centering").
     val align = TextAlign.Start
@@ -555,3 +559,20 @@ val BottomBarPadding = 150.dp
 
 @Composable
 fun ColumnScope.Gap(h: Dp) = Box(Modifier.height(h).width(1.dp))
+
+/** Where each page's title block was measured to start, by title | window height | status bar. */
+internal object TitleTops {
+    private val memory = java.util.concurrent.ConcurrentHashMap<String, Float>()
+
+    fun get(context: android.content.Context, key: String): Dp? {
+        memory[key]?.let { return Dp(it) }
+        val v = prefs(context).getFloat(key, -1f)
+        return if (v >= 0f) Dp(v).also { memory[key] = v } else null
+    }
+
+    fun put(context: android.content.Context, key: String, top: Dp) {
+        if (memory.put(key, top.value) != top.value) prefs(context).edit().putFloat(key, top.value).apply()
+    }
+
+    private fun prefs(context: android.content.Context) = context.getSharedPreferences("title_tops", android.content.Context.MODE_PRIVATE)
+}
