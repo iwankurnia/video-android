@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Continue watching, 4x1 pill (extras track). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_continue_small_description"
+    android:initialLayout="@layout/widget_continue_small"
+    android:previewLayout="@layout/widget_continue_small"
+    android:minWidth="250dp"
+    android:minHeight="50dp"
+    android:minResizeWidth="200dp"
+    android:minResizeHeight="50dp"
+    android:resizeMode="horizontal"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />
