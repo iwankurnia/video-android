@@ -98,10 +98,12 @@ ContinueWidgetProvider (stubs in your package: replace them).
 
 Files shares its saved locations through a signature-protected provider: full contract in
 `docs/SHARES_PROVIDER.md`. Authority `com.iwankurnia.files.shares`, permission
-`com.iwankurnia.files.permission.SHARES` (in the manifest with the `<queries>`). Today Files allows
-only Music; Iwan has agreed that Files adds Video with its own switch ("Let Video use your network
-shares", on by default): the Files session is building it. Until then the provider refuses Video:
-show that as the calm Files-off state, never a crash. Music's client is the reference:
+`com.iwankurnia.files.permission.SHARES` (in the manifest with the `<queries>`). Files 1.0.13+
+allows Video with its own switch, Settings → Network and PC → "Let Video use your network shares"
+(on by default). Switched off: `query` throws IllegalStateException("Video's access to your network
+shares is turned off in Files: Settings → Network and PC."), `info` returns enabled=false and
+count=0, and switching fires notifyChange on `locations`. Older Files refuses Video: show the calm
+Files-off state (with "Update Files"), never a crash. Music's client is the reference:
 `../music-android/app/src/main/java/com/iwankurnia/music/feature/sources/{shares,nas}` (copy and
 adapt; it already handles pinned WebDAV certificates and SFTP host keys, secrets in memory only).
 Music's DLNA code (`feature/extras/Upnp.kt`, `CastServer.kt`, `DlnaOutput.kt`, `Cast*.kt`) is the
