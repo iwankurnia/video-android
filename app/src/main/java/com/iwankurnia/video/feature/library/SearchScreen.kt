@@ -40,6 +40,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -72,6 +73,8 @@ import com.iwankurnia.video.nav.VideoMenuRoute
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 
 private val Context.searchStore by preferencesDataStore(name = "library_search")
 
@@ -93,7 +96,8 @@ object RecentSearches {
 /**
  * Search (Search board): the field is pinned at the bottom beside a round Back, within thumb
  * reach. Before typing: recent searches and "Look for" tiles. Results are the phone's videos
- * ("On the phone"); NAS and channel results are not part of v1.
+ * ("On the phone") and channels from the stream lists ("Channels"); NAS folders are browsed, not
+ * searched, in v1.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -129,6 +133,11 @@ fun SearchScreen(nav: NavController) {
     val items = remember(hits, lib) { lib?.playItems(hits).orEmpty() }
     val now = remember(lib) { System.currentTimeMillis() }
     val searching = q.isNotEmpty() || look != null
+    // Channels from the user's own stream lists (streams track), only for typed searches.
+    val channels by produceState(emptyList<com.iwankurnia.video.core.model.PlayItem>(), q, look) {
+        value = if (q.isEmpty() || look != null) emptyList()
+        else withContext(Dispatchers.IO) { runCatching { com.iwankurnia.video.feature.streams.Streams.search(q, 30) }.getOrDefault(emptyList()) }
+    }
 
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { if (query.isEmpty() && lookFor == null) runCatching { focus.requestFocus() } }
@@ -150,7 +159,7 @@ fun SearchScreen(nav: NavController) {
         LazyColumn(state = list, contentPadding = pagePadding(bottom = 140.dp), modifier = Modifier.fillMaxSize()) {
             item(key = "header") {
                 Box(Modifier.parallaxTitle(list, "header").padding(bottom = 16.dp)) {
-                    com.iwankurnia.video.core.ui.ScreenTitle("Search", look?.label ?: "Names and folders on the phone")
+                    com.iwankurnia.video.core.ui.ScreenTitle("Search", look?.label ?: "Names, folders and channels")
                 }
             }
             if (!searching) {
@@ -175,8 +184,8 @@ fun SearchScreen(nav: NavController) {
                         }
                     }
                 }
-            } else if (items.isNotEmpty()) {
-                item(key = "phone") { H2("On the phone", Modifier.padding(bottom = 8.dp)) }
+            } else if (items.isNotEmpty() || channels.isNotEmpty()) {
+                if (items.isNotEmpty()) item(key = "phone") { H2("On the phone", Modifier.padding(bottom = 8.dp)) }
                 itemsIndexed(items, key = { _, it -> it.key }) { i, item ->
                     val v = hits[i]
                     VideoRow(
@@ -191,10 +200,24 @@ fun SearchScreen(nav: NavController) {
                         modifier = Modifier.padding(bottom = 6.dp),
                     )
                 }
+                if (channels.isNotEmpty()) {
+                    item(key = "channels") { H2("Channels", Modifier.padding(top = if (items.isNotEmpty()) 16.dp else 0.dp, bottom = 8.dp)) }
+                    itemsIndexed(channels, key = { _, it -> "ch-" + it.key }) { i, ch ->
+                        VideoRow(
+                            ch, ch.folderLabel,
+                            onClick = {
+                                keep(q)
+                                Playback.play(context, channels, i)
+                            },
+                            thumbWidth = 120.dp,
+                            modifier = Modifier.padding(bottom = 6.dp),
+                        )
+                    }
+                }
             } else {
                 item(key = "none") {
                     Text(
-                        if (q.isNotEmpty()) "Nothing called “$q” on the phone." else "Nothing like that on the phone.",
+                        if (q.isNotEmpty()) "Nothing called “$q” on the phone or in your stream lists." else "Nothing like that on the phone.",
                         fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 8.dp),
                     )
                 }
