@@ -145,10 +145,19 @@ fun VideoDock(nav: NavController, current: MainTab, modifier: Modifier = Modifie
                                             MainTab.NETWORK -> NetworkRoute
                                             MainTab.STREAMS -> StreamsRoute
                                         }
-                                        nav.navigate(route) {
-                                            popUpTo(VideosRoute) { saveState = tab != MainTab.VIDEOS }
-                                            launchSingleTop = true
-                                            restoreState = true
+                                        if (tab == MainTab.VIDEOS) {
+                                            // Back to the existing start page, keeping the tab we leave. Navigating to
+                                            // the start route instead swaps in a copy whose lifecycle never starts
+                                            // (Music's Library lost its counts that way).
+                                            if (!nav.popBackStack<VideosRoute>(inclusive = false, saveState = true)) {
+                                                nav.navigate(VideosRoute) { launchSingleTop = true }
+                                            }
+                                        } else {
+                                            nav.navigate(route) {
+                                                popUpTo(VideosRoute) { saveState = true }
+                                                launchSingleTop = true
+                                                restoreState = true
+                                            }
                                         }
                                     }
                                     .padding(horizontal = fit.padding),
