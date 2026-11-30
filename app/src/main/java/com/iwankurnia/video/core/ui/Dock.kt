@@ -112,7 +112,9 @@ fun VideoDock(nav: NavController, current: MainTab, modifier: Modifier = Modifie
                     }
                 }
             }
+            FitPill(MainTab.entries.map { it.label }, iconCount = 0, margin = 0f) {
             Box(Modifier.fillMaxWidth().height(64.dp), contentAlignment = Alignment.Center) {
+                val fit = LocalPillFit.current
                 Surface(shape = CircleShape, color = cs.surfaceContainerHigh, contentColor = cs.onSurface, modifier = Modifier.shadow(10.dp, CircleShape)) {
                     Row(Modifier.padding(6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                         MainTab.entries.forEach { tab ->
@@ -142,6 +144,9 @@ fun VideoDock(nav: NavController, current: MainTab, modifier: Modifier = Modifie
                                 Text(
                                     tab.label,
                                     style = MaterialTheme.typography.labelLarge,
+                                    fontSize = fit.size(MaterialTheme.typography.labelLarge.fontSize),
+                                    maxLines = 1,
+                                    softWrap = false,
                                     fontWeight = FontWeight.SemiBold,
                                     color = if (on) cs.onPrimaryContainer else cs.onSurfaceVariant,
                                 )
@@ -149,6 +154,7 @@ fun VideoDock(nav: NavController, current: MainTab, modifier: Modifier = Modifie
                         }
                     }
                 }
+            }
             }
         }
     }

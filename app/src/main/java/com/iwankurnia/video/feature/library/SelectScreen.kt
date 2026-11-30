@@ -162,6 +162,7 @@ fun SelectScreen(nav: NavController, route: SelectRoute) {
 
         Box(Modifier.align(Alignment.BottomCenter)) {
             BottomScrim(Modifier.align(Alignment.BottomCenter), height = 140.dp)
+            com.iwankurnia.video.core.ui.FitPill(listOf("Share", "Watched", "Trash"), iconCount = 3) {
             ActionPill {
                 Segment("Share", { shareVideos(context, chosen.map { Uri.parse(it.uri) }) }, icon = Icons.Rounded.Share, enabled = n > 0)
                 Segment(
@@ -188,6 +189,7 @@ fun SelectScreen(nav: NavController, route: SelectRoute) {
                     },
                     icon = Icons.Rounded.Delete, danger = true, enabled = n > 0,
                 )
+            }
             }
         }
     }

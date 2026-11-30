@@ -317,6 +317,10 @@ fun NetworkFolderScreen(nav: NavController, route: NetworkFolderRoute) {
             BottomScrim(Modifier.align(Alignment.BottomCenter), height = 130.dp)
             Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 14.dp), contentAlignment = Alignment.Center) {
                 if (videos.isNotEmpty()) {
+                    val chosenCount = items().count { it.key in selected }
+                    val pillLabels = if (!selecting) listOf("Play all", "Download all", "Select")
+                        else listOf(if (chosenCount == 0) "Play" else "Play $chosenCount", "Download", "Done")
+                    com.iwankurnia.video.core.ui.FitPill(pillLabels, iconCount = 2) {
                     FloatingPill {
                         if (!selecting) {
                             Seg("Play all", Icons.Rounded.PlayArrow, on = true) { Playback.play(context, items(), 0, fromStart = false) }
@@ -336,6 +340,7 @@ fun NetworkFolderScreen(nav: NavController, route: NetworkFolderRoute) {
                             }
                             Seg("Done") { selecting = false; selected = emptySet() }
                         }
+                    }
                     }
                 }
             }
@@ -401,8 +406,9 @@ private fun Seg(text: String, icon: ImageVector? = null, on: Boolean = false, on
         modifier = Modifier.height(PILL_HEIGHT),
     ) {
         Row(Modifier.padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (icon != null) Icon(icon, null, Modifier.size(20.dp))
-            Text(text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            val fit = com.iwankurnia.video.core.ui.LocalPillFit.current
+            if (icon != null && fit.icons) Icon(icon, null, Modifier.size(20.dp))
+            Text(text, fontSize = fit.size(), fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
         }
     }
 }

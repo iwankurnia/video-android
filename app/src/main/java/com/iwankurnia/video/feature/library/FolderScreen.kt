@@ -155,10 +155,12 @@ fun FolderScreen(nav: NavController, route: FolderRoute) {
         if (items.isNotEmpty()) {
             Box(Modifier.align(Alignment.BottomCenter)) {
                 BottomScrim(Modifier.align(Alignment.BottomCenter), height = 140.dp)
+                com.iwankurnia.video.core.ui.FitPill(listOf("Play all", "Shuffle", "Select"), iconCount = 2) {
                 ActionPill {
                     Segment("Play all", { Playback.play(context, items, 0) }, icon = Icons.Rounded.PlayArrow, selected = true)
                     Segment("Shuffle", { Playback.play(context, items, Random.nextInt(items.size), shuffle = true) }, icon = Icons.Rounded.Shuffle)
                     Segment("Select", { nav.navigate(SelectRoute(route.folderKey)) })
+                }
                 }
             }
         }
