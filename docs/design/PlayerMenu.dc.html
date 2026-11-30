@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player menu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="land pl {{tc}}">
+  <div style="position: absolute; inset: 0;"><dc-import name="Player" scheme="{{schemeName}}" chrome="{{ false }}" hint-size="844px,390px"></dc-import></div>
+  <a href="Player.dc.html" class="scrimx" aria-label="Close the player menu" style="background: rgba(0,0,0,.35);"></a>
+  <aside class="side" aria-label="Player options" style="width: 460px;">
+    <span class="lbl">Speed · {{speedText}}</span>
+    <div class="ppill" role="radiogroup" aria-label="Speed" style="background: var(--chip); align-self: stretch; justify-content: space-between;">
+      <sc-for list="{{speeds}}" as="s" hint-placeholder-count="8">
+        <button role="radio" aria-checked="{{s.on}}" class="{{s.cls}}" onClick="{{s.pick}}" style="padding: 0 9px;">{{s.label}}</button>
+      </sc-for>
+    </div>
+
+    <span class="lbl">Sleep timer</span>
+    <div class="chips" role="radiogroup" aria-label="Sleep timer" style="padding: 0;">
+      <sc-for list="{{sleeps}}" as="z" hint-placeholder-count="5">
+        <button role="radio" aria-checked="{{z.on}}" class="chip {{z.cls}}" onClick="{{z.pick}}">{{z.label}}</button>
+      </sc-for>
+    </div>
+
+    <span class="lbl">Repeat</span>
+    <div class="ppill" role="radiogroup" aria-label="Repeat" style="background: var(--chip); align-self: flex-start;">
+      <sc-for list="{{repeats}}" as="r" hint-placeholder-count="4">
+        <button role="radio" aria-checked="{{r.on}}" class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{abOn}}" hint-placeholder-val="{{ false }}">
+      <div class="opt" style="justify-content: space-between;">From 48:10 to 49:02<small>Tap A and B on the bar</small></div>
+    </sc-if>
+
+    <div class="grp">
+      <button class="row" onClick="{{flipBg}}" role="switch" aria-checked="{{bg}}"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"></path><rect x="3" y="14" width="4" height="6" rx="1.5"></rect><rect x="17" y="14" width="4" height="6" rx="1.5"></rect></svg></span><span class="t1">Keep playing sound<small>When you leave Video or turn the screen off</small></span><span class="sw {{bgSw}}" aria-hidden="true"></span></button>
+      <div class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"></rect><path d="M9 6v12M15 6v12"></path></svg></span><span class="t1">Frame by frame<small>Pauses; tap to step</small></span>
+        <button class="circ" aria-label="One frame back" style="width: 44px; height: 44px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <button class="circ" aria-label="One frame forward" style="width: 44px; height: 44px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+      <button class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M8.5 6l1.5-2h4l1.5 2"></path></svg></span><span class="t1">Save this frame<small>As a photo in Pictures/Video frames</small></span></button>
+      <button class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></svg></span><span class="t1">Download for offline<small>3.1 GB from Home NAS</small></span></button>
+      <a href="Info.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5M12 7.6v.1"></path></svg></span><span class="t1">Details<small>HEVC 1080p · 5.1 AC-3 · 9 chapters</small></span></a>
+    </div>
+
+    <span class="lbl">Chapters</span>
+    <div style="display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none;">
+      <sc-for list="{{chapters}}" as="c" hint-placeholder-count="4">
+        <a href="Player.dc.html" style="width: 132px; flex: none; display: flex; flex-direction: column; gap: 6px;">
+          <span class="th {{c.f}}" style="border-radius: 14px; box-shadow: {{c.ring}};"><span class="dur">{{c.at}}</span></span>
+          <span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.name}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sp: 3, sl: 2, rp: 0, bg: true }; }
+  renderVals() {
+    const st = this.state;
+    const sc = this.props.scheme || 'Apricot';
+    const sp = ['0.25', '0.5', '0.75', '1', '1.25', '1.5', '2', '4'];
+    const sleeps = ['Off', '15 min', '30 min', '1 hour', 'End of video'];
+    const reps = ['Off', 'This video', 'Folder', 'A to B'];
+    const ch = [['f1', '0:00', 'Sound check'], ['f2', '8:30', 'First set'], ['f4', '41:20', 'The lamps'], ['f9', '51:12', 'Encore on the sand']];
+    return {
+      tc: sc.toLowerCase(), schemeName: sc,
+      speedText: sp[st.sp] + '×',
+      speeds: sp.map((s, i) => ({ label: s + '×', on: st.sp === i, cls: st.sp === i ? 'on' : '', pick: () => this.setState({ sp: i }) })),
+      sleeps: sleeps.map((s, i) => ({ label: s, on: st.sl === i, cls: st.sl === i ? 'on' : '', pick: () => this.setState({ sl: i }) })),
+      repeats: reps.map((s, i) => ({ label: s, on: st.rp === i, cls: st.rp === i ? 'on' : '', pick: () => this.setState({ rp: i }) })),
+      abOn: st.rp === 3,
+      bg: st.bg, bgSw: st.bg ? '' : 'off', flipBg: () => this.setState({ bg: !st.bg }),
+      chapters: ch.map((c, i) => ({ f: c[0], at: c[1], name: c[2], ring: i === 2 ? '0 0 0 3px var(--ac)' : 'none' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

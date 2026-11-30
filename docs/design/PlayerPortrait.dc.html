@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player, upright clip</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app pl {{tc}} {{hideCls}}">
+  <button onClick="{{flipUi}}" aria-label="{{uiLabel}}" class="f3" style="position: absolute; inset: 0; display: block;"></button>
+  <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 72%, rgba(0,0,0,.7) 100%); pointer-events: none; opacity: {{shade}};"></span>
+
+  <div class="chrome" style="position: absolute; left: 12px; right: 12px; top: 44px; height: 56px;">
+    <a href="{{back}}" aria-label="Close player" class="pc" style="position: absolute; left: 0; top: 2px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); min-height: 56px; padding: 6px 20px; box-sizing: border-box; border-radius: 28px; background: var(--glass); display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 200px;">
+      <span style="font-size: 15px; font-weight: 650; white-space: nowrap;">Today, 07:42</span>
+      <span style="font-size: 12px; color: var(--mu); white-space: nowrap;">Ayu first steps · Camera</span>
+    </div>
+    <a href="PlayerMenu.dc.html" aria-label="More player options" class="pc" style="position: absolute; right: 0; top: 2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="18.5" r="1.8"></circle></svg></a>
+  </div>
+
+  <div class="chrome" style="position: absolute; left: 16px; right: 16px; bottom: 32px; display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span class="time">{{posText}}</span>
+      <div class="bar" style="flex: 1;" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="48" aria-valuenow="{{pos}}"><span class="done" style="width: {{pct}}%;"></span><span class="knob" style="left: {{pct}}%;"></span></div>
+      <span class="time" style="color: var(--mu);">0:48</span>
+    </div>
+    <div style="position: relative; height: 64px;">
+      <button class="pc" aria-label="{{muteLabel}}" onClick="{{flipMute}}" style="position: absolute; left: 0; top: 6px;">
+        <sc-if value="{{muted}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg></sc-if>
+        <sc-if value="{{sound}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"></path></svg></sc-if>
+      </button>
+      <div style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); height: 64px; padding: 6px; box-sizing: border-box; border-radius: 32px; background: var(--glass); display: flex; align-items: center; gap: 6px;" role="group" aria-label="Playback">
+        <button class="pc" style="background: transparent;" aria-label="Back 10 seconds" onClick="{{back10}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9A8 8 0 1112 20"></path><path d="M4 4v5h5"></path></svg></button>
+        <button class="pc" style="background: var(--ac); color: var(--on);" aria-label="{{playLabel}}" onClick="{{flipPlay}}">
+          <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"></rect><rect x="14" y="5" width="4" height="14" rx="1.5"></rect></svg></sc-if>
+          <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.9l10-6.5a1 1 0 000-1.7l-10-6.5A1 1 0 008 5.5z"></path></svg></sc-if>
+        </button>
+        <button class="pc" style="background: transparent;" aria-label="Forward 10 seconds" onClick="{{fwd10}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 9A8 8 0 1012 20"></path><path d="M20 4v5h-5"></path></svg></button>
+      </div>
+      <a href="{{pipHref}}" class="pc" aria-label="Picture in picture" style="position: absolute; right: 0; top: 6px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><rect x="12" y="11.5" width="7" height="5.5" rx="1.5" fill="currentColor"></rect></svg></a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ui: true, playing: true, pos: 19, muted: false }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const st = this.state;
+    const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    return {
+      tc: String(this.props.scheme || 'Apricot').toLowerCase(),
+      back: (lt ? 'Light' : '') + 'Folder.dc.html',
+      pipHref: (lt ? 'Light' : '') + 'PiP.dc.html',
+      hideCls: st.ui ? '' : 'hidech', shade: st.ui ? 1 : 0,
+      uiLabel: st.ui ? 'Hide controls' : 'Show controls',
+      flipUi: () => this.setState({ ui: !st.ui }),
+      playing: st.playing, paused: !st.playing, playLabel: st.playing ? 'Pause' : 'Play',
+      flipPlay: () => this.setState({ playing: !st.playing }),
+      back10: () => this.setState({ pos: Math.max(0, st.pos - 10) }),
+      fwd10: () => this.setState({ pos: Math.min(48, st.pos + 10) }),
+      pos: st.pos, pct: ((st.pos / 48) * 100).toFixed(1), posText: fmt(st.pos),
+      muted: st.muted, sound: !st.muted, muteLabel: st.muted ? 'Sound on' : 'Mute',
+      flipMute: () => this.setState({ muted: !st.muted })
+    };
+  }
+}
+</script>
+</body>
+</html>

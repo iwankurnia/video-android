@@ -1,0 +1,13 @@
+*.iml
+.DS_Store
+.claude/
+.gradle/
+.idea/
+.kotlin/
+.superpowers/
+build.log
+build/
+captures/
+dist/
+local.properties
+test-media/out/

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video details</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col" style="padding-bottom: 40px;">
+      <div style="position: relative; transform: translateY({{shift}}px); opacity: {{alpha}}; will-change: transform, opacity;">
+        <div class="top" style="position: absolute; left: 0; right: 0; top: 44px;">
+          <a href="{{L}}VideoMenu.dc.html" aria-label="Back" class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+        </div>
+        <header class="head" style="margin-bottom: 0;">
+          <div style="flex: 1; min-width: 0;">
+            <h1 class="h1s">Harbour Lights, Live at the Pier</h1>
+            <p class="sub">1:12:40 · 3.1 GB · Home NAS</p>
+          </div>
+        </header>
+      </div>
+
+      <div class="th f9" style="border-radius: 24px;"><span class="prog"><span style="width: 62%;"></span></span></div>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <span class="lbl">File</span>
+        <div class="grp">
+          <div class="row"><span class="t1">Name<small>Harbour.Lights.Live.at.the.Pier.2025.mkv</small></span></div>
+          <div class="row"><span class="t1">Where<small>Home NAS › Video › Concerts</small></span></div>
+          <div class="row"><span class="t1">Added<small>12 Mar 2026 · last played yesterday, 21:40</small></span></div>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <span class="lbl">Picture</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 4px;">
+          <span class="chip">1920 × 1080</span><span class="chip">HEVC Main 10</span><span class="chip">25 fps</span><span class="chip">5.8 Mbit/s</span><span class="chip">Played by the phone's chip</span>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <span class="lbl">Sound</span>
+        <div class="grp">
+          <div class="row"><span class="t1">English<small>AC-3 · 5.1 · 448 kbit/s</small></span></div>
+          <div class="row"><span class="t1">Director commentary<small>AAC · stereo</small></span></div>
+          <div class="row"><span class="t1">Bahasa Indonesia<small>AAC · stereo</small></span></div>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <span class="lbl">Subtitles and chapters</span>
+        <div class="grp">
+          <div class="row"><span class="t1">English<small>Inside the file · SRT</small></span></div>
+          <div class="row"><span class="t1">Bahasa Indonesia<small>Harbour Lights.id.srt beside the file</small></span></div>
+          <div class="row"><span class="t1">Chapters<small>9, from the file</small></span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { y: 0 }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const y = Math.max(0, this.state.y);
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

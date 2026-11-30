@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome to Video</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll">
+    <div class="col" style="padding-bottom: 140px;">
+      <header class="head" style="height: 263px; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 16px;">
+        <svg width="80" height="80" viewBox="18 18 72 72" role="img" aria-label="Video icon"><defs><linearGradient id="wteal" x1="33" y1="33" x2="76" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19D3C5"></stop><stop offset="1" stop-color="#0A8F6A"></stop></linearGradient></defs><circle cx="54" cy="54" r="36" fill="#FFFFFF"></circle><g transform="translate(54 54) scale(1.07) translate(-54 -54)"><rect x="30" y="34.1" width="48" height="43" rx="9" fill="#05634A" fill-opacity=".22"></rect><rect x="30" y="32.5" width="48" height="43" rx="9" fill="url(#wteal)"></rect><g fill="#FFFFFF"><rect x="35.4" y="36.4" width="5.2" height="4.4" rx="1.3"></rect><rect x="45.6" y="36.4" width="5.2" height="4.4" rx="1.3"></rect><rect x="55.8" y="36.4" width="5.2" height="4.4" rx="1.3"></rect><rect x="66" y="36.4" width="5.2" height="4.4" rx="1.3"></rect><rect x="35.4" y="67.2" width="5.2" height="4.4" rx="1.3"></rect><rect x="45.6" y="67.2" width="5.2" height="4.4" rx="1.3"></rect><rect x="55.8" y="67.2" width="5.2" height="4.4" rx="1.3"></rect><rect x="66" y="67.2" width="5.2" height="4.4" rx="1.3"></rect></g><path d="M50.92,46.92 Q48.50,45.50 48.50,48.30 L48.50,59.70 Q48.50,62.50 50.92,61.08 L60.58,55.42 Q63.00,54.00 60.58,52.58 Z" fill="#FFFFFF"></path></g></svg>
+        <div>
+          <h1 class="h1">Video</h1>
+          <p class="sub">Plays everything on your phone, your NAS and your own stream lists.</p>
+        </div>
+      </header>
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+          <button class="row" onClick="{{s.pick}}" style="border-radius: 24px; min-height: 76px; align-items: center;">
+            <span class="ic" style="background: {{s.bg}}; color: {{s.fg}};">
+              <sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+              <sc-if value="{{s.todo}}" hint-placeholder-val="{{ true }}"><span style="font-size: 16px; font-weight: 800;">{{s.n}}</span></sc-if>
+            </span>
+            <span class="t1">{{s.title}}<small style="white-space: normal;">{{s.note}}</small></span>
+            <span class="n" style="color: var(--ac); font-weight: 650;">{{s.act}}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <button class="row" role="switch" aria-checked="{{online}}" onClick="{{flipOnline}}" style="border-radius: 24px; min-height: 76px;">
+        <span class="t1">Find subtitles online<small style="white-space: normal;">Asks Podnapisi with the file's name when you search. No account, nothing else sent.</small></span>
+        <span class="sw {{onlineSw}}" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none;">
+    <div class="fade" aria-hidden="true"></div>
+    <a href="{{L}}Main.dc.html" class="pill ac" style="position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); min-width: 200px; height: 60px; border-radius: 30px; font-size: 17px; pointer-events: auto;">{{startText}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: { 0: true }, online: true }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const steps = [
+      ['Your videos', 'Lets Video find videos on the phone, SD card and USB stick.', 'Allow'],
+      ['Notifications', 'For sound-only playback and downloads.', 'Allow'],
+      ['Devices on this Wi-Fi', 'To find your NAS, media servers and TVs.', 'Allow'],
+      ['Shares from Files', 'Home NAS, Media box and Office PC are ready, with their sign-ins.', 'Use']
+    ];
+    const n = Object.keys(st.done).filter((k) => st.done[k]).length;
+    return {
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      steps: steps.map((s, i) => {
+        const d = !!st.done[i];
+        return { n: i + 1, title: s[0], note: s[1], act: d ? 'Done' : s[2], done: d, todo: !d, bg: d ? 'var(--ac)' : 'var(--co)', fg: d ? 'var(--on)' : 'var(--onco)', pick: () => this.setState({ done: { ...st.done, [i]: true } }) };
+      }),
+      online: st.online, onlineSw: st.online ? '' : 'off',
+      flipOnline: () => this.setState({ online: !st.online }),
+      startText: n === steps.length ? 'Start watching' : 'Start, ask me later'
+    };
+  }
+}
+</script>
+</body>
+</html>

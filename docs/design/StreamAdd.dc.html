@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a stream list</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div style="position: absolute; inset: 0;"><dc-import name="Streams" theme="{{themeName}}" scheme="{{schemeName}}" hint-size="390px,844px"></dc-import></div>
+  <a href="{{L}}Streams.dc.html" class="scrimx" aria-label="Close without adding"></a>
+  <form class="sheet" aria-label="Add to Streams" style="gap: 16px;">
+    <span class="handle" aria-hidden="true"></span>
+    <h2 class="h2" style="padding: 0 6px; font-size: 24px;">Add to Streams</h2>
+    <div style="display: flex; justify-content: center;">
+      <div class="segs" role="radiogroup" aria-label="What to add" style="position: static; transform: none; box-shadow: none; background: var(--chip);">
+        <sc-for list="{{kinds}}" as="k" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{k.on}}" class="seg {{k.cls}}" onClick="{{k.pick}}">{{k.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 6px;">
+      <span class="lbl">Name</span>
+      <input value="{{nameVal}}" style="height: 56px; border-radius: 28px; border: 0; background: var(--chip); padding: 0 20px; font-size: 16px; outline: none;">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px;">
+      <span class="lbl">{{urlLabel}}</span>
+      <input value="{{urlVal}}" style="height: 56px; border-radius: 28px; border: 0; background: var(--chip); padding: 0 20px; font-size: 15px; outline: none;">
+    </label>
+    <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+      <label style="display: flex; flex-direction: column; gap: 6px;">
+        <span class="lbl">TV guide link (XMLTV), if the list has one</span>
+        <input value="http://192.168.1.20:8080/epg.xml" style="height: 56px; border-radius: 28px; border: 0; background: var(--chip); padding: 0 20px; font-size: 15px; outline: none;">
+      </label>
+      <div class="opt" style="justify-content: space-between;">Refresh the list every day<span class="sw" aria-hidden="true"></span></div>
+    </sc-if>
+    <span style="font-size: 13px; color: var(--mu); padding: 0 6px; line-height: 18px;">Only lists and links you add. Video doesn't bring any channels of its own.</span>
+    <a href="{{L}}Streams.dc.html" class="pill ac" style="align-self: stretch;">Add</a>
+  </form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { kind: 'List' }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const k = this.state.kind;
+    const vals = {
+      List: ['Home IPTV', 'Link to the M3U list', 'http://192.168.1.20:8080/tv.m3u'],
+      Link: ['Garden cam', 'Stream link (HLS, DASH, RTSP)', 'rtsp://192.168.1.44/stream1'],
+      File: ['Free news', 'M3U file on the phone', 'Download › free-news.m3u8']
+    };
+    return {
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '', themeName: lt ? 'Light' : 'Dark', schemeName: sc,
+      kinds: [['List', 'M3U list'], ['Link', 'One link'], ['File', 'File']].map((x) => ({ label: x[1], on: k === x[0], cls: k === x[0] ? 'on' : '', pick: () => this.setState({ kind: x[0] }) })),
+      isList: k !== 'Link',
+      nameVal: vals[k][0], urlLabel: vals[k][1], urlVal: vals[k][2]
+    };
+  }
+}
+</script>
+</body>
+</html>

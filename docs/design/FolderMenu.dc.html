@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Folder menu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div style="position: absolute; inset: 0;"><dc-import name="Folder" theme="{{themeName}}" scheme="{{schemeName}}" hint-size="390px,844px"></dc-import></div>
+  <a href="{{L}}Folder.dc.html" class="scrimx" aria-label="Close the menu"></a>
+  <div class="sheet" role="dialog" aria-label="Camera folder">
+    <span class="handle" aria-hidden="true"></span>
+    <div style="padding: 4px 6px 0; display: flex; flex-direction: column; gap: 2px;">
+      <b style="font-size: 20px; font-weight: 700;">Camera</b>
+      <span style="font-size: 14px; color: var(--mu);">412 videos · 88 GB · Phone › DCIM › Camera</span>
+    </div>
+    <div class="grp">
+      <button class="row" onClick="{{flipSeen}}"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="t1">{{seenText}}</span></button>
+      <a href="{{L}}Folder.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5"></path></svg></span><span class="t1">Sort this folder<small>Newest first; other folders keep theirs</small></span></a>
+      <button class="row" onClick="{{flipHide}}"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c5 0 8.5 4.5 9.5 6a15 15 0 01-2.6 3.1M6.6 6.6C4.4 8 3 10.3 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.4 4.3-1.1"></path></svg></span><span class="t1">{{hideText}}<small>{{hideNote}}</small></span></button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { seen: false, hidden: false }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    return {
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '', themeName: lt ? 'Light' : 'Dark', schemeName: sc,
+      seenText: st.seen ? 'Mark all as not watched' : 'Mark all as watched',
+      flipSeen: () => this.setState({ seen: !st.seen }),
+      hideText: st.hidden ? 'Show this folder again' : 'Hide this folder',
+      hideNote: st.hidden ? 'Hidden from Videos, Folders and Search' : 'Its videos leave Videos and Search; files stay where they are',
+      flipHide: () => this.setState({ hidden: !st.hidden })
+    };
+  }
+}
+</script>
+</body>
+</html>

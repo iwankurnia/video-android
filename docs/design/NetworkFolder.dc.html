@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NAS folder</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col" style="padding-bottom: 130px;">
+      <div style="position: relative; transform: translateY({{shift}}px); opacity: {{alpha}}; will-change: transform, opacity;">
+        <div class="top" style="position: absolute; left: 0; right: 0; top: 44px;">
+          <a href="{{L}}Network.dc.html" aria-label="Back to Network" class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+          <a href="{{L}}FolderMenu.dc.html" aria-label="Folder options" class="circ"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="18.5" r="1.8"></circle></svg></a>
+        </div>
+        <header class="head" style="margin-bottom: 0;">
+          <div style="flex: 1; min-width: 0;">
+            <h1 class="h1">Concerts</h1>
+            <p class="sub">Home NAS · SMB · 14 videos, 3 folders</p>
+          </div>
+        </header>
+      </div>
+
+      <nav class="chips" aria-label="Path" style="margin-top: -10px;">
+        <a href="{{L}}Network.dc.html" class="chip">Home NAS</a>
+        <a href="{{L}}NetworkFolder.dc.html" class="chip">Video</a>
+        <span class="chip on" aria-current="page">Concerts</span>
+      </nav>
+
+      <div class="grp">
+        <a href="{{L}}NetworkFolder.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7a2 2 0 012-2h4l2 2.5h7a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"></path></svg></span><span class="t1">2024 Java Jazz</span><span class="n">6</span></a>
+        <a href="{{L}}NetworkFolder.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7a2 2 0 012-2h4l2 2.5h7a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"></path></svg></span><span class="t1">Harbour Lights</span><span class="n">4</span></a>
+        <a href="{{L}}NetworkFolder.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7a2 2 0 012-2h4l2 2.5h7a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"></path></svg></span><span class="t1">Small venues</span><span class="n">11</span></a>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <sc-for list="{{items}}" as="v" hint-placeholder-count="5">
+          <div class="vrow">
+            <a href="Player.dc.html" aria-label="Stream {{v.name}}" style="display: flex; gap: 14px; align-items: center; flex: 1; min-width: 0;">
+              <span class="th {{v.f}}" style="width: 150px; border-radius: 16px;"><span class="dur">{{v.len}}</span><sc-if value="{{v.part}}" hint-placeholder-val="{{ false }}"><span class="prog"><span style="width: {{v.pct}}%;"></span></span></sc-if></span>
+              <span class="vmeta"><b>{{v.name}}</b><small>{{v.meta}}</small></span>
+            </a>
+            <button class="circ {{v.btn}}" style="width: 44px; height: 44px;" aria-label="{{v.dlLabel}}" onClick="{{v.dl}}">
+              <sc-if value="{{v.have}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+              <sc-if value="{{v.busy}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--track)" stroke-width="3"></circle><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="36 57" stroke-linecap="round" transform="rotate(-90 12 12)"></circle></svg></sc-if>
+              <sc-if value="{{v.none}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></svg></sc-if>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none;">
+    <div class="fade" aria-hidden="true"></div>
+    <div class="segs" role="group" aria-label="Folder actions" style="pointer-events: auto;">
+      <a href="Player.dc.html" class="seg on"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.9l10-6.5a1 1 0 000-1.7l-10-6.5A1 1 0 008 5.5z"></path></svg>Play all</a>
+      <a href="{{L}}Downloads.dc.html" class="seg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></svg>Download all</a>
+      <a href="{{L}}Select.dc.html" class="seg">Select</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { y: 0, dl: { 0: 'have', 2: 'busy' } }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const y = Math.max(0, st.y);
+    const items = [
+      { name: 'Harbour Lights, Live at the Pier', f: 'f9', len: '1:12:40', meta: 'MKV · 1080p · 5.1 · subtitles', part: true, pct: 62 },
+      { name: 'Monsoon Static, Bandung 2023', f: 'f4', len: '58:02', meta: 'MP4 · 720p · 1.4 GB' },
+      { name: 'Rose Static, unplugged', f: 'f5', len: '41:19', meta: 'MKV · 4K HDR · 9.6 GB' },
+      { name: 'Golden Hour Tapes, rehearsal', f: 'f1', len: '22:47', meta: 'MOV · 1080p · 2.2 GB' },
+      { name: 'Lilac Engine, Jakarta', f: 'f8', len: '1:31:05', meta: 'AVI · 576p · 1.1 GB' }
+    ];
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      items: items.map((v, i) => {
+        const s = st.dl[i] || 'none';
+        return {
+          ...v, part: !!v.part,
+          have: s === 'have', busy: s === 'busy', none: s === 'none',
+          btn: s === 'have' ? 'tn' : '',
+          dlLabel: s === 'have' ? 'Downloaded. Remove the download' : s === 'busy' ? 'Downloading, 38 percent. Stop' : 'Download for offline',
+          dl: () => this.setState({ dl: { ...st.dl, [i]: s === 'none' ? 'busy' : s === 'busy' ? 'have' : 'none' } })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video player</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="land pl {{tc}} {{hideCls}}">
+  <button onClick="{{flipUi}}" aria-label="{{uiLabel}}" class="{{frame}}" style="position: absolute; inset: 0; display: block;"></button>
+  <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,.7) 100%); pointer-events: none; opacity: {{shade}};"></span>
+
+  <sc-if value="{{subs}}" hint-placeholder-val="{{ true }}">
+    <p style="position: absolute; left: 120px; right: 120px; bottom: {{subBottom}}px; margin: 0; text-align: center; pointer-events: none; transition: bottom 180ms;"><span class="subline">The tide was early that night,<br>so we played until the lamps went out.</span></p>
+  </sc-if>
+
+  <sc-if value="{{showChrome}}" hint-placeholder-val="{{ true }}">
+    <div class="chrome" style="position: absolute; left: 24px; right: 24px; top: 16px; display: flex; align-items: center; gap: 8px;">
+      <a href="{{back}}" aria-label="Close player" class="pc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 8px;">
+        <span style="font-size: 16px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{title}}</span>
+        <span style="font-size: 12px; color: var(--mu); white-space: nowrap;">{{source}}</span>
+      </div>
+      <a href="Tracks.dc.html" aria-label="Subtitles and audio" class="pc {{subsOn}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M7 11h4M13 11h4M7 15h7M16 15h1"></path></svg></a>
+      <a href="{{castHref}}" aria-label="Cast to a TV" class="pc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6.5A1.5 1.5 0 014.5 5h15A1.5 1.5 0 0121 6.5v11a1.5 1.5 0 01-1.5 1.5H14"></path><path d="M3 12a7 7 0 017 7M3 15.5A3.5 3.5 0 016.5 19M3 19h.01"></path></svg></a>
+      <a href="{{pipHref}}" aria-label="Picture in picture" class="pc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><rect x="12" y="11.5" width="7" height="5.5" rx="1.5" fill="currentColor"></rect></svg></a>
+      <a href="PlayerMenu.dc.html" aria-label="More player options" class="pc"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="18.5" r="1.8"></circle></svg></a>
+    </div>
+
+    <div class="chrome" style="position: absolute; left: 0; right: 0; top: 112px; display: flex; justify-content: center; align-items: center; gap: 28px;">
+      <button class="ctl" aria-label="{{prevLabel}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.5 6.6v10.8a1 1 0 01-1.6.8l-7.4-5.4a1 1 0 010-1.6l7.4-5.4a1 1 0 011.6.8z"></path><rect x="5.4" y="5.5" width="2.6" height="13" rx="1.3"></rect></svg></button>
+      <sc-if value="{{seekable}}" hint-placeholder-val="{{ true }}">
+        <button class="ctl" aria-label="Back 10 seconds" onClick="{{back10}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9A8 8 0 1112 20"></path><path d="M4 4v5h5"></path></svg></button>
+      </sc-if>
+      <button class="play" aria-label="{{playLabel}}" onClick="{{flipPlay}}">
+        <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"></rect><rect x="14" y="5" width="4" height="14" rx="1.5"></rect></svg></sc-if>
+        <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.9l10-6.5a1 1 0 000-1.7l-10-6.5A1 1 0 008 5.5z"></path></svg></sc-if>
+      </button>
+      <sc-if value="{{seekable}}" hint-placeholder-val="{{ true }}">
+        <button class="ctl" aria-label="Forward 10 seconds" onClick="{{fwd10}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 9A8 8 0 1012 20"></path><path d="M20 4v5h-5"></path></svg></button>
+      </sc-if>
+      <button class="ctl" aria-label="{{nextLabel}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 6.6v10.8a1 1 0 001.6.8l7.4-5.4a1 1 0 000-1.6L7.1 5.8a1 1 0 00-1.6.8z"></path><rect x="16" y="5.5" width="2.6" height="13" rx="1.3"></rect></svg></button>
+    </div>
+
+    <div class="chrome" style="position: absolute; left: 24px; right: 24px; bottom: 14px; display: flex; flex-direction: column; gap: 10px;">
+      <sc-if value="{{seekable}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span class="time">{{posText}}</span>
+          <div class="bar" style="flex: 1;" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="4360" aria-valuenow="{{pos}}" aria-valuetext="{{posText}} of 1:12:40">
+            <span class="buf" style="width: {{bufPct}}%;"></span>
+            <span class="done" style="width: {{pct}}%;"></span>
+            <span class="chap" style="left: 14%;"></span><span class="chap" style="left: 31%;"></span><span class="chap" style="left: 47%;"></span><span class="chap" style="left: 70%;"></span><span class="chap" style="left: 88%;"></span>
+            <span class="knob" style="left: {{pct}}%;"></span>
+          </div>
+          <span class="time" style="color: var(--mu);">-{{leftText}}</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{live}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="height: 28px; padding: 0 12px; border-radius: 14px; background: #d93025; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .6px; display: flex; align-items: center; gap: 6px;"><span style="width: 7px; height: 7px; border-radius: 4px; background: #fff;"></span>LIVE</span>
+          <span style="font-size: 13px; color: var(--mu);">Now: Evening news, until 19:30 · Next: Weather at 19:30</span>
+        </div>
+      </sc-if>
+      <div style="position: relative; height: 52px;">
+        <button class="pc" aria-label="Lock the screen" style="position: absolute; left: 0; top: 0;" onClick="{{lock}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 018 0v2.5"></path></svg></button>
+        <div class="ppill" role="group" aria-label="Playback" style="position: absolute; left: 50%; top: 0; transform: translateX(-50%);">
+          <button onClick="{{cycleSpeed}}" aria-label="Speed {{speed}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 17a8 8 0 1115 0"></path><path d="M12 13l4-4"></path></svg>{{speed}}</button>
+          <button onClick="{{cycleFit}}" aria-label="Picture: {{fit}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"></path></svg>{{fit}}</button>
+          <sc-if value="{{seekable}}" hint-placeholder-val="{{ true }}"><a href="PlayerMenu.dc.html" aria-label="Chapters">Chapter 6 · The lamps</a></sc-if>
+          <sc-if value="{{live}}" hint-placeholder-val="{{ false }}"><a href="{{L}}Streams.dc.html" aria-label="Channels">Channels</a></sc-if>
+        </div>
+        <button class="pc" aria-label="Turn the screen" style="position: absolute; right: 0; top: 0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5" transform="rotate(-45 12 12)"></rect><path d="M3 9V5h4M21 15v4h-4"></path></svg></button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ovSeek}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 50%; top: 70px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none;">
+      <span class="f1" style="width: 192px; height: 108px; border-radius: 16px; box-shadow: 0 0 0 3px var(--ac), 0 10px 30px rgba(0,0,0,.5);"></span>
+      <span style="padding: 8px 18px; border-radius: 22px; background: var(--glass); font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums;">51:12 <span style="color: var(--ac);">+5:24</span></span>
+      <span style="font-size: 13px; color: var(--mu);">Chapter 7 · Encore on the sand</span>
+    </div>
+    <div style="position: absolute; left: 24px; right: 24px; bottom: 32px; pointer-events: none;">
+      <div class="bar" style="height: 8px;"><span class="buf" style="width: 80%;"></span><span class="done" style="width: 70%;"></span><span class="knob" style="left: 70%; width: 24px; height: 24px; border-radius: 12px;"></span></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ovBright}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 40px; top: 75px; width: 64px; height: 240px; border-radius: 32px; background: var(--glass); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 10px 0; box-sizing: border-box; overflow: hidden; pointer-events: none;" role="img" aria-label="Brightness 70 percent">
+      <span style="position: absolute; left: 6px; right: 6px; bottom: 6px; height: 64%; border-radius: 26px; background: var(--ac);"></span>
+      <svg style="position: relative; color: var(--on);" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>
+    </div>
+    <span style="position: absolute; left: 118px; top: 180px; font-size: 26px; font-weight: 750; pointer-events: none;">70 %</span>
+    <span style="position: absolute; right: 40px; top: 160px; width: 170px; text-align: right; font-size: 13px; color: var(--mu); pointer-events: none;">Right side: volume.<br>Across: seek with frames.<br>Double-tap a side: 10 s.</span>
+  </sc-if>
+
+  <sc-if value="{{ovLocked}}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{unlockHint}}" aria-label="Screen locked. Show the unlock button" style="position: absolute; inset: 0; display: block;"></button>
+    <sc-if value="{{showUnlock}}" hint-placeholder-val="{{ true }}">
+      <button class="pill" onClick="{{unlock}}" style="position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); background: var(--glass); gap: 10px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 018 0v2.5"></path></svg>Hold to unlock</button>
+      <span style="position: absolute; left: 50%; top: 24px; transform: translateX(-50%); font-size: 13px; color: var(--mu); padding: 6px 14px; border-radius: 16px; background: var(--glass);">Touches and gestures are off</span>
+    </sc-if>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"mode":{"editor":"enum","options":["File","Live"],"default":"File"},"overlay":{"editor":"enum","options":["None","Seek","Brightness","Locked"],"default":"None"},"chrome":{"editor":"boolean","default":true},"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ui: true, playing: true, pos: 2716, speed: 0, fit: 0, locked: false, showUnlock: true }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const st = this.state;
+    const live = this.props.mode === 'Live';
+    const ov = this.props.overlay || 'None';
+    const locked = ov === 'Locked' || st.locked;
+    const total = 4360;
+    const fmt = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+    const speeds = [1, 1.25, 1.5, 2, 3, 4, 0.25, 0.5, 0.75];
+    const fits = ['Fit', 'Fill', 'Stretch', '16:9', '4:3'];
+    const chromeOn = (this.props.chrome ?? true) && st.ui && ov === 'None' && !locked;
+    const pct = (st.pos / total) * 100;
+    return {
+      tc: String(this.props.scheme || 'Apricot').toLowerCase(),
+      L: lt ? 'Light' : '',
+      frame: live ? 'f4' : 'f9',
+      shade: chromeOn ? 1 : 0,
+      back: live ? (lt ? 'LightStreams.dc.html' : 'Streams.dc.html') : (lt ? 'LightMain.dc.html' : 'Main.dc.html'),
+      castHref: (lt ? 'Light' : '') + 'Cast.dc.html',
+      pipHref: (lt ? 'Light' : '') + 'PiP.dc.html',
+      title: live ? 'Kota News 24' : 'Harbour Lights, Live at the Pier',
+      source: live ? 'Home IPTV list · 1080p · channel 12 of 48' : 'Streaming from Home NAS · 1080p HEVC · 5.1',
+      showChrome: (this.props.chrome ?? true) && ov === 'None' && !locked,
+      hideCls: st.ui ? '' : 'hidech',
+      uiLabel: st.ui ? 'Hide controls' : 'Show controls',
+      flipUi: () => this.setState({ ui: !st.ui }),
+      subs: !live && ov !== 'Seek',
+      subBottom: chromeOn ? 120 : 28,
+      subsOn: live ? '' : 'on',
+      seekable: !live, live,
+      prevLabel: live ? 'Previous channel' : 'Previous video',
+      nextLabel: live ? 'Next channel' : 'Next video',
+      playing: st.playing, paused: !st.playing, playLabel: st.playing ? 'Pause' : 'Play',
+      flipPlay: () => this.setState({ playing: !st.playing }),
+      back10: () => this.setState({ pos: Math.max(0, st.pos - 10) }),
+      fwd10: () => this.setState({ pos: Math.min(total, st.pos + 10) }),
+      pos: st.pos, pct: pct.toFixed(2), bufPct: Math.min(100, pct + 9).toFixed(2),
+      posText: fmt(st.pos), leftText: fmt(total - st.pos),
+      speed: speeds[st.speed % speeds.length] + '×',
+      cycleSpeed: () => this.setState({ speed: (st.speed + 1) % speeds.length }),
+      fit: fits[st.fit % fits.length],
+      cycleFit: () => this.setState({ fit: (st.fit + 1) % fits.length }),
+      lock: () => this.setState({ locked: true, showUnlock: true }),
+      ovSeek: ov === 'Seek', ovBright: ov === 'Brightness', ovLocked: locked,
+      showUnlock: st.showUnlock,
+      unlockHint: () => this.setState({ showUnlock: !st.showUnlock }),
+      unlock: () => this.setState({ locked: false, ui: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Select videos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs><clipPath id="cookieSel" clipPathUnits="objectBoundingBox"><path d="M0.500 0.000L0.542 0.016L0.578 0.057L0.607 0.099L0.637 0.124L0.675 0.124L0.725 0.110L0.778 0.102L0.821 0.117L0.843 0.157L0.845 0.211L0.840 0.262L0.846 0.300L0.876 0.325L0.923 0.346L0.969 0.374L0.992 0.413L0.984 0.458L0.950 0.500L0.913 0.536L0.894 0.569L0.901 0.607L0.923 0.654L0.940 0.705L0.933 0.750L0.898 0.778L0.845 0.789L0.793 0.793L0.757 0.806L0.738 0.840L0.725 0.890L0.705 0.940L0.671 0.970L0.626 0.969L0.578 0.943L0.536 0.913L0.500 0.900L0.464 0.913L0.422 0.943L0.374 0.969L0.329 0.970L0.295 0.940L0.275 0.890L0.262 0.840L0.243 0.806L0.207 0.793L0.155 0.789L0.102 0.778L0.067 0.750L0.060 0.705L0.077 0.654L0.099 0.607L0.106 0.569L0.087 0.536L0.050 0.500L0.016 0.458L0.008 0.413L0.031 0.374L0.077 0.346L0.124 0.325L0.154 0.300L0.160 0.262L0.155 0.211L0.157 0.157L0.179 0.117L0.222 0.102L0.275 0.110L0.325 0.124L0.363 0.124L0.393 0.099L0.422 0.057L0.458 0.016Z"></path></clipPath></defs></svg>
+  <div class="scroll">
+    <div style="padding: 120px 12px 150px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+      <sc-for list="{{items}}" as="v" hint-placeholder-count="10">
+        <button onClick="{{v.flip}}" role="checkbox" aria-checked="{{v.on}}" aria-label="{{v.name}}" style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+          <span class="th {{v.f}}" style="transform: scale({{v.scale}}); box-shadow: {{v.ring}}; transition: transform 140ms;">
+            <span class="dur">{{v.len}}</span>
+            <span style="position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; border-radius: 14px; background: {{v.dot}}; box-shadow: inset 0 0 0 2px #fff; display: flex; align-items: center; justify-content: center; color: var(--on);">
+              <sc-if value="{{v.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+            </span>
+          </span>
+          <b style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px;">{{v.name}}</b>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(180deg, var(--scrim) 60%, var(--fade) 100%);"></div>
+  <div style="position: absolute; left: 12px; right: 12px; top: 44px; height: 64px;">
+    <a href="{{L}}Main.dc.html" class="pill" style="position: absolute; left: 0; top: 6px;">Cancel</a>
+    <span style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 64px; height: 64px; clip-path: url(#cookieSel); background: var(--ac); color: var(--on); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;" aria-live="polite" aria-label="{{count}} selected">{{count}}</span>
+    <button class="pill" style="position: absolute; right: 0; top: 6px;" onClick="{{all}}">{{allText}}</button>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none;">
+    <div class="fade" aria-hidden="true"></div>
+    <div class="segs" role="group" aria-label="Do with {{count}} videos" style="pointer-events: auto;">
+      <button class="seg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="18.5" r="2.5"></circle><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"></path></svg>Share</button>
+      <button class="seg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Watched</button>
+      <button class="seg" style="color: var(--warn);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"></path></svg>Trash</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: { 1: true, 4: true, 5: true } }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const all = [
+      ['Ayu first steps', 'f3', '0:48'], ['Screen recording 21.14', 'f7', '3:12'], ['Diving at Menjangan', 'f2', '1:12:40'],
+      ['Wedding 2024, full ceremony', 'f1', '42:05'], ['VID-20261124-WA0031', 'f5', '0:31'], ['Monsoon Static, video', 'f4', '4:26'],
+      ['Bromo sunrise timelapse', 'f9', '1:58'], ['Kite festival, Sanur', 'f6', '6:40'], ['Lilac Engine, tour diary', 'f8', '23:17'], ['Night market, Blok M', 'f4', '3:05']
+    ];
+    const n = Object.keys(st.sel).filter((k) => st.sel[k]).length;
+    return {
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      count: n,
+      allText: n === all.length ? 'Select none' : 'Select all',
+      all: () => { const s = {}; if (n !== all.length) all.forEach((x, i) => { s[i] = true; }); this.setState({ sel: s }); },
+      items: all.map((v, i) => {
+        const on = !!st.sel[i];
+        return { name: v[0], f: v[1], len: v[2], on, scale: on ? 0.9 : 1, ring: on ? '0 0 0 3px var(--ac)' : 'none', dot: on ? 'var(--ac)' : 'rgba(0,0,0,.35)', flip: () => this.setState({ sel: { ...st.sel, [i]: !on } }) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

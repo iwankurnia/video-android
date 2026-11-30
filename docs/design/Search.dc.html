@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col" style="padding-bottom: 140px;">
+      <header class="head" style="transform: translateY({{shift}}px); opacity: {{alpha}};">
+        <div style="flex: 1; min-width: 0;">
+          <h1 class="h1">Search</h1>
+          <p class="sub">Names, folders, NAS and channels</p>
+        </div>
+      </header>
+
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ true }}">
+        <section style="display: flex; flex-direction: column; gap: 12px;">
+          <h2 class="h2" style="padding: 0 8px;">Recent</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 4px;">
+            <sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
+              <button class="chip" onClick="{{r.pick}}">{{r.label}}</button>
+            </sc-for>
+          </div>
+        </section>
+        <section style="display: flex; flex-direction: column; gap: 12px;">
+          <h2 class="h2" style="padding: 0 8px;">Look for</h2>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+            <a href="{{L}}Main.dc.html" style="height: 88px; border-radius: 24px; background: var(--card); padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;"><b style="font-size: 15px;">Not watched yet</b><span class="n">214</span></a>
+            <a href="{{L}}Main.dc.html" style="height: 88px; border-radius: 24px; background: var(--card); padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;"><b style="font-size: 15px;">Longer than an hour</b><span class="n">71</span></a>
+            <a href="{{L}}Main.dc.html" style="height: 88px; border-radius: 24px; background: var(--card); padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;"><b style="font-size: 15px;">4K and HDR</b><span class="n">38</span></a>
+            <a href="{{L}}Main.dc.html" style="height: 88px; border-radius: 24px; background: var(--card); padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;"><b style="font-size: 15px;">With subtitles</b><span class="n">126</span></a>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{hasHits}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+          <section style="display: flex; flex-direction: column; gap: 8px;">
+            <h2 class="h2" style="padding: 0 8px;">{{g.title}}</h2>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <sc-for list="{{g.items}}" as="v" hint-placeholder-count="2">
+                <a href="{{v.href}}" class="vrow">
+                  <span class="th {{v.f}}" style="width: 120px; border-radius: 14px;"><span class="dur">{{v.len}}</span></span>
+                  <span class="vmeta"><b>{{v.name}}</b><small>{{v.meta}}</small></span>
+                </a>
+              </sc-for>
+            </div>
+          </section>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{noHits}}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; padding: 0 8px; font-size: 15px; color: var(--mu);">Nothing called “{{q}}” on the phone, the NAS or in your lists.</p>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px;">
+    <div class="fade" aria-hidden="true"></div>
+    <div style="position: absolute; left: 12px; right: 12px; bottom: 28px; height: 64px; display: flex; gap: 8px; align-items: center;">
+      <a href="{{L}}Main.dc.html" aria-label="Back" class="circ" style="width: 64px; height: 64px; border-radius: 32px; background: var(--glass); box-shadow: var(--sh);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <label for="q" style="flex: 1; height: 64px; border-radius: 32px; background: var(--glass); box-shadow: var(--sh); display: flex; align-items: center; gap: 10px; padding: 0 20px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        <input id="q" value="{{q}}" onInput="{{onType}}" placeholder="Search videos" aria-label="Search videos" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: 17px;">
+      </label>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { y: 0, q: '' }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const y = Math.max(0, st.y);
+    const L = lt ? 'Light' : '';
+    const all = [
+      { where: 'On the phone', name: 'Harbour Lights, rehearsal clip', f: 'f1', len: '2:10', meta: 'Camera · 3 Nov', href: 'Player.dc.html' },
+      { where: 'On the phone', name: 'Bromo sunrise timelapse', f: 'f9', len: '1:58', meta: 'Camera · 14 Nov', href: 'Player.dc.html' },
+      { where: 'On the phone', name: 'Wedding 2024, full ceremony', f: 'f1', len: '42:05', meta: 'Camera · SD card', href: 'Player.dc.html' },
+      { where: 'Home NAS', name: 'Harbour Lights, Live at the Pier', f: 'f9', len: '1:12:40', meta: 'Video › Concerts', href: 'Player.dc.html' },
+      { where: 'Home NAS', name: 'Monsoon Static, Bandung 2023', f: 'f4', len: '58:02', meta: 'Video › Concerts', href: 'Player.dc.html' },
+      { where: 'Channels', name: 'Laut Biru TV', f: 'f2', len: 'LIVE', meta: 'Home IPTV · Documentary', href: 'LivePlayer.dc.html' },
+      { where: 'Channels', name: 'Kota News 24', f: 'f4', len: 'LIVE', meta: 'Home IPTV · News', href: 'LivePlayer.dc.html' }
+    ];
+    const q = st.q.trim().toLowerCase();
+    const hits = q ? all.filter((v) => v.name.toLowerCase().includes(q) || v.meta.toLowerCase().includes(q)) : [];
+    const order = ['On the phone', 'Home NAS', 'Channels'];
+    const groups = order.map((w) => ({ title: w, items: hits.filter((h) => h.where === w) })).filter((g) => g.items.length);
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L,
+      q: st.q,
+      onType: (e) => this.setState({ q: e.target.value }),
+      empty: !q, hasHits: !!q && hits.length > 0, noHits: !!q && hits.length === 0,
+      groups,
+      recent: ['harbour', 'bromo', 'news', 'monsoon'].map((r) => ({ label: r, pick: () => this.setState({ q: r }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

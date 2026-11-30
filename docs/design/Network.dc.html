@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Network</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col">
+      <header class="head" style="transform: translateY({{shift}}px); opacity: {{alpha}};">
+        <div style="flex: 1; min-width: 0;">
+          <h1 class="h1">Network</h1>
+          <p class="sub">{{subText}}</p>
+        </div>
+        <a href="{{L}}Search.dc.html" aria-label="Search" class="circ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg></a>
+        <a href="{{L}}Settings.dc.html" aria-label="Settings" class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5l2 2.6 3.2-.6.9 3.1 3 1.4-1.2 3 1.2 3-3 1.4-.9 3.1-3.2-.6-2 2.6-2-2.6-3.2.6-.9-3.1-3-1.4 1.2-3-1.2-3 3-1.4.9-3.1 3.2.6z"></path></svg></a>
+      </header>
+
+      <section style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 0 0 0 8px;">
+          <h2 class="h2" style="flex: 1;">Your shares</h2>
+          <span style="font-size: 13px; color: var(--mu);">from Files</span>
+        </div>
+        <sc-if value="{{hasFiles}}" hint-placeholder-val="{{ true }}">
+          <div class="grp">
+            <a href="{{L}}NetworkFolder.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"></rect><rect x="4" y="13" width="16" height="7" rx="2"></rect><path d="M8 7.5h.01M8 16.5h.01"></path></svg></span><span class="t1">Home NAS<small>SMB · 192.168.1.20 · /Video</small></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #46A85E;" role="img" aria-label="Online"></span></a>
+            <a href="{{L}}NetworkFolder.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 01-.6-9 6 6 0 0111.4 1.6A3.8 3.8 0 0117.5 18z"></path></svg></span><span class="t1">Media box<small>WebDAV · nas.home:5006 · /movies</small></span><span style="width: 10px; height: 10px; border-radius: 5px; background: #46A85E;" role="img" aria-label="Online"></span></a>
+            <div class="row" style="opacity: .7;"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span class="t1">Office PC<small>SFTP · not reachable from here</small></span><span style="width: 10px; height: 10px; border-radius: 5px; border: 2px solid var(--ol); box-sizing: border-box;" role="img" aria-label="Offline"></span></div>
+          </div>
+          <a href="https://claude.ai/artifact/2JwkgtfanoibeDfX4PuA81#artboard-AddLocation" class="pill" style="align-self: flex-start;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a share in Files</a>
+        </sc-if>
+        <sc-if value="{{noFiles}}" hint-placeholder-val="{{ false }}">
+          <div style="background: var(--card); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+            <span class="ic" style="width: 52px; height: 52px; border-radius: 26px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7a2 2 0 012-2h4l2 2.5h7a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"></path></svg></span>
+            <b style="font-size: 18px; font-weight: 700;">Your NAS sign-ins live in Files</b>
+            <span style="font-size: 14px; color: var(--mu); line-height: 20px;">Add a share once in Files and Video can play from it too, with the same sign-in. Media servers on your Wi-Fi below work without Files.</span>
+            <a href="https://github.com/iwankurnia/files-android/releases/latest" class="pill ac" style="align-self: flex-start;">Get Files</a>
+          </div>
+        </sc-if>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 0 0 0 8px;">
+          <h2 class="h2" style="flex: 1;">On this Wi-Fi</h2>
+          <span style="font-size: 13px; color: var(--mu); display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 4px; background: var(--ac);"></span>Looking</span>
+        </div>
+        <div class="grp">
+          <a href="{{L}}NetworkFolder.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M5 5a10 10 0 000 14M19 5a10 10 0 010 14"></path></svg></span><span class="t1">Living room NAS<small>DLNA media server · Synology</small></span><span class="n">Videos, TV</span></a>
+          <a href="{{L}}NetworkFolder.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"></circle><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M5 5a10 10 0 000 14M19 5a10 10 0 010 14"></path></svg></span><span class="t1">Jellyfin on mini PC<small>DLNA media server · no sign-in</small></span><span class="n">Films</span></a>
+        </div>
+        <span style="font-size: 13px; color: var(--mu); padding: 0 8px; line-height: 18px;">TVs and speakers that can only play show up under Cast in the player.</span>
+      </section>
+
+      <div class="grp">
+        <a href="{{L}}Downloads.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></svg></span><span class="t1">Downloaded<small>Plays without the network</small></span><span class="n">6 · 6.2 GB</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px;">
+    <dc-import name="Dock" theme="{{themeName}}" scheme="{{schemeName}}" tab="Network" hint-size="390px,130px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"files":{"editor":"enum","options":["Installed","Missing"],"default":"Installed"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { y: 0 }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const has = (this.props.files || 'Installed') === 'Installed';
+    const y = Math.max(0, this.state.y);
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      themeName: lt ? 'Light' : 'Dark', schemeName: sc,
+      hasFiles: has, noFiles: !has,
+      subText: has ? '3 shares from Files · 2 media servers' : '2 media servers on this Wi-Fi'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col" style="padding-bottom: 48px;">
+      <div style="position: relative; transform: translateY({{shift}}px); opacity: {{alpha}}; will-change: transform, opacity;">
+        <div class="top" style="position: absolute; left: 0; right: 0; top: 44px;">
+          <a href="{{L}}Main.dc.html" aria-label="Back" class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+        </div>
+        <header class="head" style="margin-bottom: 0;">
+          <div style="flex: 1; min-width: 0;">
+            <h1 class="h1">Settings</h1>
+            <p class="sub">Video 1.0 · no account, no tracking</p>
+          </div>
+        </header>
+      </div>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <span class="lbl">Look</span>
+        <div class="ppill" role="radiogroup" aria-label="Theme" style="background: var(--chip); align-self: flex-start;">
+          <sc-for list="{{themes}}" as="t" hint-placeholder-count="3">
+            <button role="radio" aria-checked="{{t.on}}" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <span class="lbl">Playing</span>
+        <div class="grp">
+          <sc-for list="{{play}}" as="s" hint-placeholder-count="6">
+            <button class="row" role="switch" aria-checked="{{s.on}}" onClick="{{s.flip}}"><span class="t1">{{s.label}}<small>{{s.note}}</small></span><span class="sw {{s.sw}}" aria-hidden="true"></span></button>
+          </sc-for>
+          <div class="row"><span class="t1">Double-tap skips<small>Left side back, right side forward</small></span><span class="n">10 s</span></div>
+          <div class="row"><span class="t1">Starting speed</span><span class="n">1×</span></div>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <span class="lbl">Subtitles</span>
+        <div class="grp">
+          <div class="row"><span class="t1">Languages, in order<small>English, Bahasa Indonesia</small></span></div>
+          <a href="Tracks.dc.html" class="row"><span class="t1">Text style<small>Normal size, white, dark box</small></span></a>
+          <sc-for list="{{subs}}" as="s" hint-placeholder-count="2">
+            <button class="row" role="switch" aria-checked="{{s.on}}" onClick="{{s.flip}}"><span class="t1">{{s.label}}<small>{{s.note}}</small></span><span class="sw {{s.sw}}" aria-hidden="true"></span></button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <span class="lbl">Library</span>
+        <div class="grp">
+          <button class="row" aria-expanded="{{hidOpen}}" onClick="{{flipHid}}"><span class="t1">Folders you hid<small>Hide one from its ⋮ menu</small></span><span class="n">{{hidCount}}</span></button>
+          <sc-if value="{{hidOpen}}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{hidden}}" as="h" hint-placeholder-count="3">
+              <div class="row" style="padding-left: 24px;"><span class="t1" style="font-weight: 500;">{{h.name}}<small>{{h.path}}</small></span><button class="pill" style="height: 44px; padding: 0 16px;" onClick="{{h.show}}">Show again</button></div>
+            </sc-for>
+          </sc-if>
+          <sc-for list="{{lib}}" as="s" hint-placeholder-count="2">
+            <button class="row" role="switch" aria-checked="{{s.on}}" onClick="{{s.flip}}"><span class="t1">{{s.label}}<small>{{s.note}}</small></span><span class="sw {{s.sw}}" aria-hidden="true"></span></button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <span class="lbl">Network</span>
+        <div class="grp">
+          <a href="{{L}}Network.dc.html" class="row"><span class="t1">Shares from Files<small>On · 3 shares · change in Files › Settings</small></span></a>
+          <sc-for list="{{net}}" as="s" hint-placeholder-count="2">
+            <button class="row" role="switch" aria-checked="{{s.on}}" onClick="{{s.flip}}"><span class="t1">{{s.label}}<small>{{s.note}}</small></span><span class="sw {{s.sw}}" aria-hidden="true"></span></button>
+          </sc-for>
+          <a href="{{L}}Downloads.dc.html" class="row"><span class="t1">Downloads<small>6.2 GB · Wi-Fi only</small></span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { y: 0, theme: 0, hidOpen: false, shown: {}, on: { resume: true, gest: true, bg: true, pip: true, rot: true, hw: true, online: true, auto: false, camera: true, nomedia: false, dlna: true, wifi: true } };
+  }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const y = Math.max(0, st.y);
+    const mk = (list) => list.map((s) => ({ label: s[1], note: s[2], on: !!st.on[s[0]], sw: st.on[s[0]] ? '' : 'off', flip: () => this.setState({ on: { ...st.on, [s[0]]: !st.on[s[0]] } }) }));
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      hidOpen: st.hidOpen, flipHid: () => this.setState({ hidOpen: !st.hidOpen }),
+      hidden: [['Telegram Stickers', 'Phone › Telegram › Stickers'], ['Cache', 'Phone › Android › media › cache'], ['Status', 'Phone › WhatsApp › .Statuses']]
+        .map((h, i) => ({ name: h[0], path: h[1], i, show: () => this.setState({ shown: { ...st.shown, [i]: true } }) })).filter((h) => !st.shown[h.i]),
+      hidCount: String(3 - Object.keys(st.shown).length),
+      themes: ['System', 'Light', 'Dark'].map((t, i) => ({ label: t, on: st.theme === i, cls: st.theme === i ? 'on' : '', pick: () => this.setState({ theme: i }) })),
+      play: mk([
+        ['resume', 'Carry on where I stopped', 'Every video remembers its place'],
+        ['gest', 'Swipe gestures', 'Brightness left, volume right, seek across'],
+        ['bg', 'Keep playing sound', 'When you leave Video or lock the phone'],
+        ['pip', 'Small window when I go home', 'Picture in picture'],
+        ['rot', 'Turn with the video', 'Wide videos play sideways, upright ones upright'],
+        ['hw', 'Use the phone’s video chip', 'Off plays odd files in software, slower']
+      ]),
+      subs: mk([
+        ['online', 'Find subtitles online', 'Podnapisi, no account; only the file name is sent'],
+        ['auto', 'Look online by itself', 'When a video has none in your languages']
+      ]),
+      lib: mk([
+        ['camera', 'Show camera clips', 'Off leaves them to Gallery'],
+        ['nomedia', 'Show folders marked .nomedia', 'Apps use it to hide their files']
+      ]),
+      net: mk([
+        ['dlna', 'Look for media servers and TVs', 'DLNA on this Wi-Fi'],
+        ['wifi', 'Download only on Wi-Fi', '']
+      ])
+    };
+  }
+}
+</script>
+</body>
+</html>

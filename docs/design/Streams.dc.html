@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Streams</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col">
+      <header class="head" style="transform: translateY({{shift}}px); opacity: {{alpha}};">
+        <div style="flex: 1; min-width: 0;">
+          <h1 class="h1">Streams</h1>
+          <p class="sub">{{subText}}</p>
+        </div>
+        <a href="{{L}}Search.dc.html" aria-label="Search" class="circ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg></a>
+        <a href="{{L}}Settings.dc.html" aria-label="Settings" class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5l2 2.6 3.2-.6.9 3.1 3 1.4-1.2 3 1.2 3-3 1.4-.9 3.1-3.2-.6-2 2.6-2-2.6-3.2.6-.9-3.1-3-1.4 1.2-3-1.2-3 3-1.4.9-3.1 3.2.6z"></path></svg></a>
+      </header>
+
+      <div style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 4px;" role="group" aria-label="Your lists">
+        <sc-for list="{{lists}}" as="l" hint-placeholder-count="3">
+          <button class="pill {{l.cls}}" aria-pressed="{{l.on}}" onClick="{{l.pick}}">{{l.label}}<span style="opacity: .7; font-weight: 500;">{{l.n}}</span></button>
+        </sc-for>
+        <a href="{{L}}StreamAdd.dc.html" class="pill" aria-label="Add a list or a link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</a>
+      </div>
+
+      <div class="chips" role="group" aria-label="Group">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+          <button class="chip {{g.cls}}" aria-pressed="{{g.on}}" onClick="{{g.pick}}">{{g.label}}</button>
+        </sc-for>
+      </div>
+
+      <section style="display: flex; flex-direction: column; gap: 12px;">
+        <h2 class="h2" style="padding: 0 8px;">Favourites</h2>
+        <div style="display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 0 4px;">
+          <a href="LivePlayer.dc.html" style="width: 104px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px;"><span style="width: 88px; height: 88px; border-radius: 44px; background: #FFD46B; color: #3a2a00; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 850;">K24</span><span style="font-size: 13px; font-weight: 600;">Kota News 24</span></a>
+          <a href="LivePlayer.dc.html" style="width: 104px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px;"><span style="width: 88px; height: 88px; border-radius: 44px; background: #9FD0FF; color: #062e4f; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 850;">LBT</span><span style="font-size: 13px; font-weight: 600;">Laut Biru TV</span></a>
+          <a href="LivePlayer.dc.html" style="width: 104px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px;"><span style="width: 88px; height: 88px; border-radius: 44px; background: #7ACB72; color: #0e3a10; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 850;">HUT</span><span style="font-size: 13px; font-weight: 600;">Hutan Docs</span></a>
+          <a href="LivePlayer.dc.html" style="width: 104px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px;"><span style="width: 88px; height: 88px; border-radius: 44px; background: #FFB3CF; color: #4a1430; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 850;">CAM</span><span style="font-size: 13px; font-weight: 600;">Garden cam</span></a>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 10px;">
+        <h2 class="h2" style="padding: 0 8px;">{{groupTitle}}</h2>
+        <div class="grp">
+          <sc-for list="{{channels}}" as="c" hint-placeholder-count="6">
+            <a href="LivePlayer.dc.html" class="row">
+              <span style="width: 48px; height: 48px; border-radius: 24px; background: {{c.bg}}; color: {{c.fg}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 850; flex: none;">{{c.logo}}</span>
+              <span class="t1">{{c.name}}<small>{{c.now}}</small></span>
+              <span class="n">{{c.no}}</span>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 10px;">
+        <h2 class="h2" style="padding: 0 8px;">Your lists</h2>
+        <div class="grp">
+          <sc-for list="{{manage}}" as="m" hint-placeholder-count="3">
+            <div class="row">
+              <span class="t1">{{m.label}}<small>{{m.note}}</small></span>
+              <button class="circ" style="width: 44px; height: 44px;" aria-label="Refresh {{m.label}}" onClick="{{m.refresh}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 9A8 8 0 1012 20"></path><path d="M20 4v5h-5"></path></svg></button>
+              <a href="{{L}}StreamAdd.dc.html" class="circ" style="width: 44px; height: 44px;" aria-label="Edit {{m.label}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"></path></svg></a>
+              <button class="circ" style="width: 44px; height: 44px; color: var(--warn);" aria-label="Remove {{m.label}}" onClick="{{m.drop}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"></path></svg></button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px;">
+    <dc-import name="Dock" theme="{{themeName}}" scheme="{{schemeName}}" tab="Streams" hint-size="390px,130px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { y: 0, list: 0, group: 'All', fresh: {}, gone: {} }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const y = Math.max(0, st.y);
+    const lists = [['Home IPTV', 48], ['Free news', 12], ['My links', 5]];
+    const chans = [
+      { name: 'Kota News 24', logo: 'K24', g: 'News', now: 'Now: Evening news · until 19:30', bg: '#FFD46B', fg: '#3a2a00' },
+      { name: 'Laut Biru TV', logo: 'LBT', g: 'Documentary', now: 'Now: Reef nights · until 20:00', bg: '#9FD0FF', fg: '#062e4f' },
+      { name: 'Arena Sport 1', logo: 'AS1', g: 'Sport', now: 'Now: Badminton, quarter-finals', bg: '#FF8A5C', fg: '#3d1200' },
+      { name: 'Hutan Docs', logo: 'HUT', g: 'Documentary', now: 'Now: The fern valley', bg: '#7ACB72', fg: '#0e3a10' },
+      { name: 'Kancil Kids', logo: 'KK', g: 'Kids', now: 'Now: Cartoon hour', bg: '#d6c2ff', fg: '#2a1a55' },
+      { name: 'Irama Music', logo: 'IRM', g: 'Music', now: 'Now: Top 20 countdown', bg: '#FFB3CF', fg: '#4a1430' },
+      { name: 'Parliament Live', logo: 'PL', g: 'News', now: 'No guide in this list', bg: '#c9cfd3', fg: '#1c1f21' }
+    ];
+    const groups = ['All', 'News', 'Sport', 'Documentary', 'Kids', 'Music'];
+    const shown = chans.filter((c) => st.group === 'All' || c.g === st.group);
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      themeName: lt ? 'Light' : 'Dark', schemeName: sc,
+      subText: '65 channels from 3 lists you added',
+      lists: lists.map((l, i) => ({ label: l[0], n: l[1], on: st.list === i, cls: st.list === i ? 'tn' : '', pick: () => this.setState({ list: i }) })),
+      groups: groups.map((g) => ({ label: g, on: st.group === g, cls: st.group === g ? 'on' : '', pick: () => this.setState({ group: g }) })),
+      groupTitle: st.group === 'All' ? 'All channels' : st.group,
+      manage: lists.map((l, i) => ({ i, label: l[0], note: l[1] + ' channels · ' + (st.fresh[i] ? 'refreshed just now' : ['refreshed today, 06:00', 'refreshed yesterday', 'links, no refresh'][i]),
+        refresh: () => this.setState({ fresh: { ...st.fresh, [i]: true } }), drop: () => this.setState({ gone: { ...st.gone, [i]: true } }) })).filter((m) => !st.gone[m.i]),
+      channels: shown.map((c, i) => ({ ...c, no: String(i + 1) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

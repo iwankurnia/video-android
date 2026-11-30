@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window behind the first frame: the theme's surface, so opening the app never flashes. -->
+    <color name="window_background">#FBF8F6</color>
+</resources>

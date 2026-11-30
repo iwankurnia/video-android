@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Videos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col">
+      <header class="head" style="transform: translateY({{shift}}px); opacity: {{alpha}};">
+        <div style="flex: 1; min-width: 0;">
+          <h1 class="h1">Videos</h1>
+          <p class="sub">1,284 videos · 412 GB · Phone, SD and Home NAS</p>
+        </div>
+        <a href="{{L}}Search.dc.html" aria-label="Search" class="circ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg></a>
+        <a href="{{L}}Settings.dc.html" aria-label="Settings" class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5l2 2.6 3.2-.6.9 3.1 3 1.4-1.2 3 1.2 3-3 1.4-.9 3.1-3.2-.6-2 2.6-2-2.6-3.2.6-.9-3.1-3-1.4 1.2-3-1.2-3 3-1.4.9-3.1 3.2.6z"></path></svg></a>
+      </header>
+
+      <section style="display: flex; flex-direction: column; gap: 12px;">
+        <h2 class="h2" style="padding: 0 8px;">Continue watching</h2>
+        <div style="display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 0 4px;">
+          <a href="Player.dc.html" style="width: 250px; flex: none; display: flex; flex-direction: column; gap: 8px;">
+            <span class="th f9"><span class="badge">Home NAS</span><span class="prog"><span style="width: 62%;"></span></span></span>
+            <span class="vmeta" style="padding: 0 4px;"><b>Harbour Lights, Live at the Pier</b><small>38 min left · Chapter 6 of 9</small></span>
+          </a>
+          <a href="Player.dc.html" style="width: 250px; flex: none; display: flex; flex-direction: column; gap: 8px;">
+            <span class="th f2"><span class="prog"><span style="width: 24%;"></span></span></span>
+            <span class="vmeta" style="padding: 0 4px;"><b>Diving at Menjangan</b><small>17 min left · Movies</small></span>
+          </a>
+          <a href="Player.dc.html" style="width: 250px; flex: none; display: flex; flex-direction: column; gap: 8px;">
+            <span class="th f4"><span class="badge">DLNA</span><span class="prog"><span style="width: 81%;"></span></span></span>
+            <span class="vmeta" style="padding: 0 4px;"><b>Lantern Season S01E04</b><small>9 min left · Living room NAS</small></span>
+          </a>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 0 0 0 8px;">
+          <h2 class="h2" style="flex: 1;">All videos</h2>
+          <a href="{{L}}Select.dc.html" class="pill">Select</a>
+          <button class="circ {{sortCls}}" aria-label="Sort: {{sortName}}" aria-expanded="{{sortOpen}}" onClick="{{flipSort}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5"></path></svg></button>
+        </div>
+        <div class="chips" role="group" aria-label="Show">
+          <sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
+            <button class="chip {{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <sc-for list="{{shown}}" as="v" hint-placeholder-count="6">
+            <div class="vrow">
+              <a href="Player.dc.html" aria-label="Play {{v.name}}" style="display: flex; gap: 14px; align-items: center; flex: 1; min-width: 0;">
+                <span class="th {{v.f}}" style="width: 150px; border-radius: 16px;"><span class="dur">{{v.len}}</span><sc-if value="{{v.part}}" hint-placeholder-val="{{ false }}"><span class="prog"><span style="width: {{v.pct}}%;"></span></span></sc-if></span>
+                <span class="vmeta"><b>{{v.name}}</b><small><sc-if value="{{v.fresh}}" hint-placeholder-val="{{ false }}"><span class="new">New · </span></sc-if>{{v.meta}}</small></span>
+              </a>
+              <a href="{{L}}VideoMenu.dc.html" aria-label="More for {{v.name}}" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; flex: none; color: var(--mu);"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="18.5" r="1.8"></circle></svg></a>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <sc-if value="{{sortOpen}}" hint-placeholder-val="{{ false }}">
+    <button class="scrimx" style="background: transparent;" aria-label="Close sort menu" onClick="{{flipSort}}"></button>
+    <div role="menu" aria-label="Sort videos" style="position: absolute; right: 12px; bottom: 120px; width: 236px; padding: 8px; border-radius: 28px; background: var(--sheet); box-shadow: var(--sh); display: flex; flex-direction: column; gap: 2px;">
+      <span class="lbl" style="padding: 8px 12px 4px;">Sort by</span>
+      <sc-for list="{{sorts}}" as="s" hint-placeholder-count="6">
+        <button role="menuitemradio" aria-checked="{{s.on}}" class="opt {{s.cls}}" style="background: {{s.bgc}};" onClick="{{s.pick}}">{{s.label}}</button>
+      </sc-for>
+      <button role="menuitem" class="opt" style="background: transparent; margin-top: 4px;" onClick="{{flipDir}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"></path></svg>{{dirName}}</button>
+    </div>
+  </sc-if>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px;">
+    <dc-import name="Dock" theme="{{themeName}}" scheme="{{schemeName}}" tab="Videos" hint-size="390px,130px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { y: 0, filter: 'All', sort: 'Date added', desc: true, sortOpen: false }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const y = Math.max(0, st.y);
+    const all = [
+      { name: 'Ayu first steps', kind: 'Camera', f: 'f3', len: '0:48', meta: 'Camera · Today · 92 MB', fresh: true, sec: 48, mb: 92, t: 9 },
+      { name: 'Screen recording 2026-11-29 21.14', kind: 'Screen recordings', f: 'f7', len: '3:12', meta: 'Screen recordings · Yesterday · 41 MB', fresh: true, sec: 192, mb: 41, t: 8 },
+      { name: 'Diving at Menjangan', kind: 'Movies', f: 'f2', len: '1:12:40', meta: 'Movies · 28 Nov · 3.1 GB', part: true, pct: 76, sec: 4360, mb: 3100, t: 7 },
+      { name: 'Wedding 2024, full ceremony', kind: 'Camera', f: 'f1', len: '42:05', meta: 'Camera · SD card · 26 Nov · 5.8 GB', sec: 2525, mb: 5800, t: 6 },
+      { name: 'VID-20261124-WA0031', kind: 'WhatsApp', f: 'f5', len: '0:31', meta: 'WhatsApp Video · 24 Nov · 6 MB', fresh: true, sec: 31, mb: 6, t: 5 },
+      { name: 'Monsoon Static, official video', kind: 'Downloads', f: 'f4', len: '4:26', meta: 'Download · 20 Nov · 188 MB', part: true, pct: 35, sec: 266, mb: 188, t: 4 },
+      { name: 'Bromo sunrise timelapse', kind: 'Camera', f: 'f9', len: '1:58', meta: 'Camera · 14 Nov · 412 MB', sec: 118, mb: 412, t: 3 },
+      { name: 'Kite festival, Sanur', kind: 'Camera', f: 'f6', len: '6:40', meta: 'Camera · USB stick · 2 Nov · 1.2 GB', sec: 400, mb: 1200, t: 2 },
+      { name: 'Lilac Engine, tour diary', kind: 'Downloads', f: 'f8', len: '23:17', meta: 'Download · 30 Oct · 960 MB', sec: 1397, mb: 960, t: 1 }
+    ];
+    const kinds = ['All', 'Camera', 'Movies', 'Downloads', 'WhatsApp', 'Screen recordings'];
+    const keys = { 'Date added': 't', 'Name': 'name', 'Size': 'mb', 'Length': 'sec', 'Last played': 't', 'Date taken': 't' };
+    const k = keys[st.sort];
+    let shown = all.filter((v) => st.filter === 'All' || v.kind === st.filter);
+    shown = shown.slice().sort((a, b) => (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * (st.desc ? -1 : 1));
+    const dirs = { 'Name': ['A to Z', 'Z to A'], 'Size': ['Smallest first', 'Largest first'], 'Length': ['Shortest first', 'Longest first'] };
+    const d = dirs[st.sort] || ['Oldest first', 'Newest first'];
+    const usual = st.sort === 'Date added' && st.desc;
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      themeName: lt ? 'Light' : 'Dark',
+      schemeName: sc,
+      filters: kinds.map((x) => ({ label: x, on: st.filter === x, cls: st.filter === x ? 'on' : '', pick: () => this.setState({ filter: x }) })),
+      shown: shown.map((v) => ({ ...v, part: !!v.part, fresh: !!v.fresh })),
+      sortOpen: st.sortOpen,
+      flipSort: () => this.setState({ sortOpen: !st.sortOpen }),
+      sortName: st.sort + ', ' + (st.desc ? d[1] : d[0]),
+      sortCls: usual ? '' : 'tn',
+      sorts: ['Date added', 'Date taken', 'Name', 'Size', 'Length', 'Last played'].map((x) => ({ label: x, on: st.sort === x, cls: st.sort === x ? 'on' : '', bgc: st.sort === x ? 'var(--co)' : 'transparent', pick: () => this.setState({ sort: x, sortOpen: false }) })),
+      dirName: st.desc ? d[1] : d[0],
+      flipDir: () => this.setState({ desc: !st.desc })
+    };
+  }
+}
+</script>
+</body>
+</html>

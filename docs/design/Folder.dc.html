@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Camera folder</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col" style="padding-bottom: 130px;">
+      <div style="position: relative; transform: translateY({{shift}}px); opacity: {{alpha}}; will-change: transform, opacity;">
+        <div class="top" style="position: absolute; left: 0; right: 0; top: 44px;">
+          <a href="{{L}}Folders.dc.html" aria-label="Back to Folders" class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+          <div style="display: flex; gap: 8px;">
+            <button class="circ" aria-label="{{viewLabel}}" onClick="{{flipView}}">
+              <sc-if value="{{grid}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></sc-if>
+              <sc-if value="{{list}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg></sc-if>
+            </button>
+            <a href="{{L}}FolderMenu.dc.html" aria-label="Folder options" class="circ"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="18.5" r="1.8"></circle></svg></a>
+          </div>
+        </div>
+        <header class="head" style="margin-bottom: 0;">
+          <div style="flex: 1; min-width: 0;">
+            <h1 class="h1">Camera</h1>
+            <p class="sub">412 videos · 88 GB · Phone › DCIM › Camera</p>
+          </div>
+        </header>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; padding: 0 0 0 8px; margin-top: -10px;">
+        <span style="flex: 1; font-size: 14px; color: var(--mu);">Newest first · 2 not watched yet</span>
+      </div>
+
+      <sc-if value="{{list}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <sc-for list="{{items}}" as="v" hint-placeholder-count="7">
+            <a href="{{v.href}}" class="vrow" aria-label="Play {{v.name}}">
+              <span class="th {{v.f}}" style="width: 150px; border-radius: 16px;"><span class="dur">{{v.len}}</span><sc-if value="{{v.part}}" hint-placeholder-val="{{ false }}"><span class="prog"><span style="width: {{v.pct}}%;"></span></span></sc-if></span>
+              <span class="vmeta"><b>{{v.name}}</b><small><sc-if value="{{v.fresh}}" hint-placeholder-val="{{ false }}"><span class="new">New · </span></sc-if>{{v.meta}}</small></span>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{grid}}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px;">
+          <sc-for list="{{items}}" as="v" hint-placeholder-count="8">
+            <a href="{{v.href}}" style="display: flex; flex-direction: column; gap: 6px; min-width: 0;" aria-label="Play {{v.name}}">
+              <span class="th {{v.f}}"><span class="dur">{{v.len}}</span><sc-if value="{{v.part}}" hint-placeholder-val="{{ false }}"><span class="prog"><span style="width: {{v.pct}}%;"></span></span></sc-if></span>
+              <b style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px;">{{v.name}}</b>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; pointer-events: none;">
+    <div class="fade" aria-hidden="true"></div>
+    <div class="segs" role="group" aria-label="Folder actions" style="pointer-events: auto;">
+      <a href="Player.dc.html" class="seg on"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.9l10-6.5a1 1 0 000-1.7l-10-6.5A1 1 0 008 5.5z"></path></svg>Play all</a>
+      <a href="Player.dc.html" class="seg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c3 0 4.5 10 8 10H21M3 17h3.5c1.5 0 2.5-2 3.4-4.3M14.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"></path></svg>Shuffle</a>
+      <a href="{{L}}Select.dc.html" class="seg">Select</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { y: 0, grid: false }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const y = Math.max(0, st.y);
+    const items = [
+      { name: 'Ayu first steps', f: 'f3', len: '0:48', meta: 'Today · 92 MB · 4K', fresh: true, up: true },
+      { name: 'Rain on the terrace', f: 'f2', len: '0:21', meta: 'Today · 38 MB · upright', fresh: true, up: true },
+      { name: 'Wedding 2024, full ceremony', f: 'f1', len: '42:05', meta: '26 Nov · 5.8 GB', part: true, pct: 44 },
+      { name: 'Bromo sunrise timelapse', f: 'f9', len: '1:58', meta: '14 Nov · 412 MB' },
+      { name: 'Kite festival, Sanur', f: 'f6', len: '6:40', meta: '2 Nov · 1.2 GB' },
+      { name: 'Night market, Blok M', f: 'f4', len: '3:05', meta: '28 Oct · 560 MB' },
+      { name: 'Grandma singing', f: 'f5', len: '2:44', meta: '19 Oct · 480 MB', part: true, pct: 70 },
+      { name: 'Ferry to Gili', f: 'f7', len: '9:12', meta: '6 Oct · 1.6 GB' }
+    ];
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      grid: st.grid, list: !st.grid,
+      viewLabel: st.grid ? 'Show as a list' : 'Show as a grid',
+      flipView: () => this.setState({ grid: !st.grid }),
+      items: items.map((v) => ({ ...v, part: !!v.part, fresh: !!v.fresh, href: v.up ? 'PlayerPortrait.dc.html' : 'Player.dc.html' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

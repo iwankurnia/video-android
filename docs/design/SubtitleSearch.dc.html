@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find subtitles online</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="land pl {{tc}}">
+  <div style="position: absolute; inset: 0;"><dc-import name="Player" scheme="{{schemeName}}" chrome="{{ false }}" hint-size="844px,390px"></dc-import></div>
+  <a href="Player.dc.html" class="scrimx" aria-label="Close subtitle search" style="background: rgba(0,0,0,.35);"></a>
+  <aside class="side" aria-label="Find subtitles online" style="width: 440px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <a href="Tracks.dc.html" class="circ" aria-label="Back to subtitles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <label for="subq" style="flex: 1; height: 52px; border-radius: 26px; background: var(--chip); display: flex; align-items: center; gap: 10px; padding: 0 18px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        <input id="subq" value="Harbour Lights Live at the Pier 2025" aria-label="Search for subtitles" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: 15px;">
+      </label>
+    </div>
+    <div class="chips" role="group" aria-label="Language" style="padding: 0;">
+      <sc-for list="{{langs}}" as="l" hint-placeholder-count="4">
+        <button class="chip {{l.cls}}" aria-pressed="{{l.on}}" onClick="{{l.pick}}">{{l.label}}</button>
+      </sc-for>
+    </div>
+    <span class="lbl">Matched by the file's name and length · from Podnapisi, no account</span>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <sc-for list="{{results}}" as="r" hint-placeholder-count="4">
+        <button class="opt {{r.cls}}" onClick="{{r.pick}}" style="min-height: 64px; padding: 8px 10px 8px 16px; align-items: center;">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.name}}</span>
+            <span style="font-size: 12px; opacity: .75;">{{r.meta}}</span>
+          </span>
+          <span class="circ {{r.btn}}" aria-hidden="true" style="width: 44px; height: 44px;">
+            <sc-if value="{{r.done}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+            <sc-if value="{{r.todo}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></svg></sc-if>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; color: var(--mu); padding: 0 6px; line-height: 17px;">A picked subtitle is saved beside the video (or in Video's own storage for NAS and DLNA videos) and turned on. Turn online search off in Settings.</span>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'English', got: 0 }; }
+  renderVals() {
+    const st = this.state;
+    const sc = this.props.scheme || 'Apricot';
+    const data = {
+      English: [
+        ['Harbour.Lights.Live.at.the.Pier.2025.1080p.WEB.srt', 'Fits this length · 2,310 downloads'],
+        ['Harbour Lights - Live at the Pier (2025) HI.srt', 'Hard of hearing · 884 downloads'],
+        ['harbour_lights_pier_live_720p.srt', 'Length differs by 4 s · 213 downloads']
+      ],
+      'Bahasa Indonesia': [
+        ['Harbour.Lights.Live.2025.ind.srt', 'Fits this length · 412 downloads'],
+        ['Harbour Lights Pier (2025) INDO.srt', 'Length differs by 12 s · 96 downloads']
+      ],
+      Malay: [['Harbour.Lights.Live.2025.may.srt', 'Fits this length · 58 downloads']],
+      Dutch: [['Harbour.Lights.Live.at.the.Pier.NL.srt', 'Fits this length · 31 downloads']]
+    };
+    return {
+      tc: sc.toLowerCase(), schemeName: sc,
+      langs: Object.keys(data).map((l) => ({ label: l, on: st.lang === l, cls: st.lang === l ? 'on' : '', pick: () => this.setState({ lang: l, got: -1 }) })),
+      results: data[st.lang].map((r, i) => ({ name: r[0], meta: r[1], done: st.got === i, todo: st.got !== i, cls: st.got === i ? 'on' : '', btn: st.got === i ? 'ac' : '', pick: () => this.setState({ got: i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Continue watching widget</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}" style="background: {{wall}};">
+  <p style="position: absolute; left: 24px; top: 70px; margin: 0; font-size: 15px; color: var(--mu);">Home screen widgets, two sizes</p>
+
+  <div style="position: absolute; left: 16px; right: 16px; top: 110px; border-radius: 32px; background: var(--sheet); box-shadow: var(--sh); padding: 16px; display: flex; flex-direction: column; gap: 12px;" role="group" aria-label="Continue watching, large">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 0 4px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11a1 1 0 001.5.9l8.5-5.5a1 1 0 000-1.7L10 5.6a1 1 0 00-1.5.9z" fill="var(--ac)"></path></svg>
+      <b style="font-size: 15px; flex: 1;">Continue watching</b>
+    </div>
+    <a href="Player.dc.html" style="display: flex; flex-direction: column; gap: 8px;">
+      <span class="th f9" style="border-radius: 20px;"><span class="badge">Home NAS</span><span class="prog"><span style="width: 62%;"></span></span>
+        <span style="position: absolute; right: 12px; bottom: 16px; width: 52px; height: 52px; border-radius: 26px; background: var(--ac); color: var(--on); display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.9l10-6.5a1 1 0 000-1.7l-10-6.5A1 1 0 008 5.5z"></path></svg></span>
+      </span>
+      <span class="vmeta" style="padding: 0 4px;"><b>Harbour Lights, Live at the Pier</b><small>38 min left</small></span>
+    </a>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+      <a href="Player.dc.html" style="display: flex; flex-direction: column; gap: 6px; min-width: 0;"><span class="th f2" style="border-radius: 16px;"><span class="prog"><span style="width: 24%;"></span></span></span><small style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px;">Diving at Menjangan</small></a>
+      <a href="Player.dc.html" style="display: flex; flex-direction: column; gap: 6px; min-width: 0;"><span class="th f4" style="border-radius: 16px;"><span class="prog"><span style="width: 81%;"></span></span></span><small style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px;">Lantern Season S01E04</small></a>
+    </div>
+  </div>
+
+  <a href="Player.dc.html" style="position: absolute; left: 16px; top: 560px; width: 358px; height: 96px; border-radius: 48px; background: var(--sheet); box-shadow: var(--sh); display: flex; align-items: center; gap: 12px; padding: 0 10px 0 10px; box-sizing: border-box;" aria-label="Continue watching Harbour Lights, small widget">
+    <span class="th f9" style="width: 132px; border-radius: 38px; height: 76px; aspect-ratio: auto;"></span>
+    <span class="vmeta"><b style="-webkit-line-clamp: 1;">Harbour Lights, Live…</b><small>38 min left</small></span>
+    <span style="width: 64px; height: 64px; border-radius: 32px; background: var(--ac); color: var(--on); display: flex; align-items: center; justify-content: center; flex: none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.9l10-6.5a1 1 0 000-1.7l-10-6.5A1 1 0 008 5.5z"></path></svg></span>
+  </a>
+  <p style="position: absolute; left: 24px; right: 24px; top: 680px; margin: 0; font-size: 13px; color: var(--mu); line-height: 18px;">Colours follow the wallpaper like the Weather widget. Tap a video to carry on; NAS videos say where they come from.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    return {
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      wall: lt ? 'linear-gradient(170deg,#ffe8ef 0%,#fbf8f6 55%,#e4f3ff 100%)' : 'linear-gradient(170deg,#3a2430 0%,#101314 55%,#16242f 100%)'
+    };
+  }
+}
+</script>
+</body>
+</html>

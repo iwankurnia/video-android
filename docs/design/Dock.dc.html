@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tabs and background player</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="dock {{tc}} {{miniCls}}">
+  <div class="fade" aria-hidden="true"></div>
+  <sc-if value="{{mini}}" hint-placeholder-val="{{ false }}">
+    <div class="mini">
+      <a href="Player.dc.html" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;" aria-label="Back to the video: Harbour Lights, Live at the Pier, playing sound only">
+        <span class="th f9" style="width: 86px; height: 48px; border-radius: 14px; aspect-ratio: auto;"></span>
+        <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 15px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Harbour Lights, Live at the Pier</span>
+          <span style="font-size: 13px; color: var(--mu); white-space: nowrap;">Sound only · Sleep in 24 min</span>
+        </span>
+      </a>
+      <button class="circ ac" aria-label="{{playLabel}}" onClick="{{flip}}">
+        <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"></rect><rect x="14" y="5" width="4" height="14" rx="1.5"></rect></svg></sc-if>
+        <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.9l10-6.5a1 1 0 000-1.7l-10-6.5A1 1 0 008 5.5z"></path></svg></sc-if>
+      </button>
+      <span aria-hidden="true" style="position: absolute; left: 26px; right: 26px; bottom: 0; height: 3px; border-radius: 2px; background: var(--track);"><span style="display: block; width: 62%; height: 100%; border-radius: 2px; background: var(--ac);"></span></span>
+    </div>
+  </sc-if>
+  <nav class="segs" aria-label="Main views">
+    <a href="{{L}}Main.dc.html" class="seg {{onV}}" aria-current="{{curV}}">Videos</a>
+    <a href="{{L}}Folders.dc.html" class="seg {{onF}}" aria-current="{{curF}}">Folders</a>
+    <a href="{{L}}Network.dc.html" class="seg {{onN}}" aria-current="{{curN}}">Network</a>
+    <a href="{{L}}Streams.dc.html" class="seg {{onS}}" aria-current="{{curS}}">Streams</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"tab":{"editor":"enum","options":["Videos","Folders","Network","Streams","None"],"default":"Videos"},"mini":{"editor":"boolean","default":false},"$preview":{"width":390,"height":130}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { playing: true }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const tab = this.props.tab || 'Videos';
+    const p = this.state.playing;
+    const mini = this.props.mini ?? false;
+    const on = (t) => (tab === t ? 'on' : '');
+    const cur = (t) => (tab === t ? 'page' : 'false');
+    return {
+      tc: (lt ? 'light ' : 'dark ') + String(this.props.scheme || 'Apricot').toLowerCase(),
+      L: lt ? 'Light' : '',
+      mini, miniCls: mini ? 'withmini' : '',
+      onV: on('Videos'), onF: on('Folders'), onN: on('Network'), onS: on('Streams'),
+      curV: cur('Videos'), curF: cur('Folders'), curN: cur('Network'), curS: cur('Streams'),
+      playing: p, paused: !p, playLabel: p ? 'Pause' : 'Play',
+      flip: () => this.setState({ playing: !p })
+    };
+  }
+}
+</script>
+</body>
+</html>

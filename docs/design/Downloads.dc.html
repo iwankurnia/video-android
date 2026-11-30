@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Downloaded</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col" style="padding-bottom: 130px;">
+      <div style="position: relative; transform: translateY({{shift}}px); opacity: {{alpha}}; will-change: transform, opacity;">
+        <div class="top" style="position: absolute; left: 0; right: 0; top: 44px;">
+          <a href="{{L}}Network.dc.html" aria-label="Back to Network" class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+        </div>
+        <header class="head" style="margin-bottom: 0;">
+          <div style="flex: 1; min-width: 0;">
+            <h1 class="h1">Downloaded</h1>
+            <p class="sub">{{subText}}</p>
+          </div>
+        </header>
+      </div>
+
+      <div style="background: var(--card); border-radius: 24px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; justify-content: space-between; font-size: 14px;"><span style="font-weight: 600;">Phone storage</span><span class="n">6.2 GB of 41 GB free used by Video</span></div>
+        <div style="height: 10px; border-radius: 5px; background: var(--track); overflow: hidden; display: flex;"><span style="width: 15%; background: var(--ac);"></span></div>
+      </div>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <h2 class="h2" style="padding: 0 8px;">Downloading</h2>
+        <div class="vrow" style="background: var(--card); padding: 8px;">
+          <span class="th f5" style="width: 120px; border-radius: 14px;"></span>
+          <span class="vmeta"><b>Rose Static, unplugged</b><small>{{busyText}}</small>
+            <span style="height: 6px; border-radius: 3px; background: var(--track); margin-top: 6px; overflow: hidden;"><span style="display: block; height: 100%; width: {{busyPct}}%; background: var(--ac); border-radius: 3px;"></span></span>
+          </span>
+          <button class="circ" style="width: 44px; height: 44px;" aria-label="{{busyLabel}}" onClick="{{flipBusy}}">
+            <sc-if value="{{running}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"></rect><rect x="14" y="5" width="4" height="14" rx="1.5"></rect></svg></sc-if>
+            <sc-if value="{{stopped}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.9l10-6.5a1 1 0 000-1.7l-10-6.5A1 1 0 008 5.5z"></path></svg></sc-if>
+          </button>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 8px;">
+        <h2 class="h2" style="padding: 0 8px;">Ready offline</h2>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <sc-for list="{{items}}" as="v" hint-placeholder-count="5">
+            <div class="vrow">
+              <a href="Player.dc.html" style="display: flex; gap: 14px; align-items: center; flex: 1; min-width: 0;" aria-label="Play {{v.name}}">
+                <span class="th {{v.f}}" style="width: 120px; border-radius: 14px;"><span class="dur">{{v.len}}</span></span>
+                <span class="vmeta"><b>{{v.name}}</b><small>{{v.meta}}</small></span>
+              </a>
+              <button class="circ" style="width: 44px; height: 44px;" aria-label="Remove the download of {{v.name}}" onClick="{{v.drop}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"></path></svg></button>
+            </div>
+          </sc-for>
+        </div>
+        <span style="font-size: 13px; color: var(--mu); padding: 0 8px; line-height: 18px;">Downloads keep their subtitles and where you stopped. Removing one leaves the copy on the NAS.</span>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { y: 0, run: true, gone: {} }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const y = Math.max(0, st.y);
+    const all = [
+      { name: 'Harbour Lights, Live at the Pier', f: 'f9', len: '1:12:40', meta: 'Home NAS · 3.1 GB · with subtitles' },
+      { name: 'Lantern Season S01E04', f: 'f4', len: '47:12', meta: 'Living room NAS (DLNA) · 820 MB' },
+      { name: 'Lantern Season S01E05', f: 'f8', len: '45:30', meta: 'Living room NAS (DLNA) · 790 MB' },
+      { name: 'Diving at Menjangan', f: 'f2', len: '1:12:40', meta: 'Media box · 1.2 GB' },
+      { name: 'Golden Hour Tapes, rehearsal', f: 'f1', len: '22:47', meta: 'Home NAS · 290 MB' }
+    ];
+    const left = all.filter((v, i) => !st.gone[i]);
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      subText: left.length + ' ready · 1 downloading',
+      running: st.run, stopped: !st.run,
+      busyPct: 38,
+      busyText: st.run ? '3.6 of 9.6 GB · 4 min left on Wi-Fi' : 'Paused at 3.6 of 9.6 GB',
+      busyLabel: st.run ? 'Pause the download' : 'Carry on downloading',
+      flipBusy: () => this.setState({ run: !st.run }),
+      items: all.map((v, i) => ({ ...v, i, drop: () => this.setState({ gone: { ...st.gone, [i]: true } }) })).filter((v) => !st.gone[v.i])
+    };
+  }
+}
+</script>
+</body>
+</html>

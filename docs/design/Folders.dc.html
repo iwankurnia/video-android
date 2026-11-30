@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Folders</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./video.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app {{tc}}">
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs><clipPath id="cookie9" clipPathUnits="objectBoundingBox"><path d="M0.500 0.000L0.542 0.016L0.578 0.057L0.607 0.099L0.637 0.124L0.675 0.124L0.725 0.110L0.778 0.102L0.821 0.117L0.843 0.157L0.845 0.211L0.840 0.262L0.846 0.300L0.876 0.325L0.923 0.346L0.969 0.374L0.992 0.413L0.984 0.458L0.950 0.500L0.913 0.536L0.894 0.569L0.901 0.607L0.923 0.654L0.940 0.705L0.933 0.750L0.898 0.778L0.845 0.789L0.793 0.793L0.757 0.806L0.738 0.840L0.725 0.890L0.705 0.940L0.671 0.970L0.626 0.969L0.578 0.943L0.536 0.913L0.500 0.900L0.464 0.913L0.422 0.943L0.374 0.969L0.329 0.970L0.295 0.940L0.275 0.890L0.262 0.840L0.243 0.806L0.207 0.793L0.155 0.789L0.102 0.778L0.067 0.750L0.060 0.705L0.077 0.654L0.099 0.607L0.106 0.569L0.087 0.536L0.050 0.500L0.016 0.458L0.008 0.413L0.031 0.374L0.077 0.346L0.124 0.325L0.154 0.300L0.160 0.262L0.155 0.211L0.157 0.157L0.179 0.117L0.222 0.102L0.275 0.110L0.325 0.124L0.363 0.124L0.393 0.099L0.422 0.057L0.458 0.016Z"></path></clipPath></defs></svg>
+  <div class="scroll" onScroll="{{onScroll}}">
+    <div class="col" style="padding-bottom: 240px;">
+      <header class="head" style="transform: translateY({{shift}}px); opacity: {{alpha}};">
+        <div style="flex: 1; min-width: 0;">
+          <h1 class="h1">Folders</h1>
+          <p class="sub">{{countText}}</p>
+        </div>
+        <a href="{{L}}Search.dc.html" aria-label="Search" class="circ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg></a>
+        <a href="{{L}}Settings.dc.html" aria-label="Settings" class="circ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.5l2 2.6 3.2-.6.9 3.1 3 1.4-1.2 3 1.2 3-3 1.4-.9 3.1-3.2-.6-2 2.6-2-2.6-3.2.6-.9-3.1-3-1.4 1.2-3-1.2-3 3-1.4.9-3.1 3.2.6z"></path></svg></a>
+      </header>
+
+      <div class="chips" role="group" aria-label="Storage">
+        <sc-for list="{{places}}" as="p" hint-placeholder-count="4">
+          <button class="chip {{p.cls}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button>
+        </sc-for>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px;">
+        <sc-for list="{{shown}}" as="f" hint-placeholder-count="9">
+          <a href="{{L}}Folder.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0;">
+            <span style="position: relative; width: 100%; aspect-ratio: 1;">
+              <span class="{{f.f}}" style="position: absolute; inset: 0; clip-path: url(#cookie9);"></span>
+              <sc-if value="{{f.hasNew}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 2px; top: 6px; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; border-radius: 13px; background: var(--ac); color: var(--on); font-size: 12px; font-weight: 750; display: flex; align-items: center; justify-content: center;">{{f.fresh}}</span></sc-if>
+            </span>
+            <b style="font-size: 14px; font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{f.name}}</b>
+            <small style="font-size: 12px; color: var(--mu); margin-top: -4px; white-space: nowrap;">{{f.meta}}</small>
+          </a>
+        </sc-for>
+      </div>
+
+      <div class="grp">
+        <a href="{{L}}Settings.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c5 0 8.5 4.5 9.5 6a15 15 0 01-2.6 3.1M6.6 6.6C4.4 8 3 10.3 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.4 4.3-1.1"></path></svg></span><span class="t1">Folders you hid<small>Telegram Stickers, Cache, Status</small></span><span class="n">3</span></a>
+        <a href="{{L}}Downloads.dc.html" class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></svg></span><span class="t1">Downloaded from the network<small>Kept in Video's own folder</small></span><span class="n">6.2 GB</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 206px;">
+    <dc-import name="Dock" theme="{{themeName}}" scheme="{{schemeName}}" tab="Folders" mini="{{ true }}" hint-size="390px,206px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Dark"},"scheme":{"editor":"enum","options":["Apricot","Blue","Green"],"default":"Apricot"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { y: 0, place: 'Everywhere' }; }
+  renderVals() {
+    const lt = this.props.theme === 'Light';
+    const sc = this.props.scheme || 'Apricot';
+    const st = this.state;
+    const y = Math.max(0, st.y);
+    const all = [
+      { name: 'Camera', where: 'Phone', f: 'f3', n: 412, size: '88 GB', fresh: 2 },
+      { name: 'Movies', where: 'SD card', f: 'f2', n: 64, size: '201 GB' },
+      { name: 'Download', where: 'Phone', f: 'f4', n: 38, size: '9.4 GB', fresh: 1 },
+      { name: 'WhatsApp Video', where: 'Phone', f: 'f5', n: 517, size: '6.1 GB', fresh: 12 },
+      { name: 'Screen recordings', where: 'Phone', f: 'f7', n: 46, size: '2.2 GB', fresh: 1 },
+      { name: 'Telegram Video', where: 'Phone', f: 'f8', n: 91, size: '3.8 GB' },
+      { name: 'DCIM', where: 'SD card', f: 'f1', n: 88, size: '61 GB' },
+      { name: 'Trips 2025', where: 'USB stick', f: 'f9', n: 27, size: '38 GB' },
+      { name: 'Concerts', where: 'USB stick', f: 'f6', n: 19, size: '12 GB' }
+    ];
+    const shown = all.filter((f) => st.place === 'Everywhere' || f.where === st.place);
+    return {
+      onScroll: (e) => this.setState({ y: e.currentTarget.scrollTop }),
+      shift: (y * 0.3).toFixed(1),
+      alpha: Math.max(0, Math.min(1, 1 - y / (263 * 0.6))).toFixed(3),
+      tc: (lt ? 'light ' : 'dark ') + sc.toLowerCase(),
+      L: lt ? 'Light' : '',
+      themeName: lt ? 'Light' : 'Dark', schemeName: sc,
+      countText: shown.length + ' folders · ' + (st.place === 'Everywhere' ? 'Phone, SD card and USB stick' : st.place),
+      places: ['Everywhere', 'Phone', 'SD card', 'USB stick'].map((x) => ({ label: x, on: st.place === x, cls: st.place === x ? 'on' : '', pick: () => this.setState({ place: x }) })),
+      shown: shown.map((f) => ({ ...f, hasNew: !!f.fresh, meta: f.n + ' · ' + f.size }))
+    };
+  }
+}
+</script>
+</body>
+</html>
