@@ -1,0 +1,753 @@
+{
+  "all_pages": 1, 
+  "data": [
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 41840, 
+        "name": "gilraen", 
+        "type": "user"
+      }, 
+      "created": "2013-11-21T06:29:19+00:00", 
+      "custom_releases": [
+        "Man.Of.Steel.2013.EXTRAS.BONUS.DISC.720p.BluRay.DTS.x264-PublicHD:", 
+        "publichd.EXTRAS.Journey.Of.Discovery.Creating.Man.Of.Steel.720p", 
+        "publichd.EXTRAS.Planet.Krypton.720p"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/WMgp/download", 
+      "flags": [
+        "hearing_impaired", 
+        "high_definition"
+      ], 
+      "fps": "23.976", 
+      "id": "WMgp", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "Journey of Discovery Creating Man of Steel<br />\r\nPlanet Krypton<br />\r\n", 
+      "num_cds": 2, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 133030, 
+        "characters_per_line": 29.76062639821029, 
+        "downloads": 30073, 
+        "lines": 4470, 
+        "lines_per_unit": 1.6494464944649447, 
+        "parts": 2, 
+        "units": 2710
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/WMgp"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 41840, 
+        "name": "gilraen", 
+        "type": "user"
+      }, 
+      "created": "2013-10-22T06:35:44+00:00", 
+      "custom_releases": [
+        "publichd.EXTRAS"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/MOko/download", 
+      "flags": [
+        "high_definition"
+      ], 
+      "fps": "", 
+      "id": "MOko", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "Retail...<br />\r\npublichd.EXTRAS.All.Out.Actions.720p,<br />\r\npublichd.EXTRAS.Krypton.Decoded.720p<br />\r\npublichd.EXTRAS.Small.Characters.Legendary.Role", 
+      "num_cds": 3, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 55050, 
+        "characters_per_line": 31.839213418160785, 
+        "downloads": 20208, 
+        "lines": 1729, 
+        "lines_per_unit": 1.7221115537848606, 
+        "parts": 3, 
+        "units": 1004
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/MOko"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 144401, 
+        "name": "flax", 
+        "type": "user"
+      }, 
+      "created": "2013-10-15T23:01:51+00:00", 
+      "custom_releases": [
+        "Man.Of.Steel.2013.720p.BRRip.x264.AAC-ViSiON", 
+        "Man.Of.Steel.2013.720p.BluRay.x264-Felony.[PublicHD].", 
+        "Man.Of.Steel.2013.1080p.BluRay.x264-SECTOR7.", 
+        "Man.Of.Steel.2013.720p.BRRip.x264.AC3-UNDERCOVER.", 
+        "Man.Of.Steel.2013.BDRip.XviD.MP3-RARBG.", 
+        "Man.Of.Steel.(2013).BDRip.600MB.Ganool.", 
+        "Man.of.Steel.2013.BDRip.x264.700MB-Micromkv.", 
+        "Man.Of.Steel.2013.BRRip.AAC.x264-SSDD.", 
+        "Man.Of.Steel.2013.BDRip.x264-Larceny.", 
+        "Man.Of.Steel.2013.BDRiP.XViD-NoGRP.", 
+        "Man.Of.Steel.2013.720p.BRRip.x264.AC3-EVO.", 
+        "Man.of.Steel.2013.720p.BRRip.h264.AAC-RARBG.", 
+        "Man.Of.Steel.[2013].BRRip.XviD-ETRG.", 
+        "Man.of.Steel.[2013].BRRip.XViD.[AC3]-ETRG.", 
+        "Man.Of.Steel.2013.BRRiP.XVID.AC3-MAJESTIC.", 
+        "Man.of.steel.2013.BRRip.XviD.AC3-RARBG.", 
+        "Man.Of.Steel.2013.720p.BRRip.x264.AC3-SUPERM4N.", 
+        "Man.Of.Steel.2013.720p.BRRip.XviD.AC3-ViSiON"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/Tsko/download", 
+      "flags": [
+        "high_definition"
+      ], 
+      "fps": "23.976", 
+      "id": "Tsko", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "Fixed some errors.", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 38858, 
+        "characters_per_line": 23.650639074863054, 
+        "downloads": 61761, 
+        "lines": 1643, 
+        "lines_per_unit": 1.2706883217324052, 
+        "parts": 1, 
+        "units": 1293
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/Tsko"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 7718, 
+        "name": "jdinic3", 
+        "type": "user"
+      }, 
+      "created": "2013-10-15T16:53:11+00:00", 
+      "custom_releases": [
+        "Man.Of.Steel.2013.720p.BRRip.x264.AAC-ViSiON", 
+        "Man.Of.Steel.2013.720p.BluRay.x264-Felony", 
+        "Man.Of.Steel.2013.1080p.BluRay.x264-SECTOR7", 
+        "Man.Of.Steel.2013.720p.BRRip.x264.AC3-UNDERCOVER", 
+        "Man.Of.Steel.2013.BDRip.XviD.MP3-RARBG", 
+        "Man.Of.Steel.(2013).BDRip.600MB.Ganool", 
+        "Man.of.Steel.2013.BDRip.x264.700MB-Micromkv", 
+        "Man.Of.Steel.2013.BRRip.AAC.x264-SSDD", 
+        "Man.Of.Steel.2013.BDRip.x264-Larceny", 
+        "Man.Of.Steel.2013.BDRiP.XViD-NoGRP", 
+        "Man.Of.Steel.2013.720p.BRRip.x264.AC3-EVO", 
+        "Man.of.Steel.2013.720p.BRRip.h264.AAC-RARBG", 
+        "Man.Of.Steel.[2013].BRRip.XviD-ETRG", 
+        "Man.of.Steel.[2013].BRRip.XViD.[AC3]-ETRG", 
+        "Man.Of.Steel.2013.BRRiP.XVID.AC3-MAJESTIC", 
+        "Man.of.steel.2013.BRRip.XviD.AC3-RARBG", 
+        "Man.Of.Steel.2013.720p.BRRip.x264.AC3-SUPERM4N", 
+        "Man.Of.Steel.2013.720p.BRRip.XviD.AC3-ViSiON", 
+        "Man.Of.Steel.2013.720p.BRRip.x264.AC3-JYK", 
+        "Man.of.Steel.[2013].DVDRIP.DIVX.[Eng]-DUQA\u252c\u00ab", 
+        "Man.of.Steel.2013.1080p.BluRay.x264.YIFY"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/EMgo/download", 
+      "flags": [
+        "hearing_impaired", 
+        "high_definition"
+      ], 
+      "fps": "23.976", 
+      "id": "EMgo", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 44788, 
+        "characters_per_line": 24.17053426875337, 
+        "downloads": 29933, 
+        "lines": 1853, 
+        "lines_per_unit": 1.2579769178547182, 
+        "parts": 1, 
+        "units": 1473
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/EMgo"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 86327, 
+        "name": "mixi69", 
+        "type": "user"
+      }, 
+      "created": "2013-10-11T15:41:19+00:00", 
+      "custom_releases": [
+        "Man.of.Steel.[2013].INTERNAL.TS.720p.DIVX.[Eng]-DUQA"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/NLUo/download", 
+      "flags": [], 
+      "fps": "", 
+      "id": "NLUo", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 33155, 
+        "characters_per_line": 25.155538694992412, 
+        "downloads": 3243, 
+        "lines": 1318, 
+        "lines_per_unit": 1.4233261339092873, 
+        "parts": 1, 
+        "units": 926
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/NLUo"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 1, 
+        "name": "Anonymous", 
+        "type": "user"
+      }, 
+      "created": "2013-07-12T07:37:20+00:00", 
+      "custom_releases": [
+        "Man.of.Steel.[2013].INTERNAL.TS.720p.DIVX.[Eng]-DUQA\u252c\u00ab"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/uYcm/download", 
+      "flags": [], 
+      "fps": "", 
+      "id": "uYcm", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 33194, 
+        "characters_per_line": 25.166034874905232, 
+        "downloads": 4039, 
+        "lines": 1319, 
+        "lines_per_unit": 1.4213362068965518, 
+        "parts": 1, 
+        "units": 928
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/uYcm"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 1, 
+        "name": "Anonymous", 
+        "type": "user"
+      }, 
+      "created": "2013-07-12T01:31:40+00:00", 
+      "custom_releases": [
+        "Superman.Man.of.Steel.2013.480p.R6.LiNE.x264.AAC-DAMN"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/aoYm/download", 
+      "flags": [], 
+      "fps": "", 
+      "id": "aoYm", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 33296, 
+        "characters_per_line": 25.18608169440242, 
+        "downloads": 12925, 
+        "lines": 1322, 
+        "lines_per_unit": 1.4199785177228785, 
+        "parts": 1, 
+        "units": 931
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/aoYm"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 1, 
+        "name": "Anonymous", 
+        "type": "user"
+      }, 
+      "created": "2013-07-09T18:36:51+00:00", 
+      "custom_releases": [
+        "Man.of.Steel.(2013).720p.R6.LiNE.900MB.Ganool"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/XnUm/download", 
+      "flags": [], 
+      "fps": "", 
+      "id": "XnUm", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 33220, 
+        "characters_per_line": 25.18574677786202, 
+        "downloads": 5560, 
+        "lines": 1319, 
+        "lines_per_unit": 1.4213362068965518, 
+        "parts": 1, 
+        "units": 928
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/XnUm"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 1, 
+        "name": "Anonymous", 
+        "type": "user"
+      }, 
+      "created": "2013-07-06T21:10:22+00:00", 
+      "custom_releases": [
+        "Man.of.Steel.2013.720p.R6.LiNE.x264.AAC-DiGiTAL"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/ZmIm/download", 
+      "flags": [], 
+      "fps": "23.976", 
+      "id": "ZmIm", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 36508, 
+        "characters_per_line": 24.338666666666665, 
+        "downloads": 7542, 
+        "lines": 1500, 
+        "lines_per_unit": 1.5321756894790604, 
+        "parts": 1, 
+        "units": 979
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/ZmIm"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 1, 
+        "name": "Anonymous", 
+        "type": "user"
+      }, 
+      "created": "2013-06-24T13:12:30+00:00", 
+      "custom_releases": [
+        "Man.of.Steel.2013.CAM.XviD.MP3.MiLLENiUM"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/whQm/download", 
+      "flags": [], 
+      "fps": "25", 
+      "id": "whQm", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 34169, 
+        "characters_per_line": 35.225773195876286, 
+        "downloads": 9187, 
+        "lines": 970, 
+        "lines_per_unit": 1.0, 
+        "parts": 1, 
+        "units": 970
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/whQm"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 26933, 
+        "name": "asdasd", 
+        "type": "user"
+      }, 
+      "created": "2013-06-24T05:15:56+00:00", 
+      "custom_releases": [
+        "Man.Of.Steel.2013.CAM.XViD-CALiBRATE"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/8RIm/download", 
+      "flags": [], 
+      "fps": "29.97", 
+      "id": "8RIm", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "Cleaned and carefully edited. Better than the rest.", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 34166, 
+        "characters_per_line": 35.25902992776058, 
+        "downloads": 6377, 
+        "lines": 969, 
+        "lines_per_unit": 0.9989690721649485, 
+        "parts": 1, 
+        "units": 970
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/8RIm"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [], 
+      "contributor": {
+        "id": 7718, 
+        "name": "jdinic3", 
+        "type": "user"
+      }, 
+      "created": "2013-06-21T10:08:43+00:00", 
+      "custom_releases": [
+        "Man.Of.Steel.2013.CAM.NEW.AUDiO.XViD-JUSTiCE"
+      ], 
+      "download": "/en/subtitles/en-man-of-steel-2013/Nv0l/download", 
+      "flags": [], 
+      "fps": "23.976", 
+      "id": "Nv0l", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "\u010covjek od \u010delika", 
+          "L'uomo d'acciaio", 
+          "Jekleni mo\u017e", 
+          "El hombre de acero", 
+          "\u010covek od \u010delika"
+        ], 
+        "episode_info": null, 
+        "id": "WIk", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "normal": "/thumbnails/moviedb/normal/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "small": "/thumbnails/moviedb/small/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg", 
+          "title": "/thumbnails/moviedb/title/0e/30/30/30/da/f3/1a01e5cf452882d958f9/WIk.jpg"
+        }, 
+        "providers": [
+          "imdb:0770828", 
+          "omdb:_ngG"
+        ], 
+        "slug": "man-of-steel-2013", 
+        "title": "Man of Steel", 
+        "type": "movie", 
+        "year": 2013
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "", 
+      "stats": {
+        "characters": 31878, 
+        "characters_per_line": 29.219065077910173, 
+        "downloads": 11890, 
+        "lines": 1091, 
+        "lines_per_unit": 1.0036798528058877, 
+        "parts": 1, 
+        "units": 1087
+      }, 
+      "url": "/en/subtitles/en-man-of-steel-2013/Nv0l"
+    }
+  ], 
+  "page": 1, 
+  "per_page": 50, 
+  "status": "ok"
+}

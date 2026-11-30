@@ -1,0 +1,357 @@
+{
+  "all_pages": 1, 
+  "data": [
+    {
+      "audited": true, 
+      "contributions": [
+        {
+          "contributor": {
+            "id": 23329, 
+            "name": "jane", 
+            "type": "user"
+          }, 
+          "role": "uploader", 
+          "share": 0.0
+        }
+      ], 
+      "contributor": {
+        "id": 23329, 
+        "name": "jane", 
+        "type": "user"
+      }, 
+      "created": "2014-09-07T07:06:05+00:00", 
+      "custom_releases": [
+        "the.big.bang.theory.s07e05.1080p.bluray.x264-rovers"
+      ], 
+      "download": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/2581/download", 
+      "flags": [
+        "hearing_impaired", 
+        "high_definition"
+      ], 
+      "fps": "", 
+      "id": "2581", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "Veliki pokovci"
+        ], 
+        "episode_info": {
+          "episode": 5, 
+          "id": null, 
+          "season": 7, 
+          "slug": "S07E05-O", 
+          "title": "", 
+          "type": "ordinary", 
+          "year": null
+        }, 
+        "id": "uJE", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "normal": "/thumbnails/moviedb/normal/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "small": "/thumbnails/moviedb/small/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "title": "/thumbnails/moviedb/title/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg"
+        }, 
+        "providers": [
+          "omdb:sY0G"
+        ], 
+        "slug": "the-big-bang-theory-2007-S07E05-O", 
+        "title": "The Big Bang Theory", 
+        "type": "tv-series", 
+        "year": 2007
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "migration", 
+      "stats": {
+        "downloads": 33406, 
+        "lines": 348
+      }, 
+      "url": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/2581"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [
+        {
+          "contributor": {
+            "id": 23329, 
+            "name": "jane", 
+            "type": "user"
+          }, 
+          "role": "uploader", 
+          "share": 0.0
+        }
+      ], 
+      "contributor": {
+        "id": 23329, 
+        "name": "jane", 
+        "type": "user"
+      }, 
+      "created": "2014-09-07T07:04:24+00:00", 
+      "custom_releases": [
+        "the.big.bang.theory.s07e05.1080p.bluray.x264-rovers"
+      ], 
+      "download": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/w581/download", 
+      "flags": [
+        "high_definition"
+      ], 
+      "fps": "", 
+      "id": "w581", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "Veliki pokovci"
+        ], 
+        "episode_info": {
+          "episode": 5, 
+          "id": null, 
+          "season": 7, 
+          "slug": "S07E05-O", 
+          "title": "", 
+          "type": "ordinary", 
+          "year": null
+        }, 
+        "id": "uJE", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "normal": "/thumbnails/moviedb/normal/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "small": "/thumbnails/moviedb/small/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "title": "/thumbnails/moviedb/title/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg"
+        }, 
+        "providers": [
+          "omdb:sY0G"
+        ], 
+        "slug": "the-big-bang-theory-2007-S07E05-O", 
+        "title": "The Big Bang Theory", 
+        "type": "tv-series", 
+        "year": 2007
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "migration", 
+      "stats": {
+        "downloads": 47210, 
+        "lines": 335
+      }, 
+      "url": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/w581"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [
+        {
+          "contributor": {
+            "id": 1, 
+            "name": "Anonymous", 
+            "type": "user"
+          }, 
+          "role": "uploader", 
+          "share": 0.0
+        }
+      ], 
+      "contributor": {
+        "id": 1, 
+        "name": "Anonymous", 
+        "type": "user"
+      }, 
+      "created": "2013-10-18T14:12:21+00:00", 
+      "custom_releases": [
+        "The.Big.Bang.Theory.S07E05.720p.WEB-DL.DD5.1.H.264"
+      ], 
+      "download": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/ftUo/download", 
+      "flags": [
+        "hearing_impaired", 
+        "high_definition"
+      ], 
+      "fps": "23.976", 
+      "id": "ftUo", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "Veliki pokovci"
+        ], 
+        "episode_info": {
+          "episode": 5, 
+          "id": null, 
+          "season": 7, 
+          "slug": "S07E05-O", 
+          "title": "", 
+          "type": "ordinary", 
+          "year": null
+        }, 
+        "id": "uJE", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "normal": "/thumbnails/moviedb/normal/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "small": "/thumbnails/moviedb/small/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "title": "/thumbnails/moviedb/title/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg"
+        }, 
+        "providers": [
+          "omdb:sY0G"
+        ], 
+        "slug": "the-big-bang-theory-2007-S07E05-O", 
+        "title": "The Big Bang Theory", 
+        "type": "tv-series", 
+        "year": 2007
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "migration", 
+      "stats": {
+        "downloads": 40702, 
+        "lines": 347
+      }, 
+      "url": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/ftUo"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [
+        {
+          "contributor": {
+            "id": 44181, 
+            "name": "grzesiek11", 
+            "type": "user"
+          }, 
+          "role": "uploader", 
+          "share": 0.0
+        }
+      ], 
+      "contributor": {
+        "id": 44181, 
+        "name": "grzesiek11", 
+        "type": "user"
+      }, 
+      "created": "2013-10-18T05:49:11+00:00", 
+      "custom_releases": [
+        "The.Big.Bang.Theory.S07E05.HDTV.x264-LOL", 
+        "The.Big.Bang.Theory.S07E05.720p.HDTV.x264-DIMENSION", 
+        "The.Big.Bang.Theory.S07E05.480p.HDTV.x264-mSD", 
+        "The.Big.Bang.Theory.S07E05.HDTV.XviD-AFG"
+      ], 
+      "download": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/EdQo/download", 
+      "flags": [
+        "high_definition"
+      ], 
+      "fps": "23.976", 
+      "id": "EdQo", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "Veliki pokovci"
+        ], 
+        "episode_info": {
+          "episode": 5, 
+          "id": null, 
+          "season": 7, 
+          "slug": "S07E05-O", 
+          "title": "", 
+          "type": "ordinary", 
+          "year": null
+        }, 
+        "id": "uJE", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "normal": "/thumbnails/moviedb/normal/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "small": "/thumbnails/moviedb/small/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "title": "/thumbnails/moviedb/title/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg"
+        }, 
+        "providers": [
+          "omdb:sY0G"
+        ], 
+        "slug": "the-big-bang-theory-2007-S07E05-O", 
+        "title": "The Big Bang Theory", 
+        "type": "tv-series", 
+        "year": 2007
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "migration", 
+      "stats": {
+        "downloads": 67630, 
+        "lines": 430
+      }, 
+      "url": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/EdQo"
+    }, 
+    {
+      "audited": true, 
+      "contributions": [
+        {
+          "contributor": {
+            "id": 1, 
+            "name": "Anonymous", 
+            "type": "user"
+          }, 
+          "role": "uploader", 
+          "share": 0.0
+        }
+      ], 
+      "contributor": {
+        "id": 1, 
+        "name": "Anonymous", 
+        "type": "user"
+      }, 
+      "created": "2013-10-18T02:09:50+00:00", 
+      "custom_releases": [
+        "The.Big.Bang.Theory.S07E05.HDTV.x264-LOL", 
+        "The.Big.Bang.Theory.S07E05.720p.HDTV.x264-DIMENSION", 
+        "The.Big.Bang.Theory.S07E05.480p.HDTV.x264-mSD", 
+        "The.Big.Bang.Theory.S07E05.HDTV.XviD-AFG"
+      ], 
+      "download": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/WNMo/download", 
+      "flags": [
+        "hearing_impaired", 
+        "high_definition"
+      ], 
+      "fps": "23.976", 
+      "id": "WNMo", 
+      "language": "en", 
+      "movie": {
+        "aliases": [
+          "Veliki pokovci"
+        ], 
+        "episode_info": {
+          "episode": 5, 
+          "id": null, 
+          "season": 7, 
+          "slug": "S07E05-O", 
+          "title": "", 
+          "type": "ordinary", 
+          "year": null
+        }, 
+        "id": "uJE", 
+        "posters": {
+          "inline": "/thumbnails/moviedb/inline/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "normal": "/thumbnails/moviedb/normal/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "small": "/thumbnails/moviedb/small/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg", 
+          "title": "/thumbnails/moviedb/title/2c/9c/f5/c9/ae/30/0df660438f29fcf6bef8/uJE.jpg"
+        }, 
+        "providers": [
+          "omdb:sY0G"
+        ], 
+        "slug": "the-big-bang-theory-2007-S07E05-O", 
+        "title": "The Big Bang Theory", 
+        "type": "tv-series", 
+        "year": 2007
+      }, 
+      "notes": "", 
+      "num_cds": 1, 
+      "rejected": null, 
+      "releases": [], 
+      "state": "migration", 
+      "stats": {
+        "downloads": 39722, 
+        "lines": 439
+      }, 
+      "url": "/en/subtitles/en-the-big-bang-theory-2007-S07E05-O/WNMo"
+    }
+  ], 
+  "page": 1, 
+  "per_page": 50, 
+  "status": "ok"
+}
