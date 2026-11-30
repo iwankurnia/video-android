@@ -16,7 +16,6 @@ import com.iwankurnia.video.core.player.Hooks
 import java.io.File
 import java.io.FileOutputStream
 import java.security.MessageDigest
-import kotlin.math.abs
 
 /**
  * Pictures for the widgets: a frame from 10 % into phone videos and downloaded copies (scaled to
@@ -88,7 +87,7 @@ object WidgetFrames {
     )
 
     fun gradient(seed: String, w: Int, h: Int): Bitmap {
-        val colours = palettes[abs(seed.hashCode()) % palettes.size]
+        val colours = palettes[Math.floorMod(seed.hashCode(), palettes.size)]
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(), colours, null, Shader.TileMode.CLAMP)

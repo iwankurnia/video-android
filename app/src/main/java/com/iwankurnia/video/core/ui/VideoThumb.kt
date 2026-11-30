@@ -24,7 +24,6 @@ import coil3.request.crossfade
 import coil3.video.VideoFrameDecoder
 import coil3.video.videoFramePercent
 import com.iwankurnia.video.core.model.PlayItem
-import kotlin.math.abs
 
 /**
  * The app's image loader: video frames for content:// and file:// (Coil's VideoFrameDecoder).
@@ -90,5 +89,5 @@ fun fallbackBrush(seed: String): Brush {
         listOf(Color(0xFFD6C2FF), Color(0xFF7C5CC4), Color(0xFF3A2D52)),
         listOf(Color(0xFF14202E), Color(0xFF24415E), Color(0xFFE0A05A)),
     )
-    return Brush.linearGradient(palettes[abs(seed.hashCode()) % palettes.size])
+    return Brush.linearGradient(palettes[Math.floorMod(seed.hashCode(), palettes.size)])
 }

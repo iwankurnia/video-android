@@ -63,7 +63,7 @@ object Positions {
     fun <T> live(query: () -> T): Flow<T> = version.map { query() }.flowOn(Dispatchers.IO)
 
     /**
-     * Saves where [item] stopped. Within the last 3 % (or 30 s) it counts as watched and leaves
+     * Saves where [item] stopped. Within the last 3 % (or 30 s of a long video) it counts as watched and leaves
      * Continue watching. Live streams are never saved.
      */
     fun save(item: PlayItem, positionMs: Long, durationMs: Long) {
@@ -131,7 +131,15 @@ object Positions {
         return out
     }
 
-    /** Within the last 3 % or the last 30 seconds of a known length. */
-    fun isWatched(positionMs: Long, durationMs: Long): Boolean =
-        durationMs > 0 && (durationMs - positionMs <= 30_000 || positionMs >= durationMs * 0.97)
+    /**
+     * At 97 % of a known length; a video longer than ten minutes also counts within its last
+     * 30 seconds (end credits). A short clip is never "watched" just because it is short.
+     */
+    fun isWatched(positionMs: Long, durationMs: Long): Boolean {
+        if (durationMs <= 0) return false
+        if (positionMs >= durationMs * 0.97) return true
+        return durationMs > LONG_VIDEO_MS && durationMs - positionMs <= 30_000
+    }
+
+    private const val LONG_VIDEO_MS = 10 * 60_000L
 }
