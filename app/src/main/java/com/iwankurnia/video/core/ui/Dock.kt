@@ -49,6 +49,18 @@ import com.iwankurnia.video.nav.NetworkRoute
 import com.iwankurnia.video.nav.StreamsRoute
 import com.iwankurnia.video.nav.VideosRoute
 
+/**
+ * Set by a tab tap in [VideoDock], so the page transitions (AppNavHost) can tell a tab switch from
+ * opening a page. Tab switches are instant: each tab page draws its own dock, and cross-fading two
+ * pages made the dock and the whole screen blink (Files 1.0.14's fix, Iwan 2026-11-30).
+ */
+object TabSwitch {
+    @Volatile private var at = 0L
+    fun mark() { at = android.os.SystemClock.uptimeMillis() }
+    /** True while the transition a tab tap just started is being set up. */
+    fun active(): Boolean = android.os.SystemClock.uptimeMillis() - at < 500
+}
+
 enum class MainTab(val label: String) { VIDEOS("Videos"), FOLDERS("Folders"), NETWORK("Network"), STREAMS("Streams") }
 
 /** Space a scrolling list leaves free under the dock (tabs only / with the sound-only mini player). */
@@ -126,6 +138,7 @@ fun VideoDock(nav: NavController, current: MainTab, modifier: Modifier = Modifie
                                     .background(if (on) cs.primaryContainer else Color.Transparent)
                                     .semantics { role = Role.Tab; selected = on }
                                     .clickable(enabled = !on) {
+                                        TabSwitch.mark()
                                         val route: Any = when (tab) {
                                             MainTab.VIDEOS -> VideosRoute
                                             MainTab.FOLDERS -> FoldersRoute
