@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tv SYSTEM "xmltv.dtd">
+<tv generator-info-name="test">
+  <channel id="Kota24.id">
+    <display-name lang="id">Kota News 24</display-name>
+    <display-name>K24</display-name>
+  </channel>
+  <channel id="lautbiru.id"><display-name>Laut Biru TV</display-name></channel>
+  <channel id="other.id"><display-name>Other channel</display-name></channel>
+  <channel id="parliament"><display-name>Parliament Live</display-name></channel>
+  <programme start="20261130170000 +0700" stop="20261130180000 +0700" channel="Kota24.id"><title lang="id">Afternoon bulletin</title></programme>
+  <programme start="20261130180000 +0700" stop="20261130193000 +0700" channel="Kota24.id"><title lang="en">Evening news</title><title lang="id">Berita malam</title><desc>Today's news</desc></programme>
+  <programme start="20261130193000 +0700" stop="20261130203000 +0700" channel="Kota24.id"><title>Weather &amp; traffic</title></programme>
+  <programme start="20261202000000 +0700" stop="20261202010000 +0700" channel="Kota24.id"><title>Too far ahead</title></programme>
+  <programme start="20261130110000 +0000" channel="lautbiru.id"><title>Reef nights</title></programme>
+  <programme start="20261130130000 +0000" channel="lautbiru.id"><title>Deep blue</title></programme>
+  <programme start="20261130180000 +0700" stop="20261130190000 +0700" channel="other.id"><title>Not wanted</title></programme>
+  <programme start="20261130180000 +0700" stop="20261130200000 +0700" channel="parliament"><title>Question time</title></programme>
+  <programme start="garbage" stop="20261130200000 +0700" channel="parliament"><title>Bad time</title></programme>
+</tv>

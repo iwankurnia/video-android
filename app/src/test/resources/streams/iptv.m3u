@@ -1,0 +1,24 @@
+﻿#EXTM3U url-tvg="http://192.168.1.20:8080/epg.xml.gz,http://backup/epg.xml" x-tvg-url="http://192.168.1.20:8080/epg.xml.gz"
+#EXTINF:-1 tvg-id="kota24.id" tvg-name="Kota News 24" tvg-logo="logos/k24.png" group-title="News" tvg-chno="12",Kota News 24
+http://192.168.1.20:8080/live/kota24.m3u8
+#EXTINF:-1 tvg-id="lautbiru.id" tvg-logo="http://cdn.example/lbt.png" group-title="Documentary, nature",Laut Biru TV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (SmartTV)
+#EXTVLCOPT:http-referrer=http://portal.example/
+live/lautbiru.m3u8
+#EXTINF:-1 group-title="Sport",Arena Sport 1
+#KODIPROP:inputstream.adaptive.stream_headers=User-Agent=Kodi%2F20&Referer=http%3A%2F%2Fsport.example%2F
+https://sport.example/as1/manifest.mpd
+#EXTINF:-1,Broken entry
+this is not a link
+#EXTINF:-1 tvg-id="hutan",Hutan Docs
+#EXTHTTP:{"User-Agent":"HutanApp/1","Origin":"https://hutan.example"}
+http://hutan.example/stream.ts|Referer=https://hutan.example/
+#EXTGRP:Kids
+#EXTINF:-1,Kancil Kids
+rtsp://192.168.1.44/kids
+#EXTINF:-1,Kancil Kids
+rtsp://192.168.1.44/kids2
+#EXTINF:-1 group-title="Music" tvg-name="Irama",
+udp://@239.0.0.1:1234
+#EXT-UNKNOWN:whatever
+ftp://nope.example/a.ts
