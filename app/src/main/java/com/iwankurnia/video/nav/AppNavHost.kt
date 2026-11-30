@@ -23,10 +23,11 @@ fun AppNavHost(nav: NavHostController, start: Any) {
     NavHost(
         navController = nav,
         startDestination = start,
-        // Opening a page fades and grows it in; switching tabs is instant (see TabSwitch).
+        // Opening a page fades and grows it in; switching tabs is instant (see TabSwitch). Only the
+        // top page animates: the page underneath stays put until the transition ends (as in Files 1.0.14).
         enterTransition = { if (isTabChange()) EnterTransition.None else fadeIn(tween(220)) + scaleIn(tween(220), initialScale = 0.97f) },
-        exitTransition = { if (isTabChange()) ExitTransition.None else fadeOut(tween(160)) },
-        popEnterTransition = { if (isTabChange()) EnterTransition.None else fadeIn(tween(220)) },
+        exitTransition = { if (isTabChange()) ExitTransition.None else ExitTransition.KeepUntilTransitionsFinished },
+        popEnterTransition = { EnterTransition.None },
         popExitTransition = { if (isTabChange()) ExitTransition.None else fadeOut(tween(160)) + scaleOut(tween(160), targetScale = 0.97f) },
     ) {
         libraryGraph(nav)
