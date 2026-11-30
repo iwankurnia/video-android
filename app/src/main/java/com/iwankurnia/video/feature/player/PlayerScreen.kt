@@ -71,6 +71,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -162,9 +163,12 @@ fun PlayerScreen(activity: PlayerActivity) {
         }
     }
 
-    // Window: screen on while playing, bars with the controls, turn with the video, PiP params.
-    LaunchedEffect(e.playing) { activity.keepScreenOn(e.playing) }
-    LaunchedEffect(chrome, sheet, inPip, locked) { activity.showSystemBars(!inPip && !locked && (chrome || sheet != PlayerSheet.NONE)) }
+    // Window: screen on while playing or casting, system bars always hidden (a swipe from the edge
+    // shows them for a moment), turn with the video, PiP params.
+    val castFlow = remember { Hooks.cast?.casting }
+    val casting = castFlow?.collectAsState()?.value == true
+    LaunchedEffect(e.playing, casting) { activity.keepScreenOn(e.playing || casting) }
+    LaunchedEffect(chrome, sheet, inPip, locked, castOpen) { activity.hideSystemBars() }
     val video = e.videoSize
     LaunchedEffect(s.autoRotate, video.width, video.height, turned) {
         activity.applyOrientation(Orientation.choose(s.autoRotate, video.width, video.height, video.pixelWidthHeightRatio, turned, portrait))

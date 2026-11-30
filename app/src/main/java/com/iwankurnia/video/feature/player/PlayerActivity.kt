@@ -83,6 +83,7 @@ class PlayerActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        hideSystemBars()
         ContextCompat.registerReceiver(this, pipReceiver, IntentFilter(ACTION_PIP), ContextCompat.RECEIVER_NOT_EXPORTED)
         handle(intent)
         setContent {
@@ -211,10 +212,21 @@ class PlayerActivity : ComponentActivity() {
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
-    fun showSystemBars(show: Boolean) {
+    /**
+     * The player is a full-screen picture: the status and navigation bars stay hidden all the time.
+     * A swipe from the edge shows them for a moment over the video; the controls and sheets keep
+     * clear of the camera cutout through the safe-drawing insets.
+     */
+    fun hideSystemBars() {
         val c = WindowCompat.getInsetsController(window, window.decorView)
         c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        if (show) c.show(WindowInsetsCompat.Type.systemBars()) else c.hide(WindowInsetsCompat.Type.systemBars())
+        c.hide(WindowInsetsCompat.Type.systemBars())
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // Back from a picker, a dialog or the notification shade: hide the bars again.
+        if (hasFocus) hideSystemBars()
     }
 
     /** This window's brightness, 0..1 (the phone's own until the player changes it). */
@@ -303,7 +315,7 @@ class PlayerActivity : ComponentActivity() {
     fun openDetails(item: PlayItem) {
         PlayerEngine.pause()
         val json = Json.encodeToString(PlayItem.serializer(), item)
-        startActivity(Intent(this, MainActivity::class.java).putExtra("info", json).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        startActivity(MainActivity.infoIntent(this, json).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     companion object {

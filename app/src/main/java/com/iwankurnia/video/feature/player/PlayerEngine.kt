@@ -31,6 +31,7 @@ import com.iwankurnia.video.core.data.Positions
 import com.iwankurnia.video.core.data.SettingsStore
 import com.iwankurnia.video.core.model.PlayItem
 import com.iwankurnia.video.core.model.PlayRequest
+import com.iwankurnia.video.core.player.Hooks
 import com.iwankurnia.video.core.player.NowPlaying
 import com.iwankurnia.video.core.player.Playback
 import kotlinx.coroutines.CoroutineScope
@@ -222,6 +223,8 @@ object PlayerEngine {
             p.repeatMode = Player.REPEAT_MODE_OFF
             p.shuffleModeEnabled = request.shuffle
             p.setMediaItems(mediaItems, start, if (first.isLive) C.TIME_UNSET else startMs)
+            cancelLiveRetry()
+            applyPauseAtEnd()
             changeSpeed(if (first.isLive) 1f else s.startSpeed)
             p.prepare()
             p.playWhenReady = true
@@ -234,6 +237,9 @@ object PlayerEngine {
     /** Stops everything: the Back button, or the picture-in-picture window closed without sound. */
     fun close() {
         saveNow()
+        // A video on a TV goes with the player: the TV stops, the server and locks are let go.
+        runCatching { Hooks.cast?.stop() }
+        cancelLiveRetry()
         Playback.publish(null)
         service?.shutDown()
         service = null
@@ -365,7 +371,7 @@ object PlayerEngine {
     fun changeSleep(c: SleepChoice) {
         sleep = c
         sleepEndsAt = if (c.minutes > 0) SystemClock.elapsedRealtime() + c.minutes * 60_000L else 0L
-        player?.pauseAtEndOfMediaItems = c == SleepChoice.END
+        applyPauseAtEnd()
         sleepMinutesLeft = if (c.minutes > 0) c.minutes else null
         publish()
     }
@@ -585,13 +591,18 @@ object PlayerEngine {
     private val listener = object : Player.Listener {
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             playing = isPlaying
+            if (isPlaying) livePlayingSince = SystemClock.elapsedRealtime()
             if (!isPlaying) saveNow()
             publish()
         }
 
         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
             wantsPlay = playWhenReady
-            if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM && sleep == SleepChoice.END) changeSleep(SleepChoice.OFF)
+            if (reason == Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
+                if (sleep == SleepChoice.END) changeSleep(SleepChoice.OFF)
+                // A live channel stopped (paused at its end instead of moving on): try it again.
+                else if (live && !playWhenReady) retryLive()
+            }
             publish()
         }
 
@@ -602,6 +613,7 @@ object PlayerEngine {
             if (ended) {
                 item?.let { save(it, durationMs, durationMs) }
                 if (sleep == SleepChoice.END) changeSleep(SleepChoice.OFF)
+                else if (live) retryLive()
             }
             publish()
         }
@@ -626,7 +638,11 @@ object PlayerEngine {
                     if (at != null && item?.key == newItem.key && (player?.currentPosition ?: 0) < 3_000) player?.seekTo(at)
                 }
             }
-            if (changed) changeSpeed(if (newItem.isLive) 1f else speed)
+            if (changed) {
+                cancelLiveRetry()
+                applyPauseAtEnd()
+                changeSpeed(if (newItem.isLive) 1f else speed)
+            }
             publish()
         }
 
@@ -672,6 +688,8 @@ object PlayerEngine {
                 p.prepare()
                 return
             }
+            // A live channel that drops out is tried again (never another channel on its own).
+            if (live && LiveRetry.recoverable(e.errorCode) && retryLive()) { publish(); return }
             error = when (e.errorCode) {
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
@@ -694,6 +712,63 @@ object PlayerEngine {
     fun retry() {
         val p = player ?: return
         error = null
+        if (live) {
+            cancelLiveRetry()
+            restartLive(p)
+            return
+        }
+        p.prepare()
+        p.play()
+    }
+
+    // ---- Live channels: a channel that ends or drops out is tried again, never skipped ----
+
+    private var liveRetries = 0
+    private var liveRetryJob: Job? = null
+    private var livePlayingSince = 0L
+
+    /** Live items pause at their end instead of moving on to the next channel; so does Sleep "end of video". */
+    private fun applyPauseAtEnd() {
+        player?.pauseAtEndOfMediaItems = sleep == SleepChoice.END || live
+    }
+
+    private fun cancelLiveRetry() {
+        liveRetryJob?.cancel()
+        liveRetryJob = null
+        liveRetries = 0
+    }
+
+    /**
+     * The live channel ended or failed: the same channel again after [LiveRetry.DELAY_MS], at most
+     * [LiveRetry.MAX] times in a row, then the calm error card with Try again. False when no retry
+     * is left (the caller shows the error).
+     */
+    private fun retryLive(): Boolean {
+        val p = player ?: return false
+        if (liveRetryJob?.isActive == true) return true
+        if (!LiveRetry.canRetry(liveRetries)) {
+            if (error == null) error = "This channel stopped. Check the connection and try again."
+            p.pause()
+            publish()
+            return false
+        }
+        liveRetries++
+        val key = item?.key
+        waiting = true
+        liveRetryJob = scope.launch {
+            delay(LiveRetry.DELAY_MS)
+            val q = player ?: return@launch
+            if (item?.key != key) return@launch
+            restartLive(q)
+        }
+        return true
+    }
+
+    /** Loads the live channel afresh (its playlist again) and plays it from the live edge. */
+    private fun restartLive(p: ExoPlayer) {
+        val i = p.currentMediaItemIndex
+        p.stop()
+        p.seekToDefaultPosition(i)
         p.prepare()
         p.play()
     }
@@ -710,6 +785,8 @@ object PlayerEngine {
                 positionMs = p.currentPosition.coerceAtLeast(0)
                 durationMs = p.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: (item?.durationMs ?: 0L)
                 bufferedMs = p.bufferedPosition.coerceAtLeast(0)
+                // A live channel that has played for a while again earns its retries back.
+                if (liveRetries > 0 && p.isPlaying && liveRetryJob?.isActive != true && now - livePlayingSince >= LiveRetry.SETTLED_MS) liveRetries = 0
                 if (item != null && item?.key == lastKey) {
                     lastPosition = positionMs
                     if (durationMs > 0) lastDuration = durationMs
@@ -745,7 +822,9 @@ object PlayerEngine {
     }
 
     private fun save(it0: PlayItem, pos: Long, dur: Long) {
-        if (it0.isLive) return
+        // "Open with Video" from another app hands a content:// uri with a grant that ends with the
+        // player: it could never be opened again, so it stays out of Continue watching and the widget.
+        if (it0.isLive || it0.key.startsWith("uri:content:")) return
         scope.launch(Dispatchers.IO) { runCatching { Positions.save(it0, pos, dur) } }
     }
 

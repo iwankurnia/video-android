@@ -63,10 +63,15 @@ class MainActivity : ComponentActivity() {
         handleInfo(intent)
     }
 
-    /** The player's Details: open the library's Details page for that item. */
+    /**
+     * The player's Details: open the library's Details page for that item. Only taken when the
+     * intent came through the non-exported [INFO_ALIAS], i.e. from inside Video.
+     */
     private fun handleInfo(intent: Intent?) {
         val json = intent?.getStringExtra(EXTRA_INFO) ?: return
         intent.removeExtra(EXTRA_INFO)
+        val c = intent.component
+        if (c == null || c.packageName != packageName || c.className != INFO_ALIAS) return
         pendingInfo.value = json
     }
 
@@ -87,5 +92,11 @@ class MainActivity : ComponentActivity() {
     companion object {
         /** Extra with a PlayItem as JSON: open its Details page (sent by the player). */
         const val EXTRA_INFO = "info"
+        /** The non-exported activity-alias the player opens Details through (manifest). */
+        const val INFO_ALIAS = "com.iwankurnia.video.InfoFromPlayer"
+
+        /** The intent the player sends for Details of [json] (a PlayItem). */
+        fun infoIntent(context: android.content.Context, json: String): Intent =
+            Intent().setClassName(context.packageName, INFO_ALIAS).putExtra(EXTRA_INFO, json)
     }
 }

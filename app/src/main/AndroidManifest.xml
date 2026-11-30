@@ -63,6 +63,13 @@
             </intent-filter>
         </activity>
 
+        <!-- Details asked for by the player: the only way in for the "info" extra. Not exported,
+             so no other app can open a Details page with a made-up item. -->
+        <activity-alias
+            android:name=".InfoFromPlayer"
+            android:exported="false"
+            android:targetActivity=".MainActivity" />
+
         <!-- The player: its own task-less activity so it can go picture in picture and turn
              sideways on its own (player track). -->
         <activity
@@ -85,6 +92,12 @@
                 <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>
         </service>
+
+        <!-- Keeps Video alive while a video plays on a TV (extras track). -->
+        <service
+            android:name=".feature.extras.CastService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <!-- Downloads from the NAS and DLNA servers for offline play (network track). -->
         <service

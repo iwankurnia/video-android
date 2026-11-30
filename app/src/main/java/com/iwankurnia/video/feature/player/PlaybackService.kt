@@ -8,6 +8,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.CommandButton
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import com.iwankurnia.video.core.player.Hooks
 
 /**
  * Sound-only playback: the media session around [PlayerEngine]'s player, the media notification
@@ -76,8 +77,12 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
-        // Swiping Video away while only the sound plays and it is paused ends it.
-        if (!isPlaybackOngoing) {
+        // Swiping a Video task away ends playback only when nothing of the player shows (no full
+        // screen, no picture in picture), nothing plays on with the sound and nothing is on a TV.
+        // The player has its own task, so swiping the library away must leave it alone.
+        val showing = PlayerEngine.visible || PlayerEngine.inPip
+        val casting = Hooks.cast?.casting?.value == true
+        if (!showing && !casting && !isPlaybackOngoing) {
             PlayerEngine.close()
             stopSelf()
         }

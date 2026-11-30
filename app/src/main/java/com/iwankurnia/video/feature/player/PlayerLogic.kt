@@ -450,6 +450,31 @@ object LiveLine {
     fun position(index: Int, count: Int): String = if (count > 1) "channel ${index + 1} of $count" else ""
 }
 
+// ---- Live retry ----
+
+/**
+ * A live channel that ends or drops out is tried again (the same channel, never the next one):
+ * after [DELAY_MS], at most [MAX] times in a row, then the error card. Error codes are Media3's
+ * PlaybackException codes, kept as numbers so this stays pure.
+ */
+object LiveRetry {
+    const val MAX = 3
+    const val DELAY_MS = 2_000L
+    /** Playing this long again gives the channel its retries back. */
+    const val SETTLED_MS = 10_000L
+
+    fun canRetry(done: Int): Boolean = done < MAX
+
+    /** Network and stream hiccups (IO, timeouts, a broken segment or playlist), not "can't play this". */
+    fun recoverable(errorCode: Int): Boolean = when (errorCode) {
+        1000, 1003 -> true // unspecified, timeout
+        2006, 2007 -> false // no permission, cleartext not allowed
+        in 2000..2999 -> true // IO
+        3001, 3002 -> true // a malformed segment or playlist
+        else -> false
+    }
+}
+
 // ---- Sleep ----
 
 enum class SleepChoice(val label: String, val minutes: Int) {

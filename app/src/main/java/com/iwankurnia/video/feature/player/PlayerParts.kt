@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.iwankurnia.video.core.ui.PILL_HEIGHT
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -195,9 +196,13 @@ class FramePreviewer(private val context: Context) {
 
     fun supports(uri: String?): Boolean = uri != null && (uri.startsWith("content://") || uri.startsWith("file://"))
 
+    /** Set by [release]; a frame asked for after it gets nothing (and opens nothing). */
+    @Volatile private var released = false
+
     suspend fun frame(uri: String, atMs: Long): Bitmap? = withContext(Dispatchers.IO) {
         if (!supports(uri)) return@withContext null
         lock.withLock {
+            if (released) return@withLock null
             runCatching {
                 if (forUri != uri) {
                     retriever?.release()
@@ -209,9 +214,19 @@ class FramePreviewer(private val context: Context) {
         }
     }
 
+    /**
+     * Lets go of the retriever under the same lock as [frame], off the main thread, so it never
+     * runs while a frame is being grabbed.
+     */
     fun release() {
-        runCatching { retriever?.release() }
-        retriever = null
-        forUri = null
+        released = true
+        @OptIn(kotlinx.coroutines.DelicateCoroutinesApi::class)
+        kotlinx.coroutines.GlobalScope.launch(Dispatchers.IO) {
+            lock.withLock {
+                runCatching { retriever?.release() }
+                retriever = null
+                forUri = null
+            }
+        }
     }
 }

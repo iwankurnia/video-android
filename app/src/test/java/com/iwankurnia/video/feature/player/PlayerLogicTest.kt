@@ -335,3 +335,22 @@ class AudioAndLiveTest {
         assertEquals("", LiveLine.position(0, 1))
     }
 }
+
+class LiveRetryTest {
+    @Test fun threeTriesThenTheErrorCard() {
+        assertTrue(LiveRetry.canRetry(0))
+        assertTrue(LiveRetry.canRetry(2))
+        assertFalse(LiveRetry.canRetry(3))
+        assertEquals(2_000L, LiveRetry.DELAY_MS)
+    }
+
+    @Test fun onlyHiccupsAreRetried() {
+        assertTrue(LiveRetry.recoverable(2001)) // connection failed
+        assertTrue(LiveRetry.recoverable(2004)) // bad HTTP status
+        assertTrue(LiveRetry.recoverable(1003)) // timeout
+        assertTrue(LiveRetry.recoverable(3002)) // malformed playlist
+        assertFalse(LiveRetry.recoverable(2006)) // no permission
+        assertFalse(LiveRetry.recoverable(4003)) // decoding format unsupported
+        assertFalse(LiveRetry.recoverable(3003)) // container unsupported
+    }
+}
