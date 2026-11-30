@@ -65,6 +65,7 @@ import androidx.media3.common.util.UnstableApi
 import com.iwankurnia.video.core.data.AppSettings
 import com.iwankurnia.video.core.data.SettingsStore
 import com.iwankurnia.video.core.model.PlayItem
+import com.iwankurnia.video.core.ui.parallaxTitle
 import com.iwankurnia.video.core.ui.BackButton
 import com.iwankurnia.video.core.ui.PillButton
 import com.iwankurnia.video.core.ui.ScreenTitle
@@ -110,19 +111,23 @@ internal fun CastScreen(item: PlayItem, positionMs: Long, onClose: () -> Unit, o
             else -> CastText.found(devices.size)
         }
 
+        val scroll = rememberScrollState()
         Surface(Modifier.fillMaxSize(), color = cs.surface, contentColor = cs.onSurface) {
             Column(
                 Modifier
                     .fillMaxSize()
                     .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scroll)
                     .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 60.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Box(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                    BackButton(onClick = onClose, modifier = Modifier.align(Alignment.CenterStart).semantics { contentDescription = "Back to the player" })
+                // Back and the title move as one block.
+                Column(Modifier.parallaxTitle(scroll), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Box(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                        BackButton(onClick = onClose, modifier = Modifier.align(Alignment.CenterStart).semantics { contentDescription = "Back to the player" })
+                    }
+                    ScreenTitle(title, sub)
                 }
-                ScreenTitle(title, sub)
 
                 if (s == null) {
                     PickList(item, positionMs, devices, searching, connecting, onClose)
