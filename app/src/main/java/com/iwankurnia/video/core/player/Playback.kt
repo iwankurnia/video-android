@@ -71,16 +71,6 @@ interface Downloads {
     val progress: StateFlow<Map<String, Float>>
 }
 
-/** One subtitle search result (extras track, Podnapisi, keyless). */
-data class SubtitleHit(val id: String, val name: String, val language: String, val detail: String, val fitsLength: Boolean)
-
-/** Keyless online subtitle search (extras track). Never sends anything but the query text. */
-interface SubtitleFinder {
-    suspend fun search(query: String, language: String, durationMs: Long): List<SubtitleHit>
-    /** Downloads [hit] next to the video (or into the app's storage) and returns its file:// uri. */
-    suspend fun fetch(context: Context, hit: SubtitleHit, forItem: PlayItem): String
-}
-
 /**
  * "Play on" a TV over DLNA (extras track). The player shows [screen] full size when the Cast button
  * is tapped; it hands over the item and where it stands, and gets told when the user stops casting
@@ -94,6 +84,5 @@ interface CastProvider {
 
 object Hooks {
     var downloads: Downloads? = null
-    var subtitles: SubtitleFinder? = null
     var cast: CastProvider? = null
 }
