@@ -190,7 +190,7 @@ fun TabHeader(title: String, subtitle: String, onSearch: () -> Unit, onSettings:
         verticalAlignment = Alignment.Bottom,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        ScreenTitle(title, subtitle, Modifier.weight(1f), gapBelow = 32.dp)
+        ScreenTitle(title, subtitle, Modifier.weight(1f), gapBelow = 32.dp, guessTop = 8.dp)
         RoundIconButton(Icons.Rounded.Search, "Search", onSearch)
         RoundIconButton(Icons.Rounded.Settings, "Settings", onSettings)
     }

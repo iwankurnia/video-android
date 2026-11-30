@@ -159,7 +159,7 @@ fun SearchScreen(nav: NavController) {
         LazyColumn(state = list, contentPadding = pagePadding(bottom = 140.dp), modifier = Modifier.fillMaxSize()) {
             item(key = "header") {
                 Box(Modifier.parallaxTitle(list, "header").padding(bottom = 16.dp)) {
-                    com.iwankurnia.video.core.ui.ScreenTitle("Search", look?.label ?: "Names, folders and channels")
+                    com.iwankurnia.video.core.ui.ScreenTitle("Search", look?.label ?: "Names, folders and channels", guessTop = 8.dp)
                 }
             }
             if (!searching) {

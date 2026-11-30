@@ -132,6 +132,7 @@ fun NetworkScreen(nav: NavController) {
                             NetworkText.subtitle(status, servers.size, discovery != false),
                             Modifier.weight(1f),
                             gapBelow = TitleSpace.AFTER + TitleSpace.GAP,
+                            guessTop = 0.dp,
                         )
                         RoundIconButton(Icons.Rounded.Search, "Search", { nav.navigate(SearchRoute) })
                         RoundIconButton(Icons.Rounded.Settings, "Settings", { nav.navigate(SettingsRoute) })

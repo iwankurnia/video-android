@@ -313,6 +313,12 @@ fun ScreenTitle(
     modifier: Modifier = Modifier,
     large: Boolean = true,
     gapBelow: Dp = TitleSpace.GAP,
+    /**
+     * How far below the status bar the title block is expected to start before it has measured
+     * itself: a Back row above it on sub-pages (the default); a tab page passes its own top padding,
+     * so even the first visit after install draws the title in place (no one-frame jump).
+     */
+    guessTop: Dp = TitleSpace.TYPICAL_TOP,
 ) {
     val density = LocalDensity.current
     val windowPx = LocalWindowInfo.current.containerSize.height
@@ -327,7 +333,7 @@ fun ScreenTitle(
     val topKey = "$title|$windowPx|${with(density) { statusBar.roundToPx() }}"
     var measuredTop by remember(topKey) { mutableStateOf(TitleTops.get(context, topKey)) }
     val minHeight = if (!large) 0.dp else with(density) {
-        TitleSpace.blockHeight(windowPx.toDp(), measuredTop ?: (statusBar + TitleSpace.TYPICAL_TOP))
+        TitleSpace.blockHeight(windowPx.toDp(), measuredTop ?: (statusBar + guessTop))
     }
     val measure = if (!large || measuredTop != null) Modifier else Modifier.onGloballyPositioned {
         // Pages open with a slight zoom about the window's centre (AppNavHost's scaleIn from 97 %),

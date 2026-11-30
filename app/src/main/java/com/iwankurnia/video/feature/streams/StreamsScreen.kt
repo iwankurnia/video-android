@@ -167,7 +167,7 @@ fun StreamsScreen(nav: NavController, entry: NavBackStackEntry) {
                     verticalAlignment = Alignment.Bottom,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    ScreenTitle("Streams", subtitle, Modifier.weight(1f))
+                    ScreenTitle("Streams", subtitle, Modifier.weight(1f), guessTop = 12.dp)
                     // Level with the title block's bottom line (the board's head aligns to the end).
                     Row(Modifier.padding(bottom = TitleSpace.AFTER), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         RoundIconButton(Icons.Rounded.Search, "Search", { nav.navigate(SearchRoute) })
