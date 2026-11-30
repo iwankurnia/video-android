@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Continue watching widget colours from the wallpaper (Material You system palettes), dark. -->
+<resources>
+    <color name="cw_bg">@android:color/system_neutral1_800</color>
+    <color name="cw_text">@android:color/system_neutral1_50</color>
+    <color name="cw_muted">@android:color/system_neutral2_200</color>
+    <color name="cw_accent">@android:color/system_accent1_200</color>
+    <color name="cw_on_accent">@android:color/system_accent1_800</color>
+    <color name="cw_track">#29FFFFFF</color>
+    <color name="cw_frame">@android:color/system_neutral2_700</color>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Extras track: Continue watching widgets. -->
+<resources>
+    <string name="widget_continue_small">Continue watching, small</string>
+    <string name="widget_continue_description">Carry on with the videos you started</string>
+    <string name="widget_continue_small_description">The video you watched last, one tap to carry on</string>
+    <string name="widget_empty_title">Nothing to carry on</string>
+    <string name="widget_empty_text">Videos you start show up here</string>
+    <string name="widget_play">Play</string>
+</resources>
