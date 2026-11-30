@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/** Start-up wiring for the extras track: cast, subtitle search, the Continue watching widgets. */
+/** Start-up wiring for the extras track: cast and the Continue watching widgets. */
 object ExtrasModule {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -23,7 +23,6 @@ object ExtrasModule {
     fun install(app: Application) {
         Cast.init(app)
         Hooks.cast = Cast
-        Hooks.subtitles = PodnapisiFinder(app)
 
         // Widgets follow the resume points while the process lives: the player saves every few
         // seconds, so wait for a quiet moment and redraw only when what they show has changed.

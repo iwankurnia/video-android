@@ -17,10 +17,11 @@ file wins on code structure.
 - Sources: phone (internal, SD, USB via MediaStore), his NAS shares (SMB/SFTP/WebDAV, logins read
   from the Files app), DLNA/UPnP media servers on the Wi-Fi, and live streams from M3U lists and
   links he adds himself. No accounts, no cloud, no Google services, no channel directories.
-- Internet only for: his NAS, DLNA, his stream lists, and keyless subtitle search (Podnapisi), which
-  sends only the search text. User-Agent everywhere: `Playback.USER_AGENT`.
+- Internet only for: his NAS, DLNA and his stream lists. No online subtitle search: Podnapisi, the
+  keyless one he chose, closed in March 2026 and nothing else works without an account, so Iwan
+  dropped it (2026-11-30). User-Agent everywhere: `Playback.USER_AGENT`.
 - Files and Gallery are NOT changed to hand videos over; Video stands alone. No vault in Video.
-- v1 has everything on the canvas: gestures + resume, subtitles and tracks (style, sync offset),
+- v1 has everything on the canvas: gestures + resume, subtitles and tracks (style, sync offset; files only, no online search),
   PiP, sound-only background playback, sleep timer, speed 0.25-4x, repeat incl. A-B, frame step,
   save a frame, DLNA cast, NAS/DLNA downloads, the Continue watching widget.
 - UI copy in British English, sentence case, no exclamation marks, words from the canvas.
@@ -64,7 +65,7 @@ file wins on code structure.
 | `feature/player/` | PlayerActivity (landscape + upright), gestures, lock, Subtitles and audio, Player menu, subtitle search sheet, PiP, PlaybackService (sound only, notification), sleep, resume saving | player |
 | `feature/network/` | Files shares client, nas:// DataSource, SMB/SFTP/WebDAV + DLNA browsing, Network, NAS folder, Files-missing state, downloads (DownloadService, Downloaded page, `Hooks.downloads`) | network |
 | `feature/streams/` | M3U/M3U8 + XMLTV parsing, lists store, Streams, Add to Streams, list refresh/edit/remove, logos | streams |
-| `feature/extras/` | DLNA cast (`Hooks.cast`, "Play on" screen + remote), Podnapisi subtitle search (`Hooks.subtitles`), Continue watching widget | extras |
+| `feature/extras/` | DLNA cast (`Hooks.cast`, "Play on" screen + remote), Continue watching widget | extras |
 
 Each track registers its screens in its own `<Track>Graph.kt` (library, network, streams) and does
 start-up wiring in its `<Track>Module.install(app)` (called from `VideoApp`). **Stay inside your
@@ -88,7 +89,6 @@ ContinueWidgetProvider (stubs in your package: replace them).
   the app is left with sound on) and sets `Playback.togglePause` and `Playback.reopen`.
 - **Downloads**: network sets `Hooks.downloads`; the player menu ("Download for offline"), the NAS
   folder and Video menu call it. A downloaded copy plays from `localCopy(key)`.
-- **Subtitle search**: extras sets `Hooks.subtitles`; the player draws the search sheet and calls it.
 - **Cast**: extras sets `Hooks.cast`; the player's Cast button shows `cast.screen(...)` full size.
 - **Thumbnails**: add Coil components through `Thumbs.extraComponents` in your Module.install.
 - **Details from the player**: start MainActivity with extra `info` = PlayItem JSON; the library

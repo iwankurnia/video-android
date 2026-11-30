@@ -45,10 +45,6 @@ data class AppSettings(
     val subtitleColour: Long = 0xFFFFFFFF,
     val subtitleBox: Boolean = true,
     val subtitleLift: Boolean = true,
-    /** Keyless online subtitle search (Podnapisi); only the file name is sent. */
-    val subtitlesOnline: Boolean = true,
-    /** Look online by itself when a video has none in the preferred languages. */
-    val subtitlesAuto: Boolean = false,
     // Library
     val showCameraClips: Boolean = true,
     val showNomedia: Boolean = false,
@@ -83,8 +79,6 @@ object SettingsStore {
         val subColour = stringPreferencesKey("subtitle_colour")
         val subBox = booleanPreferencesKey("subtitle_box")
         val subLift = booleanPreferencesKey("subtitle_lift")
-        val subOnline = booleanPreferencesKey("subtitles_online")
-        val subAuto = booleanPreferencesKey("subtitles_auto")
         val camera = booleanPreferencesKey("show_camera")
         val nomedia = booleanPreferencesKey("show_nomedia")
         val hidden = stringSetPreferencesKey("hidden_folders")
@@ -118,8 +112,6 @@ object SettingsStore {
             p[K.subColour] = s.subtitleColour.toString()
             p[K.subBox] = s.subtitleBox
             p[K.subLift] = s.subtitleLift
-            p[K.subOnline] = s.subtitlesOnline
-            p[K.subAuto] = s.subtitlesAuto
             p[K.camera] = s.showCameraClips
             p[K.nomedia] = s.showNomedia
             p[K.hidden] = s.hiddenFolders
@@ -150,8 +142,6 @@ object SettingsStore {
             subtitleColour = this[K.subColour]?.toLongOrNull() ?: d.subtitleColour,
             subtitleBox = this[K.subBox] ?: d.subtitleBox,
             subtitleLift = this[K.subLift] ?: d.subtitleLift,
-            subtitlesOnline = this[K.subOnline] ?: d.subtitlesOnline,
-            subtitlesAuto = this[K.subAuto] ?: d.subtitlesAuto,
             showCameraClips = this[K.camera] ?: d.showCameraClips,
             showNomedia = this[K.nomedia] ?: d.showNomedia,
             hiddenFolders = this[K.hidden] ?: d.hiddenFolders,

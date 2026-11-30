@@ -56,7 +56,6 @@ import com.iwankurnia.video.core.data.SettingsStore
 import com.iwankurnia.video.core.ui.BottomScrim
 import com.iwankurnia.video.core.ui.PillButton
 import com.iwankurnia.video.core.ui.PillStyle
-import com.iwankurnia.video.core.ui.SwitchRow
 import com.iwankurnia.video.core.ui.TitleSpace
 import com.iwankurnia.video.nav.VideosRoute
 import com.iwankurnia.video.nav.WelcomeRoute
@@ -161,14 +160,6 @@ fun WelcomeScreen(nav: NavController) {
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 steps.forEachIndexed { i, s -> StepRow(i + 1, s) }
-            }
-
-            Box(Modifier.clip(RoundedCornerShape(24.dp)).background(cs.surfaceContainer)) {
-                SwitchRow(
-                    "Find subtitles online", settings.subtitlesOnline,
-                    { v -> scope.launch { SettingsStore.update(context) { it.copy(subtitlesOnline = v) } } },
-                    "Asks Podnapisi with the file's name when you search. No account, nothing else sent.",
-                )
             }
         }
         Box(Modifier.align(Alignment.BottomCenter)) {

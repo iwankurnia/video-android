@@ -133,8 +133,6 @@ fun SettingsScreen(nav: NavController) {
                 listOf(
                     { ListRow("Languages, in order", subtitle = SettingsWords.languages(s.subtitleLanguages)) },
                     { ListRow("Text style", subtitle = SettingsWords.textStyle(s.subtitleSize, s.subtitleColour, s.subtitleBox) + " · change it in the player") },
-                    { SwitchRow("Find subtitles online", s.subtitlesOnline, { v -> set { it.copy(subtitlesOnline = v) } }, "Podnapisi, no account; only the file name is sent") },
-                    { SwitchRow("Look online by itself", s.subtitlesAuto, { v -> set { it.copy(subtitlesAuto = v) } }, "When a video has none in your languages") },
                 ),
             )
         }
