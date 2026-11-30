@@ -92,16 +92,19 @@ private sealed interface Load {
 
 /** Breadcrumbs and counts for folder pages, kept apart from Compose so they can be tested. */
 object FolderText {
+    /** The first chip of every folder page: back to the Network tab (its id is null). */
+    const val NETWORK = "Network"
+
     /**
-     * The chips of a share folder: the share's name first (back to Network, [path] null), then
-     * the location's own folder ([rootName], at [root]) and every folder below it down to [path].
+     * The chips of a share folder: "Network" first (back to the tab, id null), then the share's
+     * name (its top, at [root]) and every folder below it down to [path].
      */
-    fun nasCrumbs(shareName: String, rootName: String, root: String, path: String): List<Pair<String?, String>> {
+    fun nasCrumbs(shareName: String, root: String, path: String): List<Pair<String?, String>> {
         val r = NasPaths.segments(root)
         val p = NasPaths.segments(path)
         val below = if (p.size >= r.size && p.subList(0, r.size) == r) p.drop(r.size) else p
         val base = if (p.size >= r.size && p.subList(0, r.size) == r) r else emptyList()
-        val out = mutableListOf<Pair<String?, String>>(null to shareName, NasPaths.normalise(base.joinToString("/")) to rootName)
+        val out = mutableListOf<Pair<String?, String>>(null to NETWORK, NasPaths.normalise(base.joinToString("/")) to shareName)
         below.forEachIndexed { i, name -> out += NasPaths.normalise((base + below.take(i + 1)).joinToString("/")) to name }
         return out
     }
@@ -222,12 +225,9 @@ fun NetworkFolderScreen(nav: NavController, route: NetworkFolderRoute) {
             item(key = "crumbs") {
                 val crumbs: List<Pair<String?, String>> = if (isShare) {
                     val s = share
-                    if (s == null) emptyList() else {
-                        val rootName = NasPaths.name(s.displayPath).ifEmpty { s.share.ifBlank { s.name } }
-                        FolderText.nasCrumbs(s.name, rootName, s.rootPath, objectId)
-                    }
+                    if (s == null) emptyList() else FolderText.nasCrumbs(s.name, s.rootPath, objectId)
                 } else {
-                    listOf<Pair<String?, String>>(ContentDirectory.ROOT to serverName) +
+                    listOf<Pair<String?, String>>(null to FolderText.NETWORK, ContentDirectory.ROOT to serverName) +
                         DlnaServers.crumbs(route.sourceId, objectId, title).map { it.first to it.second }
                 }
                 LazyRow(

@@ -49,7 +49,13 @@ object NetworkModule {
         NetworkWatch.onChange = { net ->
             scope.launch {
                 val wifiOnly = runCatching { SettingsStore.get(app).downloadsWifiOnly }.getOrDefault(true)
-                if (DownloadPolicy.verdict(net.connected, net.metered, wifiOnly) == DownloadPolicy.Verdict.GO) VideoDownloads.kick(app)
+                when (DownloadPolicy.verdict(net.connected, net.metered, wifiOnly)) {
+                    DownloadPolicy.Verdict.GO -> VideoDownloads.kick(app)
+                    // Mid-transfer on a metered network: stop the copy and wait for Wi-Fi.
+                    DownloadPolicy.Verdict.WAIT_FOR_WIFI -> VideoDownloads.waitForWifi()
+                    // The transfer fails over to "Waiting for a network" on its own.
+                    DownloadPolicy.Verdict.NO_NETWORK -> Unit
+                }
             }
         }
     }

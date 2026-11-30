@@ -75,14 +75,15 @@ class DownloadService : Service() {
             if (FilesShares.current().isEmpty()) runCatching { FilesShares.refresh(this) }
             while (!timedOut) {
                 val net = NetworkWatch.now(this)
-                val verdict = DownloadPolicy.verdict(net.connected, net.metered, SettingsStore.get(this).downloadsWifiOnly)
+                val wifiOnly = SettingsStore.get(this).downloadsWifiOnly
+                val verdict = DownloadPolicy.verdict(net.connected, net.metered, wifiOnly)
                 if (verdict != DownloadPolicy.Verdict.GO) {
                     VideoDownloads.waiting.value = DownloadPolicy.label(verdict)
                     break
                 }
                 VideoDownloads.waiting.value = null
                 val row = VideoDownloads.nextQueued() ?: break
-                transfer(row)
+                transfer(row, wifiOnly)
             }
         } finally {
             current = null
@@ -164,12 +165,16 @@ class DownloadService : Service() {
         }
     }
 
-    private fun transfer(row: DownloadRow) {
+    private fun transfer(row: DownloadRow, wifiOnly: Boolean) {
         val key = row.key
         val item = row.item
+        // Paused or removed since nextQueued(): that wins, nothing is copied (and no copy is made
+        // only to be deleted afterwards). A stop request is never cleared before this point.
+        if (VideoDownloads.apply(key, DlEvent.START) != DlState.RUNNING) {
+            VideoDownloads.stopRequests -= key
+            return
+        }
         current = row
-        VideoDownloads.stopRequests -= key
-        VideoDownloads.apply(key, DlEvent.START)
         val dir = VideoDownloads.dir(this)
         val sourceName = NasUri.parse(item.uri)?.second?.let(NasPaths::name) ?: item.uri
         val name = DownloadMachine.fileName(key, sourceName, item.mime)
@@ -232,8 +237,13 @@ class DownloadService : Service() {
             // Timed out: onTimeout already put it back in the queue.
             if (timedOut) return
             val bytes = if (part.isFile) part.length() else 0L
-            if (!NetworkWatch.now(this).connected) {
+            // The network went away or turned metered with "Only on Wi-Fi": back in the queue,
+            // waiting, not failed.
+            val net = NetworkWatch.now(this)
+            val verdict = DownloadPolicy.verdict(net.connected, net.metered, wifiOnly)
+            if (verdict != DownloadPolicy.Verdict.GO) {
                 VideoDownloads.apply(key, DlEvent.INTERRUPT) { put("bytes", bytes) }
+                VideoDownloads.waiting.value = DownloadPolicy.label(verdict)
             } else {
                 val message = e.message?.takeIf { it.isNotBlank() } ?: "Couldn't download ${item.title}."
                 VideoDownloads.apply(key, DlEvent.FAIL) {
@@ -241,6 +251,10 @@ class DownloadService : Service() {
                     put("bytes", bytes)
                 }
             }
+        } finally {
+            // This transfer is over: a stop asked for it was honoured or no longer matters, and
+            // must not stop the next run of the same video.
+            VideoDownloads.stopRequests -= key
         }
     }
 

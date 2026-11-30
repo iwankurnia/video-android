@@ -15,6 +15,7 @@ import com.iwankurnia.video.core.model.PlayItem
 import com.iwankurnia.video.core.model.SourceKind
 import com.iwankurnia.video.core.player.Downloads
 import com.iwankurnia.video.feature.network.DownloadService
+import com.iwankurnia.video.feature.network.nas.NasPaths
 import com.iwankurnia.video.feature.network.nas.NasUri
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -108,6 +109,7 @@ object VideoDownloads : Downloads {
                 if (f != null && f.isFile) {
                     byKey[r.key] = f
                     byUri[r.item.uri] = f
+                    mapSubtitles(r, f)
                 }
             }
             r.localPath?.let { keep += File(it).name }
@@ -136,6 +138,9 @@ object VideoDownloads : Downloads {
         !item.isLive && when (item.source) {
             SourceKind.NAS -> NasUri.isNas(item.uri)
             SourceKind.DLNA -> item.uri.startsWith("http://", true) || item.uri.startsWith("https://", true)
+            // A downloaded item whose copy was removed (from Continue watching, say) can come back.
+            SourceKind.DOWNLOAD -> localCopy(item.key) == null &&
+                (NasUri.isNas(item.uri) || item.uri.startsWith("http://", true) || item.uri.startsWith("https://", true))
             else -> false
         }
 
@@ -147,6 +152,7 @@ object VideoDownloads : Downloads {
                 db.beginTransaction()
                 try {
                     ok.forEach { item ->
+                        stopRequests -= item.key
                         apply(item.key, DlEvent.ENQUEUE, notify = false) {
                             put("item", json.encodeToString(PlayItem.serializer(), item))
                             if (item.sizeBytes > 0) put("total", item.sizeBytes)
@@ -217,7 +223,11 @@ object VideoDownloads : Downloads {
     fun resume(context: Context, keys: Collection<String>) {
         val app = context.applicationContext
         scope.launch {
-            keys.forEach { apply(it, DlEvent.RESUME) }
+            keys.forEach {
+                // A pause that never reached a transfer must not stop the next one.
+                stopRequests -= it
+                apply(it, DlEvent.RESUME)
+            }
             kick(app)
         }
     }
@@ -231,7 +241,7 @@ object VideoDownloads : Downloads {
                 stopRequests += k
                 val r = row(k)
                 byKey.remove(k)
-                r?.let { byUri.remove(it.item.uri) }
+                r?.let { byUri.remove(it.item.uri); it.item.subtitleUris.forEach { u -> byUri.remove(u) } }
                 val stem = DownloadMachine.hash(k)
                 dir.listFiles { f -> f.name.substringBefore('.') == stem }?.forEach { it.delete() }
                 live.value = live.value - k
@@ -241,6 +251,18 @@ object VideoDownloads : Downloads {
     }
 
     // ---- used by the service ----
+
+    /**
+     * The network turned metered with "Only on Wi-Fi" on: the copy running now stops (its part
+     * file kept) and goes back in the queue, shown as "Waiting for Wi-Fi".
+     */
+    fun waitForWifi() {
+        rows().filter { it.state == DlState.RUNNING }.forEach { r ->
+            stopRequests += r.key
+            apply(r.key, DlEvent.INTERRUPT)
+        }
+        waiting.value = DownloadPolicy.label(DownloadPolicy.Verdict.WAIT_FOR_WIFI)
+    }
 
     fun nextQueued(): DownloadRow? = query("state = 'QUEUED'", null, "updated_at, created_at LIMIT 1").firstOrNull()
 
@@ -274,6 +296,7 @@ object VideoDownloads : Downloads {
         }
         byKey[row.key] = file
         byUri[row.item.uri] = file
+        mapSubtitles(row, file)
         publish()
     }
 
@@ -323,17 +346,28 @@ object VideoDownloads : Downloads {
 
     /**
      * The finished copy as something to play: the ORIGINAL key (so resume and "watched" are shared
-     * with the streamed copy), the local file and its local subtitles.
+     * with the streamed copy) and the ORIGINAL nas:// or DLNA addresses for the video and its
+     * subtitles. The player's DataSource reads the local copies while they are there
+     * ([fileForUri]); once the download is removed the same item (in Continue watching, say)
+     * streams again instead of pointing at a deleted file.
      */
     fun playable(row: DownloadRow): PlayItem {
         val file = row.localPath?.let(::File)
         return row.item.copy(
-            uri = file?.let { Uri.fromFile(it).toString() } ?: row.item.uri,
             source = SourceKind.DOWNLOAD,
             subtitle = "Downloaded · ${sourceName(row.item)}",
-            subtitleUris = row.subtitlePaths.map { Uri.fromFile(File(it)).toString() }.ifEmpty { row.item.subtitleUris },
-            sizeBytes = file?.length() ?: row.item.sizeBytes,
+            sizeBytes = file?.takeIf { it.isFile }?.length() ?: row.item.sizeBytes,
         )
+    }
+
+    /** Routes the item's subtitle addresses to the copies saved beside [video] (same names as DownloadService gives them). */
+    private fun mapSubtitles(row: DownloadRow, video: File) {
+        val videoName = NasUri.parse(row.item.uri)?.second?.let(NasPaths::name) ?: row.item.uri
+        row.item.subtitleUris.forEachIndexed { i, uri ->
+            val subName = NasUri.parse(uri)?.second?.let(NasPaths::name) ?: uri.substringAfterLast('/').substringBefore('?')
+            val f = File(video.parentFile, DownloadMachine.subtitleFileName(video.name, videoName, subName, i))
+            if (f.isFile) byUri[uri] = f
+        }
     }
 
     /** "Home NAS" or "Living room NAS (DLNA)": the first part of the item's folder label. */

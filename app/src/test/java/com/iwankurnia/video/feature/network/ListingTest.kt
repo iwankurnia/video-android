@@ -58,10 +58,15 @@ class ListingTest {
 
     @Test fun crumbs() {
         assertEquals(
-            listOf(null to "Home NAS", "/Video" to "Video", "/Video/Concerts" to "Concerts", "/Video/Concerts/Live" to "Live"),
-            FolderText.nasCrumbs("Home NAS", "Video", "/Video", "/Video/Concerts/Live"),
+            listOf(null to "Network", "/Video" to "Home NAS", "/Video/Concerts" to "Concerts", "/Video/Concerts/Live" to "Live"),
+            FolderText.nasCrumbs("Home NAS", "/Video", "/Video/Concerts/Live"),
         )
-        assertEquals(listOf(null to "Home NAS", "/" to "media"), FolderText.nasCrumbs("Home NAS", "media", "/", "/"))
+        // A share at the server's top: the share's name once, then its folders.
+        assertEquals(
+            listOf(null to "Network", "/" to "Home NAS", "/Video" to "Video", "/Video/Concerts" to "Concerts"),
+            FolderText.nasCrumbs("Home NAS", "/", "/Video/Concerts"),
+        )
+        assertEquals(listOf(null to "Network", "/" to "Home NAS"), FolderText.nasCrumbs("Home NAS", "/", "/"))
         assertEquals("14 videos, 3 folders", FolderText.counts(14, 3))
         assertEquals("1 video", FolderText.counts(1, 0))
         assertEquals("Empty", FolderText.counts(0, 0))

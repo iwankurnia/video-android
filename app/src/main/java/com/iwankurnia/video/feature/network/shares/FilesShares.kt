@@ -20,6 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -78,7 +79,8 @@ object SharesRows {
             name = get("name").orEmpty().ifBlank { get("host").orEmpty() },
             protocol = protocol,
             host = get("host").orEmpty(),
-            port = get("port")?.toIntOrNull() ?: defaultPort(protocol, get("https") == "1"),
+            // 0 (or nothing) means the protocol's usual port.
+            port = get("port")?.toIntOrNull()?.takeIf { it in 1..65535 } ?: defaultPort(protocol, get("https") == "1"),
             share = get("share").orEmpty(),
             path = path,
             rootPath = root,
@@ -175,13 +177,20 @@ object FilesShares {
         }
     }
 
-    /** Checks every share's port at once (about 1.5 s at most) and publishes [online]. */
+    /**
+     * Checks every share's port at once and publishes each answer in [online] as it comes (a slow
+     * name lookup for one share never holds back the dots of the others).
+     */
     fun checkReachable() {
         val shares = current()
         if (shares.isEmpty()) return
         scope.launch {
-            val results = shares.map { s -> async { s.id to reachable(s.host, s.port) } }.awaitAll()
-            _online.value = _online.value + results
+            shares.map { s ->
+                async {
+                    val ok = reachable(s.host, s.port)
+                    _online.update { it + (s.id to ok) }
+                }
+            }.awaitAll()
         }
     }
 

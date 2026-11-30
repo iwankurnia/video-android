@@ -54,8 +54,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.iwankurnia.video.core.data.SettingsStore
 import com.iwankurnia.video.core.player.Playback
-import com.iwankurnia.video.core.ui.DockPadding
-import com.iwankurnia.video.core.ui.DockPaddingWithMini
+import com.iwankurnia.video.core.ui.rememberDockPadding
 import com.iwankurnia.video.core.ui.Group
 import com.iwankurnia.video.core.ui.ListRow
 import com.iwankurnia.video.core.ui.MainTab
@@ -98,7 +97,6 @@ fun NetworkScreen(nav: NavController) {
     val settings by SettingsStore.flow(context).collectAsState(initial = null)
     val ticks by VideoDownloads.ticks.collectAsState()
     val summary by produceState(0 to 0L, ticks) { value = withContext(Dispatchers.IO) { VideoDownloads.summary() } }
-    val now by Playback.nowPlaying.collectAsState()
     val discovery = settings?.dlnaDiscovery
     val access = rememberLocalNetworkAccess { ok ->
         if (ok) {
@@ -107,17 +105,17 @@ fun NetworkScreen(nav: NavController) {
         }
     }
 
-    LaunchedEffect(Unit) {
-        FilesShares.refresh(context)
-        FilesShares.checkReachable()
-    }
+    LaunchedEffect(Unit) { FilesShares.refresh(context) }
+    // Check again whenever the shares from Files change (they can arrive after the page opens).
+    val shareIds = (status as? SharesStatus.Ready)?.shares?.map { it.id }
+    LaunchedEffect(shareIds) { if (!shareIds.isNullOrEmpty()) FilesShares.checkReachable() }
     LaunchedEffect(discovery, access.granted) {
         if (discovery == true && access.granted) DlnaServers.search(context)
     }
 
     val list = rememberLazyListState()
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val bottom = if (now?.soundOnly == true) DockPaddingWithMini else DockPadding
+    val bottom = rememberDockPadding()
 
     Box(Modifier.fillMaxSize().background(cs.surface)) {
         LazyColumn(
@@ -306,11 +304,9 @@ private fun ShareRow(share: NasShare, reachable: Boolean?, onClick: () -> Unit) 
         subtitle = NetworkText.shareLine(share, reachable),
         leading = { RowIcon(protocolIcon(share.protocol)) },
         trailing = {
-            when (reachable) {
-                true -> Box(Modifier.size(10.dp).clip(CircleShape).background(Online).semantics { contentDescription = "Online" })
-                false -> Box(Modifier.size(10.dp).border(2.dp, cs.outline, CircleShape).semantics { contentDescription = "Offline" })
-                null -> {}
-            }
+            // Green once the quick check reached it; an outlined grey dot until then or when it didn't.
+            if (reachable == true) Box(Modifier.size(10.dp).clip(CircleShape).background(Online).semantics { contentDescription = "Online" })
+            else Box(Modifier.size(10.dp).border(2.dp, cs.outline, CircleShape).semantics { contentDescription = if (reachable == false) "Offline" else "Checking" })
         },
         // A share that can't be reached still opens: the folder page says what went wrong.
         onClick = onClick,
