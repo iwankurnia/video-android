@@ -11,3 +11,5 @@ captures/
 dist/
 local.properties
 test-media/out/
+test-media/out-nas/
+test-media/out-streams/
