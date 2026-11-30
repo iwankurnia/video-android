@@ -48,7 +48,15 @@ data class Channel(
     /** The guide channel id this channel matched (lower-cased), or empty. */
     val guideId: String,
     val headers: Map<String, String>,
+    /** The list's #EXTINF duration in seconds; -1 (or 0) for a live channel or when unknown. */
+    val durationSec: Int = -1,
 ) {
+    /** A link the user added on its own ("One link"), not a channel read from a list. */
+    val isOneLink: Boolean get() = key.startsWith(ChannelItems.LINK_KEY_PREFIX)
+
+    /** Live (no seeking, speed or resume) unless the list gives a length or the link is a plain file. */
+    val isLive: Boolean get() = ChannelItems.isLive(url, durationSec, isOneLink)
+
     /** The number shown on the row: tvg-chno, else its place in the list. */
     val shownNumber: Int get() = number ?: (pos + 1)
 }
@@ -102,6 +110,27 @@ object RefreshRules {
 object ChannelItems {
     fun key(listId: Long, channelKey: String) = "ch:$listId/$channelKey"
 
+    /** Keys of the user's own links ("One link") start with this. */
+    const val LINK_KEY_PREFIX = "link-"
+
+    private val liveSchemes = setOf("rtsp", "rtsps", "rtmp", "rtmps", "rtp", "udp", "mms", "mmsh", "srt")
+    private val fileExtensions = setOf("mp4", "m4v", "mkv", "webm", "mov", "avi", "wmv", "flv", "ts", "m2ts", "mts", "3gp", "mpg", "mpeg", "ogv")
+
+    /**
+     * Whether a channel is live. A list entry is live when its #EXTINF duration is 0 or less (the
+     * usual -1). A "One link" entry is decided by the link: a stream (.m3u8, .mpd, rtsp://,
+     * udp://…) is live, a plain file (.mp4, .mkv…) is not; anything else stays live.
+     */
+    fun isLive(url: String, durationSec: Int, oneLink: Boolean): Boolean {
+        if (!oneLink) return durationSec <= 0
+        val u = url.trim()
+        val scheme = u.substringBefore("://", "").lowercase()
+        if (scheme in liveSchemes) return true
+        val path = u.substringBefore('?').substringBefore('#').substringAfter("://").substringAfter('/', "")
+        val ext = path.substringAfterLast('/').substringAfterLast('.', "").lowercase()
+        return ext !in fileExtensions
+    }
+
     /** "ch:3/bbc.one" → (3, "bbc.one"). */
     fun parseKey(key: String): Pair<Long, String>? {
         if (!key.startsWith("ch:")) return null
@@ -118,7 +147,8 @@ object ChannelItems {
         title = ch.name,
         subtitle = if (now.isNullOrBlank()) listName else "$listName · Now: $now",
         source = SourceKind.STREAM,
-        isLive = true,
+        durationMs = if (!ch.isLive && ch.durationSec > 0) ch.durationSec * 1000L else 0L,
+        isLive = ch.isLive,
         mime = mimeFor(ch.url),
         headers = ch.headers,
         folderLabel = if (ch.group.isBlank()) listName else "$listName · ${ch.group}",

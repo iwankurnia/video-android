@@ -49,8 +49,7 @@ import com.iwankurnia.video.core.model.PlayItem
 import com.iwankurnia.video.core.model.ResumePoint
 import com.iwankurnia.video.core.player.Playback
 import com.iwankurnia.video.core.ui.ChoicePill
-import com.iwankurnia.video.core.ui.DockPadding
-import com.iwankurnia.video.core.ui.DockPaddingWithMini
+import com.iwankurnia.video.core.ui.rememberDockPadding
 import com.iwankurnia.video.core.ui.EmptyState
 import com.iwankurnia.video.core.ui.MainTab
 import com.iwankurnia.video.core.ui.NoteCard
@@ -68,10 +67,9 @@ import kotlinx.coroutines.launch
 
 /** Bottom padding for a tab page: room for the dock, and for the mini player while sound plays. */
 @Composable
-fun tabBottomPadding(): androidx.compose.ui.unit.Dp {
-    val now by Playback.nowPlaying.collectAsState()
-    return (if (now?.soundOnly == true) DockPaddingWithMini else DockPadding) + 20.dp
-}
+fun tabBottomPadding(): androidx.compose.ui.unit.Dp =
+    // pagePadding adds the navigation bar itself.
+    rememberDockPadding(withNavigationBar = false) + 20.dp
 
 /**
  * The Videos tab (Main board): title and counts, Continue watching from every source, then All

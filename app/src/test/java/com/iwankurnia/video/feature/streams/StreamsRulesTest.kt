@@ -28,8 +28,8 @@ class StreamsRulesTest {
     private fun channel(
         key: String = "kota24.id", name: String = "Kota News 24", url: String = "http://x/live/kota24.m3u8",
         group: String = "News", number: Int? = null, pos: Int = 0, headers: Map<String, String> = emptyMap(),
-        tvgId: String = "kota24.id", tvgName: String = "", guideId: String = "",
-    ) = Channel(3, pos, key, name, url, "", group, number, tvgId, tvgName, guideId, headers)
+        tvgId: String = "kota24.id", tvgName: String = "", guideId: String = "", durationSec: Int = -1,
+    ) = Channel(3, pos, key, name, url, "", group, number, tvgId, tvgName, guideId, headers, durationSec)
 
     // Refresh rules
 
@@ -198,5 +198,30 @@ class StreamsRulesTest {
     @Test fun `the colour pair is the same for the same name`() {
         assertEquals(LogoFallback.pair("Kota News 24"), LogoFallback.pair(" kota news 24 "))
         assertTrue(LogoFallback.pair("x") in LogoFallback.PAIRS)
+    }
+
+    // Live or not
+
+    @Test fun listEntriesAreLiveUnlessTheyHaveALength() {
+        assertTrue(channel().isLive)
+        assertTrue(channel(durationSec = 0).isLive)
+        val film = ChannelItems.toPlayItem(channel(url = "http://x/films/night.mp4", durationSec = 5400), "Films", null)
+        assertFalse(film.isLive)
+        assertEquals(5_400_000L, film.durationMs)
+        val tv = ChannelItems.toPlayItem(channel(), "Home IPTV", null)
+        assertTrue(tv.isLive)
+        assertEquals(0L, tv.durationMs)
+    }
+
+    @Test fun oneLinkIsDecidedByTheLink() {
+        fun link(url: String) = channel(key = ChannelItems.LINK_KEY_PREFIX + "1", url = url)
+        assertTrue(link("http://x/live/kota24.m3u8").isLive)
+        assertTrue(link("https://x/manifest.mpd?token=1").isLive)
+        assertTrue(link("rtsp://camera.local/stream1").isLive)
+        assertTrue(link("udp://239.0.0.1:1234").isLive)
+        assertTrue(link("http://x/stream").isLive)
+        assertFalse(link("http://nas.local/films/night.mp4").isLive)
+        assertFalse(link("https://x/clip.MKV?dl=1").isLive)
+        assertFalse(ChannelItems.toPlayItem(link("http://x/a.webm"), "My links", null).isLive)
     }
 }

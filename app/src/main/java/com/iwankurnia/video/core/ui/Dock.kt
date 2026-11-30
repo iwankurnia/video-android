@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -37,6 +40,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.iwankurnia.video.core.player.Playback
@@ -50,6 +54,18 @@ enum class MainTab(val label: String) { VIDEOS("Videos"), FOLDERS("Folders"), NE
 /** Space a scrolling list leaves free under the dock (tabs only / with the sound-only mini player). */
 val DockPadding = 150.dp
 val DockPaddingWithMini = 226.dp
+
+/**
+ * What a tab page's list leaves free at the bottom right now: [DockPaddingWithMini] while the
+ * sound-only mini player shows in the dock, else [DockPadding]; plus the navigation bar when
+ * [withNavigationBar] (pass false when the page's padding already counts it).
+ */
+@Composable
+fun rememberDockPadding(withNavigationBar: Boolean = true): Dp {
+    val now by Playback.nowPlaying.collectAsState()
+    val dock = if (now?.soundOnly == true) DockPaddingWithMini else DockPadding
+    return if (withNavigationBar) dock + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() else dock
+}
 
 /**
  * Bottom of every tab page (Dock board): a fade, the sound-only mini player when a video plays in

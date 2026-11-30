@@ -65,8 +65,7 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import com.iwankurnia.video.core.player.Playback
 import com.iwankurnia.video.core.ui.ChoicePill
-import com.iwankurnia.video.core.ui.DockPadding
-import com.iwankurnia.video.core.ui.DockPaddingWithMini
+import com.iwankurnia.video.core.ui.rememberDockPadding
 import com.iwankurnia.video.core.ui.EmptyState
 import com.iwankurnia.video.core.ui.ListRow
 import com.iwankurnia.video.core.ui.MainTab
@@ -106,7 +105,6 @@ fun StreamsScreen(nav: NavController, entry: NavBackStackEntry) {
     val scope = rememberCoroutineScope()
     val tick by Streams.ticks.collectAsState()
     val refreshing by Streams.refreshing.collectAsState()
-    val nowPlaying by Playback.nowPlaying.collectAsState()
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) {
         Streams.refreshDue()
@@ -153,14 +151,14 @@ fun StreamsScreen(nav: NavController, entry: NavBackStackEntry) {
     val total = all.sumOf { it.count }
     val subtitle = when {
         lists == null -> " "
-        all.isEmpty() -> "Only lists and links you add"
+        all.isEmpty() -> "No lists yet"
         else -> "${channelsLabel(total)} from ${if (all.size == 1) "1 list" else "${all.size} lists"} you added"
     }
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = if (nowPlaying?.soundOnly == true) DockPaddingWithMini else DockPadding),
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = rememberDockPadding()),
                     ) {
             // No list-wide spacing: grouped rows sit 2 dp apart, sections 16 dp (TitleSpace.GAP).
             item(key = "head") {

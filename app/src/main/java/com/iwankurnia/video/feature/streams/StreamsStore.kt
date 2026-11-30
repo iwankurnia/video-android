@@ -34,7 +34,7 @@ import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLException
 
 /** The streams track's own SQLite file (lists, channels, favourites, the next 24 h of guide). */
-private class StreamsDb(context: Context) : SQLiteOpenHelper(context, "streams.db", null, 1) {
+private class StreamsDb(context: Context) : SQLiteOpenHelper(context, "streams.db", null, 2) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
             """CREATE TABLE lists(
@@ -65,6 +65,7 @@ private class StreamsDb(context: Context) : SQLiteOpenHelper(context, "streams.d
                 tvg_name TEXT NOT NULL DEFAULT '',
                 guide_id TEXT NOT NULL DEFAULT '',
                 headers TEXT NOT NULL DEFAULT '',
+                duration INTEGER NOT NULL DEFAULT -1,
                 PRIMARY KEY(list_id, ckey)
             )""",
         )
@@ -74,7 +75,11 @@ private class StreamsDb(context: Context) : SQLiteOpenHelper(context, "streams.d
         db.execSQL("CREATE INDEX guide_lookup ON guide(list_id, guide_id, start_ms)")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        // 2: the #EXTINF duration, so films in a list are not taken for live channels. Lists
+        // read before it count as live until they are refreshed.
+        if (oldVersion < 2) db.execSQL("ALTER TABLE channels ADD COLUMN duration INTEGER NOT NULL DEFAULT -1")
+    }
 }
 
 /**
@@ -133,13 +138,14 @@ object Streams {
         addedAt = c.getLong(7), refreshedAt = c.getLong(8), guideAt = c.getLong(9), error = c.getString(10), count = c.getInt(11),
     )
 
-    private const val CH_COLS = "list_id, pos, ckey, name, url, logo, grp, number, tvg_id, tvg_name, guide_id, headers"
+    private const val CH_COLS = "list_id, pos, ckey, name, url, logo, grp, number, tvg_id, tvg_name, guide_id, headers, duration"
 
     private fun channelFrom(c: Cursor) = Channel(
         listId = c.getLong(0), pos = c.getInt(1), key = c.getString(2), name = c.getString(3), url = c.getString(4),
         logo = c.getString(5), group = c.getString(6), number = if (c.isNull(7)) null else c.getInt(7),
         tvgId = c.getString(8), tvgName = c.getString(9), guideId = c.getString(10),
         headers = c.getString(11).takeIf { it.isNotBlank() }?.let { runCatching { json.decodeFromString(headersJson, it) }.getOrNull() } ?: emptyMap(),
+        durationSec = c.getInt(12),
     )
 
     fun channels(listId: Long): List<Channel> =
@@ -232,7 +238,7 @@ object Streams {
             ?: insertList("My links", ListKind.LINKS, "", "", false, emptyList())
         val pos = w.rawQuery("SELECT COALESCE(MAX(pos), -1) + 1 FROM channels WHERE list_id = ?", arrayOf(listId.toString())).use { c -> if (c.moveToFirst()) c.getInt(0) else 0 }
         w.insert("channels", null, ContentValues().apply {
-            put("list_id", listId); put("pos", pos); put("ckey", "link-" + System.currentTimeMillis())
+            put("list_id", listId); put("pos", pos); put("ckey", ChannelItems.LINK_KEY_PREFIX + System.currentTimeMillis())
             put("name", name); put("url", url.trim())
         })
         w.update("lists", ContentValues().apply { put("refreshed_at", System.currentTimeMillis()) }, "id = ?", arrayOf(listId.toString()))
@@ -335,7 +341,7 @@ object Streams {
         try {
             w.delete("channels", "list_id = ?", arrayOf(listId.toString()))
             val st = w.compileStatement(
-                "INSERT OR REPLACE INTO channels($CH_COLS) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT OR REPLACE INTO channels($CH_COLS) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             )
             entries.forEachIndexed { i, e ->
                 st.clearBindings()
@@ -344,6 +350,7 @@ object Streams {
                 if (e.number != null) st.bindLong(8, e.number.toLong()) else st.bindNull(8)
                 st.bindString(9, e.tvgId); st.bindString(10, e.tvgName); st.bindString(11, guideIds[keys[i]].orEmpty())
                 st.bindString(12, if (e.headers.isEmpty()) "" else json.encodeToString(headersJson, e.headers))
+                st.bindLong(13, e.durationSec.toLong())
                 st.executeInsert()
             }
             w.setTransactionSuccessful()
