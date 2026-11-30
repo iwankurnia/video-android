@@ -1,5 +1,6 @@
 package com.iwankurnia.video.feature.player
 
+import com.iwankurnia.video.core.ui.Resolution
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToLong
@@ -427,8 +428,8 @@ object AudioNames {
         else -> mime.substringAfter('/').uppercase(Locale.ROOT)
     }
 
-    /** "1080p" from a frame height. */
-    fun resolution(height: Int): String = if (height > 0) "${height}p" else ""
+    /** "1080p" from a frame size: the SHORT side, so an upright 1080 × 1920 clip is 1080p; "4K" from 2160/3840. */
+    fun resolution(width: Int, height: Int): String = Resolution.label(width, height)
 }
 
 // ---- Live line ----

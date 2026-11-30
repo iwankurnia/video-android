@@ -45,6 +45,10 @@ class VideoFilesTest {
         assertEquals("MP4 · 720p", VideoFiles.metaLine("mp4", "1280x720", 0, false))
         assertEquals("4K", VideoFiles.resolutionLabel("3840x2160"))
         assertEquals("1080p", VideoFiles.resolutionLabel("1080x1920"))
+        assertEquals("4K", VideoFiles.resolutionLabel("3840x1600"))
+        assertEquals("1440p", VideoFiles.resolutionLabel("2560x1440"))
+        // Not 4K: neither 2160 on the short side nor 3840 on the long one.
+        assertEquals("2000p", VideoFiles.resolutionLabel("3800x2000"))
         assertNull(VideoFiles.resolutionLabel("unknown"))
         assertEquals("MKV", VideoFiles.formatOfMime("video/x-matroska"))
         assertNull(VideoFiles.formatOfMime("application/octet-stream"))

@@ -1,5 +1,6 @@
 package com.iwankurnia.video.feature.network.browse
 
+import com.iwankurnia.video.core.ui.Resolution
 import com.iwankurnia.video.core.ui.formatBytes
 import java.util.Locale
 
@@ -103,13 +104,7 @@ object VideoFiles {
     fun resolutionLabel(resolution: String?): String? {
         val r = resolution?.lowercase(Locale.ROOT)?.split('x')?.mapNotNull { it.trim().toIntOrNull() } ?: return null
         if (r.size != 2) return null
-        val short = minOf(r[0], r[1])
-        val long = maxOf(r[0], r[1])
-        return when {
-            short >= 2000 || long >= 3800 -> "4K"
-            short <= 0 -> null
-            else -> "${short}p"
-        }
+        return Resolution.label(r[0], r[1]).ifEmpty { null }
     }
 
     /** "MKV · 1080p · 1.4 GB · subtitles": the bits that are known, in that order. */

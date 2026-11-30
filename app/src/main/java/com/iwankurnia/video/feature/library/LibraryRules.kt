@@ -1,5 +1,6 @@
 package com.iwankurnia.video.feature.library
 
+import com.iwankurnia.video.core.ui.Resolution
 import com.iwankurnia.video.core.data.VideoSort
 import com.iwankurnia.video.core.model.LocalVideo
 import java.util.Locale
@@ -218,8 +219,8 @@ object LibraryRules {
         return words.all { it in hay }
     }
 
-    /** At least 4K on its short side (upright or wide), or marked HDR by the phone. */
-    fun isUhdOrHdr(v: LocalVideo, hdr: Boolean): Boolean = hdr || minOf(v.width, v.height) >= 2160
+    /** 4K (2160 on the short side or 3840 on the long one, upright or wide), or marked HDR by the phone. */
+    fun isUhdOrHdr(v: LocalVideo, hdr: Boolean): Boolean = hdr || Resolution.is4k(v.width, v.height)
 
     fun lookFor(v: LocalVideo, what: LookFor, watched: Boolean, everStarted: Boolean, hdr: Boolean): Boolean = when (what) {
         LookFor.NOT_WATCHED -> !watched && !everStarted
@@ -255,11 +256,11 @@ object LibraryRules {
         return if (ext.isNotEmpty() && !clean.endsWith(ext, ignoreCase = true)) clean + ext else clean
     }
 
-    /** "Picture" tag for a list line: "4K", "1080p", "720p", or "" for small ones. */
+    /** "Picture" tag for a list line: "4K", "1080p", "720p", or "" for small ones (by the SHORT side). */
     fun resolutionTag(width: Int, height: Int): String {
         val short = minOf(width, height)
         return when {
-            short >= 2160 -> "4K"
+            Resolution.is4k(width, height) -> "4K"
             short >= 1440 -> "1440p"
             short >= 1080 -> "1080p"
             short >= 720 -> "720p"

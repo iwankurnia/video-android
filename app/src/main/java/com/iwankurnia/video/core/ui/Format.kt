@@ -58,3 +58,20 @@ fun formatDuration(ms: Long): String {
 private fun startOfDay(c: Calendar): Long = (c.clone() as Calendar).apply {
     set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
 }.timeInMillis
+
+/**
+ * A video's size in words. The "p" number is its SHORTER side, so an upright 1080 × 1920 clip is
+ * 1080p, not 1920p; 4K is 2160 on the short side or 3840 on the long one (wide films such as
+ * 3840 × 1600 are 4K too). Every list, Details, the player and the "4K and HDR" search use this.
+ */
+object Resolution {
+    fun is4k(width: Int, height: Int): Boolean =
+        width > 0 && height > 0 && (minOf(width, height) >= 2160 || maxOf(width, height) >= 3840)
+
+    /** "4K", "1080p", "720p", "480p"; "" when the size isn't known. */
+    fun label(width: Int, height: Int): String = when {
+        width <= 0 || height <= 0 -> ""
+        is4k(width, height) -> "4K"
+        else -> "${minOf(width, height)}p"
+    }
+}

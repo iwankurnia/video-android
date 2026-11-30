@@ -188,6 +188,10 @@ class LibraryRulesTest {
         assertTrue(LibraryRules.lookFor(v(3, w = 3840, h = 2160), LookFor.UHD_HDR, false, false, false))
         assertTrue(LibraryRules.lookFor(v(3, w = 2160, h = 3840), LookFor.UHD_HDR, false, false, false))
         assertFalse(LibraryRules.lookFor(v(3), LookFor.UHD_HDR, false, false, false))
+        // Wide films: 3840 on the long side is 4K even when the short side is under 2160.
+        assertTrue(LibraryRules.lookFor(v(3, w = 3840, h = 1600), LookFor.UHD_HDR, false, false, false))
+        // An upright 1080p clip is 1920 tall but not 4K.
+        assertFalse(LibraryRules.lookFor(v(3, w = 1080, h = 1920), LookFor.UHD_HDR, false, false, false))
         assertTrue(LibraryRules.lookFor(v(3), LookFor.UHD_HDR, false, false, hdr = true))
     }
 
@@ -219,6 +223,9 @@ class LibraryRulesTest {
     @Test fun resolutionAndTimeLeft() {
         assertEquals("4K", LibraryRules.resolutionTag(3840, 2160))
         assertEquals("1080p", LibraryRules.resolutionTag(1080, 1920))
+        assertEquals("4K", LibraryRules.resolutionTag(2160, 3840))
+        assertEquals("4K", LibraryRules.resolutionTag(3840, 1600))
+        assertEquals("1440p", LibraryRules.resolutionTag(1440, 2560))
         assertEquals("", LibraryRules.resolutionTag(640, 360))
         assertEquals("38 min left", LibraryRules.leftLabel(38 * 60_000L + 5000))
         assertEquals("1 h 12 min left", LibraryRules.leftLabel(72 * 60_000L))

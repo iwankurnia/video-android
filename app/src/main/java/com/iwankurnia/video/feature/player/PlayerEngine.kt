@@ -525,7 +525,7 @@ object PlayerEngine {
         val p = player
         val v = p?.videoFormat
         val a = p?.audioFormat
-        val video = listOf(AudioNames.videoCodec(v?.sampleMimeType), AudioNames.resolution(v?.height ?: 0)).filter { it.isNotEmpty() }.joinToString(" ")
+        val video = listOf(AudioNames.videoCodec(v?.sampleMimeType), AudioNames.resolution(v?.width ?: 0, v?.height ?: 0)).filter { it.isNotEmpty() }.joinToString(" ")
         val audio = listOf(AudioNames.channels(a?.channelCount ?: 0), AudioNames.codec(a?.sampleMimeType)).filter { it.isNotEmpty() }.joinToString(" ")
         return listOf(video, audio).filter { it.isNotEmpty() }.joinToString(" · ")
     }

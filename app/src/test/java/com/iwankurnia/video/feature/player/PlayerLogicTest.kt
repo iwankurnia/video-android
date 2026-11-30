@@ -322,7 +322,11 @@ class AudioAndLiveTest {
         assertEquals("AC-3", AudioNames.codec("audio/ac3"))
         assertEquals("AAC", AudioNames.codec("audio/mp4a-latm"))
         assertEquals("HEVC", AudioNames.videoCodec("video/hevc"))
-        assertEquals("1080p", AudioNames.resolution(1080))
+        assertEquals("1080p", AudioNames.resolution(1920, 1080))
+        // Upright clips go by their short side: 1080 × 1920 is 1080p, not 1920p.
+        assertEquals("1080p", AudioNames.resolution(1080, 1920))
+        assertEquals("4K", AudioNames.resolution(2160, 3840))
+        assertEquals("", AudioNames.resolution(0, 0))
     }
 
     @Test fun liveLineSplits() {
