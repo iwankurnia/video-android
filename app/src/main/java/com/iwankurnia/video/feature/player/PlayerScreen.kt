@@ -373,7 +373,7 @@ fun PlayerScreen(activity: PlayerActivity) {
             // ---- Overlays ----
             when (val o = overlay) {
                 is Overlay.Seek -> SeekOverlay(o, previewFrame, previewer.supports(item?.uri), e.durationMs, e.bufferedMs)
-                is Overlay.Level -> LevelOverlay(o, n)
+                is Overlay.Level -> LevelOverlay(o, n, portrait)
                 null -> {}
             }
             flash?.let { (side, secs) ->
@@ -396,7 +396,7 @@ fun PlayerScreen(activity: PlayerActivity) {
                     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                         Text(
                             "Touches and gestures are off",
-                            fontSize = 13.sp, color = PlayerColours.muted,
+                            fontSize = 13.sp, color = PlayerColours.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.align(Alignment.TopCenter).padding(top = 24.dp).clip(RoundedCornerShape(16.dp)).background(PlayerColours.glass).padding(horizontal = 14.dp, vertical = 6.dp),
                         )
                         Surface(
@@ -428,8 +428,8 @@ fun PlayerScreen(activity: PlayerActivity) {
 
             activity.note?.let { msg ->
                 Text(
-                    msg, fontSize = 14.sp, color = PlayerColours.text, fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(top = 24.dp)
+                    msg, fontSize = 14.sp, color = PlayerColours.text, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(start = 24.dp, end = 24.dp, top = 24.dp)
                         .clip(CircleShape).background(PlayerColours.glass).padding(horizontal = 18.dp, vertical = 10.dp),
                 )
             }
@@ -479,7 +479,7 @@ private fun LandscapeChrome(
         ) {
             GlassCircle(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Close player", { activity.closePlayer() })
             Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
-                Text(item.title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = PlayerColours.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(item.title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = PlayerColours.text, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                 if (sourceLine.isNotBlank()) Text(sourceLine, fontSize = 12.sp, color = PlayerColours.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             GlassCircle(Icons.Rounded.Subtitles, "Subtitles and audio", { onSheet(PlayerSheet.TRACKS) }, on = e.textOn)
@@ -586,16 +586,27 @@ private fun PortraitChrome(activity: PlayerActivity, onMenu: () -> Unit, onTouch
     val live = item.isLive
     val n = e.settings.doubleTapSeconds.coerceIn(5, 60)
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-        Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp).height(56.dp)) {
+        BoxWithConstraints(Modifier.align(Alignment.TopCenter).fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp).heightIn(min = PILL_HEIGHT)) {
             GlassCircle(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Close player", { activity.closePlayer() }, Modifier.align(Alignment.CenterStart))
+            // The title pill sits in the TRUE centre, Back and ⋮ on the edges: it may only use the
+            // width between them (the same on both sides), so a long name never runs under them.
+            // It grows with the phone's font size instead of squeezing two lines into a fixed height.
+            val room = (maxWidth - (PILL_HEIGHT + 8.dp) * 2).coerceAtLeast(0.dp)
             Column(
-                Modifier.align(Alignment.Center).widthIn(max = 220.dp).heightIn(min = 56.dp).clip(RoundedCornerShape(28.dp)).background(PlayerColours.glass).padding(horizontal = 20.dp, vertical = 6.dp),
+                Modifier.align(Alignment.Center).widthIn(max = room).heightIn(min = PILL_HEIGHT).clip(CircleShape).background(PlayerColours.glass)
+                    .padding(horizontal = 20.dp, vertical = 5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text(item.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = PlayerColours.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // A long name keeps both ends, so the extension still shows.
+                Text(
+                    item.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = PlayerColours.text,
+                    maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+                )
                 val sub = item.subtitle.ifBlank { item.folderLabel }
-                if (sub.isNotBlank()) Text(sub, fontSize = 12.sp, color = PlayerColours.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (sub.isNotBlank()) {
+                    Text(sub, style = MaterialTheme.typography.bodySmall, color = PlayerColours.text.copy(alpha = 0.78f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
             GlassCircle(Icons.Rounded.MoreVert, "More player options", onMenu, Modifier.align(Alignment.CenterEnd))
         }
@@ -669,40 +680,56 @@ private fun SeekOverlay(o: Overlay.Seek, frame: Bitmap?, framesPossible: Boolean
 }
 
 @Composable
-private fun LevelOverlay(o: Overlay.Level, n: Int) {
+private fun LevelOverlay(o: Overlay.Level, n: Int, portrait: Boolean) {
+    val left = o.brightness
+    // The hint is one short line beside the level, never wrapping onto the black band around the
+    // picture; upright there is only room for the other side's gesture.
+    val other = if (left) "Right side: volume." else "Left side: brightness."
+    val hint = if (portrait) other else "$other Double-tap a side: $n s."
+    Row(
+        Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = if (portrait) 20.dp else 40.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        if (left) {
+            LevelBar(o)
+            LevelText(o.value)
+            LevelHint(hint, Modifier.weight(1f), TextAlign.End)
+        } else {
+            LevelHint(hint, Modifier.weight(1f), TextAlign.Start)
+            LevelText(o.value)
+            LevelBar(o)
+        }
+    }
+}
+
+@Composable
+private fun LevelBar(o: Overlay.Level) {
     val cs = MaterialTheme.colorScheme
     val left = o.brightness
-    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(horizontal = 40.dp)) {
-        Row(
-            Modifier.align(if (left) Alignment.CenterStart else Alignment.CenterEnd),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            if (!left) LevelText(o.value)
-            Box(
-                Modifier.size(64.dp, 240.dp).clip(RoundedCornerShape(32.dp)).background(PlayerColours.glass)
-                    .semantics { contentDescription = (if (left) "Brightness " else "Volume ") + "${(o.value * 100).toInt()} percent" },
-            ) {
-                Box(
-                    Modifier.align(Alignment.BottomCenter).padding(6.dp).fillMaxWidth()
-                        .height(((240 - 12) * o.value).dp.coerceAtLeast(52.dp))
-                        .clip(RoundedCornerShape(26.dp)).background(cs.primary),
-                )
-                Icon(
-                    if (left) Icons.Rounded.WbSunny else if (o.value <= 0.001f) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
-                    null, tint = cs.onPrimary,
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 19.dp).size(26.dp),
-                )
-            }
-            if (left) LevelText(o.value)
-        }
-        Text(
-            if (left) "Right side: volume.\nAcross: seek with frames.\nDouble-tap a side: $n s."
-            else "Left side: brightness.\nAcross: seek with frames.\nDouble-tap a side: $n s.",
-            fontSize = 13.sp, lineHeight = 18.sp, color = PlayerColours.muted, textAlign = if (left) TextAlign.End else TextAlign.Start,
-            modifier = Modifier.align(if (left) Alignment.CenterEnd else Alignment.CenterStart).width(170.dp),
+    Box(
+        Modifier.size(64.dp, 240.dp).clip(RoundedCornerShape(32.dp)).background(PlayerColours.glass)
+            .semantics { contentDescription = (if (left) "Brightness " else "Volume ") + "${(o.value * 100).toInt()} percent" },
+    ) {
+        Box(
+            Modifier.align(Alignment.BottomCenter).padding(6.dp).fillMaxWidth()
+                .height(((240 - 12) * o.value).dp.coerceAtLeast(52.dp))
+                .clip(RoundedCornerShape(26.dp)).background(cs.primary),
+        )
+        Icon(
+            if (left) Icons.Rounded.WbSunny else if (o.value <= 0.001f) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
+            null, tint = cs.onPrimary,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 19.dp).size(26.dp),
         )
     }
+}
+
+@Composable
+private fun LevelHint(text: String, modifier: Modifier, align: TextAlign) {
+    Text(
+        text, modifier, fontSize = 13.sp, color = PlayerColours.muted, textAlign = align,
+        maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+    )
 }
 
 @Composable

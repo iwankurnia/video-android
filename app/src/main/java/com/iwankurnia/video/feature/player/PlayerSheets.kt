@@ -175,13 +175,15 @@ private fun ColumnScope.TracksSheet(activity: PlayerActivity) {
         }
         else -> {
             PanelLabel("Text size")
-            GlassPill(color = PlayerColours.chip) {
-                listOf("Small", "Normal", "Large", "Huge").forEachIndexed { i, t ->
-                    PillItem(t, { scope.launch { SettingsStore.update(context) { it.copy(subtitleSize = i) } } }, on = s.subtitleSize == i)
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                GlassPill(color = PlayerColours.chip) {
+                    listOf("Small", "Normal", "Large", "Huge").forEachIndexed { i, t ->
+                        PillItem(t, { scope.launch { SettingsStore.update(context) { it.copy(subtitleSize = i) } } }, on = s.subtitleSize == i)
+                    }
                 }
             }
             PanelLabel("Colour")
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)) {
                 SUBTITLE_COLOURS.forEach { (name, argb) ->
                     val on = s.subtitleColour == argb
                     Box(
@@ -233,18 +235,23 @@ private fun ColumnScope.MenuSheet(activity: PlayerActivity, portrait: Boolean, o
         }
     }
     PanelLabel(e.sleepMinutesLeft?.let { "Sleep timer · $it min left" } ?: "Sleep timer")
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SleepChoice.entries.forEach { c ->
-            if (c == SleepChoice.END && live) return@forEach
-            SheetChip(c.label, e.sleep == c) { e.changeSleep(c) }
+    // Centred while it fits; scrolls sideways when it doesn't.
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SleepChoice.entries.forEach { c ->
+                if (c == SleepChoice.END && live) return@forEach
+                SheetChip(c.label, e.sleep == c) { e.changeSleep(c) }
+            }
         }
     }
     if (!live) {
         PanelLabel("Repeat")
-        GlassPill(color = PlayerColours.chip) {
-            RepeatChoice.entries.forEach { r ->
-                if (r == RepeatChoice.ALL && e.items.size <= 1) return@forEach
-                PillItem(r.label, { e.changeRepeat(r) }, on = e.repeat == r)
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            GlassPill(color = PlayerColours.chip) {
+                RepeatChoice.entries.forEach { r ->
+                    if (r == RepeatChoice.ALL && e.items.size <= 1) return@forEach
+                    PillItem(r.label, { e.changeRepeat(r) }, on = e.repeat == r)
+                }
             }
         }
         if (e.repeat == RepeatChoice.AB) {
