@@ -170,7 +170,7 @@ fun NetworkFolderScreen(nav: NavController, route: NetworkFolderRoute) {
                 }
             }
         } catch (e: Exception) {
-            Load.Failed(e.message?.takeIf { it.isNotBlank() } ?: "Couldn't open this folder.")
+            Load.Failed(com.iwankurnia.video.core.ui.plainError(e, "Couldn't open this folder."))
         }
         // Counts beside the sub-folders (shares only: DLNA servers say theirs in the listing).
         val ready = load as? Load.Ready

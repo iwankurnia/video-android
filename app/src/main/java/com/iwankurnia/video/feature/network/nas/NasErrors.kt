@@ -82,7 +82,7 @@ object NasErrors {
                 Response.StatusCode.NO_SUCH_FILE, Response.StatusCode.NO_SUCH_PATH -> "That file or folder isn't on ${s.name} any more."
                 Response.StatusCode.PERMISSION_DENIED -> "${s.name} said no: you don't have permission for that."
                 Response.StatusCode.NO_SPACE_ON_FILESYSTEM, Response.StatusCode.QUOTA_EXCEEDED -> "${s.name} is full."
-                else -> "${s.name} couldn't do that: ${it.message ?: "unknown problem"}."
+                else -> "${s.name} couldn't do that: ${com.iwankurnia.video.core.ui.plainError(it, "unknown problem").trimEnd('.')}."
             }
         }
         chain.firstOrNull { it is HttpStatusException }?.let { return http((it as HttpStatusException).code, s) }

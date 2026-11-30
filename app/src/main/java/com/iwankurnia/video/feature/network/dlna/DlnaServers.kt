@@ -117,7 +117,7 @@ object DlnaServers {
                     }
                 }
             } catch (e: Exception) {
-                _message.value = "Couldn't look on this Wi-Fi: ${e.message ?: "network error"}"
+                _message.value = "Couldn't look on this Wi-Fi: ${com.iwankurnia.video.core.ui.plainError(e, "network error")}"
             } finally {
                 runCatching { lock?.release() }
                 // Give the last descriptions a moment, then forget servers that didn't answer.

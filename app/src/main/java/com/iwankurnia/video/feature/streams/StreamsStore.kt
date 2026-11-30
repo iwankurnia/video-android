@@ -505,7 +505,7 @@ object Streams {
     }
 
     /** A plain reason for the "Couldn't read that list: …" line and the list's note. */
-    fun reason(t: Throwable): String = (t as? ReadProblem)?.message ?: t.message?.takeIf { it.isNotBlank() } ?: "something went wrong"
+    fun reason(t: Throwable): String = (t as? ReadProblem)?.message ?: com.iwankurnia.video.core.ui.plainError(t, "something went wrong")
 
     /** The display name of a picked file ("free-news.m3u8"). */
     fun fileName(uri: Uri): String? = runCatching {

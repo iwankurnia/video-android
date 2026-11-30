@@ -118,7 +118,7 @@ object Cast : CastProvider {
                     }
                 }
             } catch (e: Exception) {
-                message.value = "Couldn't search this Wi-Fi: ${e.message ?: "network error"}"
+                message.value = "Couldn't search this Wi-Fi: ${com.iwankurnia.video.core.ui.plainError(e, "network error")}"
             } finally {
                 runCatching { lock.release() }
                 // Give the last descriptions a moment.
@@ -164,7 +164,7 @@ object Cast : CastProvider {
                 // Keeps the process alive (and the TV fed) while the phone is put away.
                 CastService.start(app)
             } catch (e: Exception) {
-                if (generation == startGeneration) message.value = "Couldn't connect to ${renderer.name}: ${e.message ?: "no answer"}"
+                if (generation == startGeneration) message.value = "Couldn't connect to ${renderer.name}: ${com.iwankurnia.video.core.ui.plainError(e, "no answer")}"
             } finally {
                 if (generation == startGeneration) connecting.value = null
             }

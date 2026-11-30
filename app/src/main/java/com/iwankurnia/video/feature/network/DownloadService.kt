@@ -245,7 +245,7 @@ class DownloadService : Service() {
                 VideoDownloads.apply(key, DlEvent.INTERRUPT) { put("bytes", bytes) }
                 VideoDownloads.waiting.value = DownloadPolicy.label(verdict)
             } else {
-                val message = e.message?.takeIf { it.isNotBlank() } ?: "Couldn't download ${item.title}."
+                val message = com.iwankurnia.video.core.ui.plainError(e, "Couldn't download ${item.title}.")
                 VideoDownloads.apply(key, DlEvent.FAIL) {
                     put("error", message)
                     put("bytes", bytes)

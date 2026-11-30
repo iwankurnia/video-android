@@ -75,3 +75,25 @@ object Resolution {
         else -> "${minOf(width, height)}p"
     }
 }
+
+/**
+ * An error in plain words for the screen. The release build is minified, so a raw exception
+ * message can start with an obfuscated class name ("a.b.c: Connection reset") or be nothing but
+ * one; those prefixes go, and anything left that isn't readable becomes [fallback].
+ */
+fun plainError(t: Throwable?, fallback: String): String = plainErrorText(t?.message, fallback)
+
+/** The pure rule behind [plainError]. */
+fun plainErrorText(message: String?, fallback: String): String {
+    val text = message?.trim()?.replace(ERROR_PREFIX, "")?.trim().orEmpty()
+    return when {
+        text.isEmpty() || text.length > 160 -> fallback
+        // Only a class name ("a.b", "java.io.EOFException") or a stack-like line.
+        BARE_CLASS.matches(text) || text.contains("\n\tat ") -> fallback
+        else -> text
+    }
+}
+
+/** "a.b.c: ", "java.io.IOException: ", "SSLException: ", repeated. */
+private val ERROR_PREFIX = Regex("^(?:(?:(?:[A-Za-z_$][\\w$]*\\.)+[A-Za-z_$][\\w$]*|[A-Za-z_$][\\w$]*(?:Exception|Error)):\\s*)+")
+private val BARE_CLASS = Regex("^(?:(?:[A-Za-z_$][\\w$]*\\.)+[A-Za-z_$][\\w$]*|[A-Za-z_$][\\w$]*(?:Exception|Error))$")

@@ -24,4 +24,21 @@ class FormatTest {
         assertFalse(Resolution.is4k(3800, 2000))
         assertEquals("4K", Resolution.label(1600, 3840))
     }
+
+    @Test fun errorsLoseClassNames() {
+        assertEquals("Connection reset", plainErrorText("a.b.c: Connection reset", "fallback"))
+        assertEquals("Connection reset", plainErrorText("java.net.SocketException: Connection reset", "fallback"))
+        assertEquals("timeout", plainErrorText("SSLException: a.b: timeout", "fallback"))
+        assertEquals("HTTP 404 for GET", plainErrorText("HTTP 404 for GET", "fallback"))
+        assertEquals("Couldn't read that list: it is too big", plainErrorText("Couldn't read that list: it is too big", "fallback"))
+    }
+
+    @Test fun unreadableErrorsFallBack() {
+        assertEquals("Couldn't open this folder.", plainErrorText(null, "Couldn't open this folder."))
+        assertEquals("Couldn't open this folder.", plainErrorText("  ", "Couldn't open this folder."))
+        assertEquals("Couldn't open this folder.", plainErrorText("a.b", "Couldn't open this folder."))
+        assertEquals("Couldn't open this folder.", plainErrorText("java.io.EOFException", "Couldn't open this folder."))
+        assertEquals("Couldn't open this folder.", plainErrorText("a.b.c: ", "Couldn't open this folder."))
+        assertEquals("Couldn't open this folder.", plainErrorText("x".repeat(200), "Couldn't open this folder."))
+    }
 }

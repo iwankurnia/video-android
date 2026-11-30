@@ -197,7 +197,7 @@ class DlnaSession(
             try {
                 block()
             } catch (e: Exception) {
-                if (!closed) lose("${renderer.name} didn't $what: ${e.message ?: "no answer"}")
+                if (!closed) lose("${renderer.name} didn't $what: ${com.iwankurnia.video.core.ui.plainError(e, "no answer")}")
             }
         }
     }
