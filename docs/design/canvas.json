@@ -22,7 +22,6 @@
     "PlayerBrightness.dc.html": {"x": 2772, "y": 1200, "w": 844, "h": 390, "page": "dark", "title": "Player, brightness swipe", "is_interactive": true},
     "PlayerLocked.dc.html": {"x": 3696, "y": 1200, "w": 844, "h": 390, "page": "dark", "title": "Player, locked", "is_interactive": true},
     "Tracks.dc.html": {"x": 0, "y": 1710, "w": 844, "h": 390, "page": "dark", "title": "Subtitles and audio", "is_interactive": true},
-    "SubtitleSearch.dc.html": {"x": 924, "y": 1710, "w": 844, "h": 390, "page": "dark", "title": "Subtitle search", "is_interactive": true},
     "PlayerMenu.dc.html": {"x": 1848, "y": 1710, "w": 844, "h": 390, "page": "dark", "title": "Player menu", "is_interactive": true},
     "PlayerPortrait.dc.html": {"x": 2772, "y": 1710, "w": 390, "h": 844, "page": "dark", "title": "Player, upright clip", "is_interactive": true},
     "Cast.dc.html": {"x": 3242, "y": 1710, "w": 390, "h": 844, "page": "dark", "title": "Cast to a TV", "is_interactive": true},
@@ -65,7 +64,7 @@
   },
   "order": [
     "Main.dc.html", "Folders.dc.html", "Folder.dc.html", "Network.dc.html", "NetworkFolder.dc.html", "NetworkNeedsFiles.dc.html", "Streams.dc.html", "Search.dc.html", "Downloads.dc.html", "Dock.dc.html",
-    "Player.dc.html", "LivePlayer.dc.html", "PlayerSeek.dc.html", "PlayerBrightness.dc.html", "PlayerLocked.dc.html", "Tracks.dc.html", "SubtitleSearch.dc.html", "PlayerMenu.dc.html", "PlayerPortrait.dc.html", "Cast.dc.html", "PiP.dc.html",
+    "Player.dc.html", "LivePlayer.dc.html", "PlayerSeek.dc.html", "PlayerBrightness.dc.html", "PlayerLocked.dc.html", "Tracks.dc.html", "PlayerMenu.dc.html", "PlayerPortrait.dc.html", "Cast.dc.html", "PiP.dc.html",
     "VideoMenu.dc.html", "Select.dc.html", "Info.dc.html", "StreamAdd.dc.html", "Settings.dc.html", "Welcome.dc.html", "Widget.dc.html", "Icon.dc.html", "FolderMenu.dc.html", "LightFolderMenu.dc.html",
     "SchemeBlueMain.dc.html", "SchemeGreenMain.dc.html", "SchemeBluePlayer.dc.html", "SchemeGreenPlayer.dc.html",
     "LightMain.dc.html", "LightFolders.dc.html", "LightFolder.dc.html", "LightNetwork.dc.html", "LightNetworkFolder.dc.html", "LightNetworkNeedsFiles.dc.html", "LightStreams.dc.html", "LightSearch.dc.html", "LightDownloads.dc.html",
@@ -77,7 +76,7 @@
     "tPlay": {"x": 0, "y": 900, "text": "Player", "kind": "title1", "maxW": 4540, "page": "dark"},
     "tMore": {"x": 0, "y": 2600, "text": "Sheets, settings and more", "kind": "title1", "maxW": 4150, "page": "dark"},
     "tScheme": {"x": 0, "y": 3800, "text": "Wallpaper colours", "kind": "title1", "maxW": 2710, "page": "dark"},
-    "sDecisions": {"x": -560, "y": 0, "w": 440, "size": "s", "fill": "orange", "page": "dark", "text": "Video app, decisions (Iwan, 2026-11-30)\n\n- Every video on the phone, VLC style; camera clips included.\n- Sources: phone, SD, USB; Home NAS through Files' shares; DLNA servers on the Wi-Fi; his own M3U stream lists.\n- Tabs pill: Videos / Folders / Network / Streams, centred. Search moved up beside Settings because four tabs plus a 68 dp Search can't keep the pill centred.\n- Player: gestures, resume, subtitles and tracks, PiP, background audio, sleep, speed, A-B, frame step, save a frame, DLNA cast, NAS download, widget.\n- No vault, no hand-off from Files or Gallery.\n- Online only for streams, NAS and keyless subtitle search.\n- Family look: 52 dp pills, 64 dp bars, content from 35 % of the screen, title parallax, centred group pills, system colours."},
+    "sDecisions": {"x": -560, "y": 0, "w": 440, "size": "s", "fill": "orange", "page": "dark", "text": "Video app, decisions (Iwan, 2026-11-30)\n\n- Every video on the phone, VLC style; camera clips included.\n- Sources: phone, SD, USB; Home NAS through Files' shares; DLNA servers on the Wi-Fi; his own M3U stream lists.\n- Tabs pill: Videos / Folders / Network / Streams, centred. Search moved up beside Settings because four tabs plus a 68 dp Search can't keep the pill centred.\n- Player: gestures, resume, subtitles and tracks, PiP, background audio, sleep, speed, A-B, frame step, save a frame, DLNA cast, NAS download, widget.\n- No vault, no hand-off from Files or Gallery.\n- Online only for his NAS, DLNA and stream lists. No online subtitle search: Podnapisi closed in March 2026 and nothing else works without an account (his call).\n- Family look: 52 dp pills, 64 dp bars, content from 35 % of the screen, title parallax, centred group pills, system colours."},
     "sPlayerDark": {"x": -560, "y": 1200, "w": 440, "size": "s", "fill": "blue", "page": "dark", "text": "The player is drawn landscape (844 x 390), the way most videos play. Its chrome stays dark in Light mode too, like every video player; only the accent follows the wallpaper."},
     "lTitle": {"x": 0, "y": -300, "text": "Light", "kind": "title1", "maxW": 4150, "page": "light"},
     "lPlayer": {"x": 940, "y": 1200, "w": 440, "size": "m", "fill": "blue", "page": "light", "text": "The player, its sheets and the upright-clip view stay dark in Light mode, like every video player. See them on the Dark page."}
