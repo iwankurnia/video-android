@@ -430,8 +430,8 @@ fun Segment(text: String, onClick: () -> Unit, icon: ImageVector? = null, select
         contentColor = if (enabled) fg else fg.copy(alpha = 0.4f),
         modifier = Modifier.height(PILL_HEIGHT),
     ) {
-        Row(Modifier.padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            val fit = com.iwankurnia.video.core.ui.LocalPillFit.current
+        val fit = com.iwankurnia.video.core.ui.LocalPillFit.current
+        Row(Modifier.padding(horizontal = fit.padding), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (icon != null && fit.icons) Icon(icon, null, Modifier.size(20.dp))
             Text(text, fontSize = fit.size(), fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
         }
